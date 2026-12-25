@@ -1,0 +1,131 @@
+{
+  "episode": "EP.05",
+  "title": "容器大危機：香檳保溫瓶與油膩保鮮盒",
+  "questions": [
+    {
+      "id": "ep05_q01",
+      "series": "食物保存",
+      "host_cat": "cat_05",
+      "difficulty": 2,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "list_3",
+      "countdown": "time_pass",
+      "linked_prev": null,
+      "scene_title": "早上買了熱拿鐵倒進保溫瓶，放到下午還能喝嗎？",
+      "question": "含奶拿鐵或豆漿裝進保溫瓶，怎麼處理才不會酸敗又變「香檳氣彈」？",
+      "intro_cat": "cat_05_idle",
+      "think_cat": "cat_05_think",
+      "options": [
+        {
+          "id": "all_day",
+          "label": "蓋緊放在辦公桌喝一整天",
+          "sub": "保溫瓶應該不會壞吧",
+          "icon": "☕",
+          "result_level": "fail",
+          "cat_mood": "cat_05_explode",
+          "cat_anim": "shiver",
+          "cameo_cat": "cat_03_fierce",
+          "fx": "stink",
+          "result_img": "assets/results/ep05_thermos_explode_fail.webp",
+          "result_title": "翻車！拿鐵變香檳炸彈",
+          "dialogue": "抓到了！細菌在 20℃～50℃ 狂開派對產氣，一開蓋直接噴得滿桌都是！",
+          "tip": "蛋白質加糖不上鎖，久置發酵變氣彈。微生物發酵產生大量二氧化碳，使密閉保溫瓶氣壓暴升。",
+          "unlock_hint": "試試看把熱拿鐵蓋緊放在辦公桌慢慢喝一整天"
+        },
+        {
+          "id": "force_open",
+          "label": "瓶蓋微鼓緊繃，直接對臉硬轉開",
+          "sub": "轉大力一點就好了",
+          "icon": "💥",
+          "result_level": "fail",
+          "cat_mood": "cat_05_freeze",
+          "cat_anim": "shiver",
+          "fx": "sweat",
+          "result_img": "assets/results/ep05_thermos_bulge_fail.webp",
+          "result_title": "超危險！高壓噴濺滿臉危機",
+          "dialogue": "瓶蓋縫已經在嗤嗤噴氣了！硬開小心噴滿臉燙傷或滑牙爆裂喔！",
+          "tip": "若發現瓶蓋異常緊繃或微鼓，切勿對臉硬開，應隔著毛巾在水槽中緩慢旋轉洩壓。",
+          "unlock_hint": "遇到瓶蓋異常緊繃微鼓時直接對臉硬轉開"
+        },
+        {
+          "id": "drink_soon",
+          "label": "1～2 小時內喝完立刻洗矽膠圈",
+          "sub": "溫水＋中性洗劑洗乾淨",
+          "icon": "🧼",
+          "result_level": "perfect",
+          "cat_mood": "cat_05_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/ep05_thermos_clean_perfect.webp",
+          "result_title": "完美保養！乾淨無異味",
+          "dialogue": "趁新鮮喝完馬上洗瓶蓋矽膠圈，保溫瓶就能健健康康陪你很久～",
+          "tip": "含蛋白質飲品建議 1～2 小時內飲用完畢，並立刻清洗瓶蓋矽膠圈避免藏污發酸。",
+          "unlock_hint": "趁新鮮在 1～2 小時內喝完並徹底清洗矽膠圈"
+        }
+      ]
+    },
+    {
+      "id": "ep05_q02",
+      "series": "居家化學",
+      "host_cat": "cat_02",
+      "difficulty": 1,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "list_3",
+      "countdown": "wash_timer",
+      "linked_prev": null,
+      "scene_title": "PP 塑膠保鮮盒油到洗不掉，怎麼救？",
+      "question": "裝完咖哩或控肉的塑膠保鮮盒摸起來超滑膩，哪一招洗得最乾淨？",
+      "intro_cat": "cat_02_idle",
+      "think_cat": "cat_02_think",
+      "options": [
+        {
+          "id": "rough_sponge",
+          "label": "拿菜瓜布粗糙面死命刷",
+          "sub": "刷到不滑為止",
+          "icon": "🧽",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "sweat",
+          "result_img": "assets/results/ep05_box_scratch_fail.webp",
+          "result_title": "翻車！刮痕滿滿更卡油",
+          "dialogue": "菜瓜布把塑膠刮出超多細痕，油跟色素全部躲進去反而永遠洗不掉了！",
+          "tip": "PP 塑膠硬度低，用菜瓜布粗糙面猛刷會留下微細刮痕，更容易藏污納垢。",
+          "unlock_hint": "試試看用菜瓜布粗糙面用力猛刷塑膠盒"
+        },
+        {
+          "id": "tons_of_soap",
+          "label": "狂倒大量洗碗精沖熱水",
+          "sub": "泡泡越多越乾淨吧",
+          "icon": "🧴",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "sweat",
+          "result_img": "assets/results/ep05_box_greasy_partial.webp",
+          "result_title": "還是油油的⋯⋯白浪費水啦",
+          "dialogue": "水花噴得到處都是，但角落的油膜還是死黏著塑膠盒不肯放手！",
+          "tip": "PP 塑膠與油脂皆屬非極性材質、親和力極強，光靠海綿與大量洗碗精很難拉掉角落油漬。",
+          "unlock_hint": "試試看狂倒大量洗碗精再一直沖熱水"
+        },
+        {
+          "id": "paper_shake",
+          "label": "加 1/3 溫水＋1～2 滴洗碗精＋紙巾蓋緊搖",
+          "sub": "上下左右搖晃 15～20 秒",
+          "icon": "🧻",
+          "result_level": "perfect",
+          "cat_mood": "cat_02_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/ep05_box_clean_perfect.webp",
+          "result_title": "秒乾淨！零死角去油神技",
+          "dialogue": "紙巾纖維變身微型擦拭面，把乳化油滴通通吸走，打開一沖超清爽！",
+          "tip": "口訣：水加紙巾滴清潔劑，蓋緊搖晃油污自離。搖晃後取出紙巾再沖淨即可。",
+          "unlock_hint": "用溫水、少量洗碗精加紙巾蓋緊搖晃去油"
+        }
+      ]
+    }
+  ]
+}

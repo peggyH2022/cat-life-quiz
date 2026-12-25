@@ -1,0 +1,398 @@
+/**
+ * renderers.js
+ * 三大題型渲染器（grid_3 / list_3 / step_sequence）、
+ * 安全懶載入圖片與缺圖佔位框、內建手繪風 SVG 俯視圖、以及位置感知規則比對引擎。
+ */
+
+import { playClick, playSlotPlace, playSlotRemove } from "./audio.js";
+
+const SAFE_ASSET_RE = /^assets\/[a-zA-Z0-9_./-]+$/;
+
+export function isSafeAssetPath(path) {
+  return typeof path === "string" && SAFE_ASSET_RE.test(path) && !path.includes("..");
+}
+
+function getBasename(path) {
+  if (typeof path !== "string" || !path) return "unknown.webp";
+  const parts = path.split("/");
+  return parts[parts.length - 1] || path;
+}
+
+/**
+ * 建立可愛手繪缺圖佔位框（明確標註檔名，方便後續補齊圖片）
+ */
+export function createMissingPlaceholder(filePath, label = "圖片待補") {
+  const box = document.createElement("div");
+  box.className = "img-placeholder";
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", `${label}：${getBasename(filePath)}`);
+
+  const paw = document.createElement("span");
+  paw.className = "placeholder-paw";
+  paw.textContent = "🐾";
+
+  const hint = document.createElement("span");
+  hint.className = "placeholder-hint";
+  hint.textContent = label;
+
+  const fileBadge = document.createElement("code");
+  fileBadge.className = "placeholder-file";
+  fileBadge.textContent = getBasename(filePath);
+
+  box.append(paw, hint, fileBadge);
+  return box;
+}
+
+/**
+ * 建立安全圖片元件（預設 loading="lazy"，載入失敗自動降級為可愛佔位框）
+ */
+export function createSafeImage(src, alt, extraClass = "", options = {}) {
+  const placeholderLabel = options.placeholderLabel || "圖片待補";
+  const wrap = document.createElement("div");
+  wrap.style.width = "100%";
+  wrap.style.height = "100%";
+
+  if (options.placeholderOnly || !isSafeAssetPath(src)) {
+    wrap.appendChild(createMissingPlaceholder(String(src || "missing.webp"), placeholderLabel));
+    return wrap;
+  }
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt || "";
+  img.loading = options.eager ? "eager" : "lazy";
+  img.decoding = "async";
+  img.className = `safe-img ${extraClass}`.trim();
+
+  img.addEventListener("error", () => {
+    wrap.replaceChildren(createMissingPlaceholder(src, placeholderLabel));
+  });
+
+  wrap.appendChild(img);
+  return wrap;
+}
+
+/**
+ * 內建白名單 SVG 俯視圖（僅限程式靜態模板，絕不接受外部任意 HTML）
+ */
+const SVG_PRESETS = {
+  mw_center: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="50" cy="50" r="35" fill="#F6EDE0" stroke="#C8A882" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <circle cx="50" cy="50" r="19" fill="#E89D6B" stroke="#7D4C2D" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="12" fill="#FFF6DF" stroke="#B67648" stroke-width="1.8"/>
+      <circle cx="50" cy="50" r="4" fill="#7AB8DC"/>
+      <text x="50" y="92" text-anchor="middle" font-size="9" fill="#7F6755" font-weight="700">正中央</text>
+    </svg>
+  `,
+  mw_edge: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="50" cy="50" r="35" fill="#F6EDE0" stroke="#C8A882" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <path d="M 32 28 A 24 24 0 0 1 70 30" fill="none" stroke="#E57F4B" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="67" cy="52" r="16" fill="#E89D6B" stroke="#7D4C2D" stroke-width="2.5"/>
+      <circle cx="67" cy="52" r="10" fill="#FFF6DF" stroke="#B67648" stroke-width="1.8"/>
+      <circle cx="50" cy="50" r="2.5" fill="#C8A882"/>
+      <text x="50" y="92" text-anchor="middle" font-size="9" fill="#7F6755" font-weight="700">靠邊緣</text>
+    </svg>
+  `,
+  mw_ring: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="50" cy="50" r="35" fill="#F6EDE0" stroke="#C8A882" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <circle cx="65" cy="50" r="17" fill="#E89D6B" stroke="#7D4C2D" stroke-width="2.5"/>
+      <circle cx="65" cy="50" r="12" fill="#FFF3C8" stroke="#B67648" stroke-width="2"/>
+      <circle cx="65" cy="50" r="5.5" fill="#FFFDF8" stroke="#C8A882" stroke-width="2" stroke-dasharray="2.5 2"/>
+      <path d="M 27 42 Q 32 34 38 42" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 25 56 Q 31 48 37 56" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="50" y="92" text-anchor="middle" font-size="9" fill="#4D9E70" font-weight="800">環狀＋靠邊</text>
+    </svg>
+  `,
+  microwave_oven: `
+    <svg viewBox="0 0 120 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="10" width="108" height="64" rx="11" fill="#FFFDF8" stroke="#7D4C2D" stroke-width="3.2"/>
+      <rect x="14" y="18" width="66" height="48" rx="7" fill="#FFE8A3" stroke="#B67648" stroke-width="2.5"/>
+      <ellipse cx="47" cy="56" rx="22" ry="4.5" fill="#E6C999" stroke="#9C6A44" stroke-width="1.6"/>
+      <rect x="33" y="42" width="28" height="13" rx="5" fill="#E89D6B" stroke="#7D4C2D" stroke-width="2"/>
+      <path d="M 38 35 Q 41 30 44 35" fill="none" stroke="#E57F4B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 48 34 Q 51 29 54 34" fill="none" stroke="#E57F4B" stroke-width="2" stroke-linecap="round"/>
+      <line x1="84" y1="22" x2="84" y2="62" stroke="#DEC8AA" stroke-width="2"/>
+      <rect x="90" y="20" width="18" height="12" rx="3" fill="#47362B"/>
+      <circle cx="99" cy="43" r="5.5" fill="#F6EDE0" stroke="#7D4C2D" stroke-width="2"/>
+      <line x1="99" y1="43" x2="102" y2="40" stroke="#E57F4B" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="99" cy="58" r="4.5" fill="#E57F4B" stroke="#7D4C2D" stroke-width="1.8"/>
+      <rect x="16" y="74" width="14" height="5" rx="2" fill="#7D4C2D"/>
+      <rect x="90" y="74" width="14" height="5" rx="2" fill="#7D4C2D"/>
+    </svg>
+  `,
+};
+
+export function getSvgPreset(presetName) {
+  const svgMarkup = SVG_PRESETS[presetName];
+  if (!svgMarkup) return null;
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(svgMarkup.trim(), "image/svg+xml");
+  const svgEl = doc.documentElement;
+  if (!svgEl || svgEl.tagName.toLowerCase() !== "svg") return null;
+  return document.importNode(svgEl, true);
+}
+
+/**
+ * 題型 1：grid_3（3 格橫排正方形小卡，支援手繪 SVG 俯視圖）
+ */
+export function renderGrid3(question, container, onSelect) {
+  const wrap = document.createElement("div");
+  wrap.className = "grid-3-wrap";
+
+  for (const opt of question.options || []) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "grid-3-card";
+    btn.dataset.optionId = opt.id;
+
+    const visual = document.createElement("div");
+    visual.className = "grid-3-visual";
+
+    if (opt.visual_type === "svg_preset") {
+      const svgNode = getSvgPreset(opt.visual_value);
+      if (svgNode) {
+        visual.appendChild(svgNode);
+      } else {
+        visual.textContent = "🍱";
+      }
+    } else if (opt.visual_type === "image" && opt.visual_value) {
+      visual.appendChild(createSafeImage(opt.visual_value, opt.label));
+    } else {
+      visual.textContent = opt.icon || "🐾";
+    }
+
+    const label = document.createElement("span");
+    label.className = "grid-3-label";
+    label.textContent = opt.label || "";
+
+    const sub = document.createElement("span");
+    sub.className = "grid-3-sub";
+    sub.textContent = opt.sub || "";
+
+    btn.append(visual, label, sub);
+    btn.addEventListener("click", () => {
+      playClick();
+      onSelect(opt);
+    });
+
+    wrap.appendChild(btn);
+  }
+
+  container.replaceChildren(wrap);
+}
+
+/**
+ * 題型 2：list_3（3 條左圖右文橫條卡片）
+ */
+export function renderList3(question, container, onSelect) {
+  const wrap = document.createElement("div");
+  wrap.className = "list-3-wrap";
+
+  for (const opt of question.options || []) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "list-3-card";
+    btn.dataset.optionId = opt.id;
+
+    const iconBox = document.createElement("div");
+    iconBox.className = "list-3-icon";
+    if (opt.visual_type === "image" && opt.visual_value) {
+      iconBox.appendChild(createSafeImage(opt.visual_value, opt.label));
+    } else {
+      iconBox.textContent = opt.icon || "🎒";
+    }
+
+    const body = document.createElement("div");
+    body.className = "list-3-body";
+
+    const label = document.createElement("span");
+    label.className = "list-3-label";
+    label.textContent = opt.label || "";
+
+    const sub = document.createElement("span");
+    sub.className = "list-3-sub";
+    sub.textContent = opt.sub || "";
+
+    body.append(label, sub);
+    btn.append(iconBox, body);
+    btn.addEventListener("click", () => {
+      playClick();
+      onSelect(opt);
+    });
+
+    wrap.appendChild(btn);
+  }
+
+  container.replaceChildren(wrap);
+}
+
+/**
+ * 位置感知規則比對引擎（嚴格依照 rules 陣列先後順序判斷）
+ */
+export function evaluateSequenceRules(selectedIds, rules = []) {
+  for (const rule of rules) {
+    if (!rule || typeof rule !== "object") continue;
+
+    if (rule.match === "exact" && Array.isArray(rule.order)) {
+      const sameLength = selectedIds.length === rule.order.length;
+      if (sameLength && rule.order.every((id, idx) => selectedIds[idx] === id)) {
+        return rule.ending;
+      }
+    } else if (rule.match === "contains" && typeof rule.item === "string") {
+      if (selectedIds.includes(rule.item)) {
+        return rule.ending;
+      }
+    } else if (rule.match === "starts_with" && typeof rule.item === "string") {
+      if (selectedIds[0] === rule.item) {
+        return rule.ending;
+      }
+    } else if (rule.match === "fallback") {
+      return rule.ending;
+    }
+  }
+  return null;
+}
+
+/**
+ * 題型 3：step_sequence（① → ② → ③ 槽位＋貼紙池，點槽位可取消）
+ */
+export function renderStepSequence(question, container, onSubmit) {
+  const slotCount = Number(question.slots) || 3;
+  const pool = question.pool || [];
+  const poolMap = new Map(pool.map((item) => [item.id, item]));
+  const selected = new Array(slotCount).fill(null);
+
+  const wrap = document.createElement("div");
+  wrap.className = "seq-wrap";
+
+  const slotsRow = document.createElement("div");
+  slotsRow.className = "seq-slots-row";
+
+  const hint = document.createElement("p");
+  hint.className = "seq-hint";
+  hint.textContent = "點下方貼紙依序填入步驟，點擊已填槽位可取消重選";
+
+  const poolBox = document.createElement("div");
+  poolBox.className = "seq-pool";
+
+  const actionRow = document.createElement("div");
+  actionRow.className = "btn-row";
+
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "btn btn-secondary";
+  resetBtn.textContent = "🔄 全部清空";
+
+  const submitBtn = document.createElement("button");
+  submitBtn.type = "button";
+  submitBtn.className = "btn btn-primary";
+  submitBtn.textContent = "🫧 開始急救！";
+
+  actionRow.append(resetBtn, submitBtn);
+  wrap.append(slotsRow, hint, poolBox, actionRow);
+
+  const circledNums = ["①", "②", "③", "④", "⑤"];
+
+  function syncUI() {
+    // 重繪槽位
+    slotsRow.replaceChildren();
+    for (let i = 0; i < slotCount; i += 1) {
+      const slotBtn = document.createElement("button");
+      slotBtn.type = "button";
+      slotBtn.className = `seq-slot ${selected[i] ? "filled" : ""}`.trim();
+      slotBtn.setAttribute("aria-label", `第 ${i + 1} 步驟槽位`);
+
+      const numEl = document.createElement("span");
+      numEl.className = "seq-slot-num";
+      numEl.textContent = circledNums[i] || `${i + 1}`;
+      slotBtn.appendChild(numEl);
+
+      if (selected[i]) {
+        const item = poolMap.get(selected[i]);
+        const em = document.createElement("span");
+        em.className = "seq-slot-emoji";
+        em.textContent = item?.emoji || "✨";
+
+        const tx = document.createElement("span");
+        tx.className = "seq-slot-text";
+        tx.textContent = item?.label || selected[i];
+
+        slotBtn.append(em, tx);
+        slotBtn.addEventListener("click", () => {
+          selected[i] = null;
+          playSlotRemove();
+          syncUI();
+        });
+      } else {
+        const empty = document.createElement("span");
+        empty.className = "seq-slot-empty";
+        empty.textContent = "點貼紙填入";
+        slotBtn.appendChild(empty);
+      }
+
+      slotsRow.appendChild(slotBtn);
+
+      if (i < slotCount - 1) {
+        const arrow = document.createElement("span");
+        arrow.className = "seq-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "→";
+        slotsRow.appendChild(arrow);
+      }
+    }
+
+    // 重繪貼紙池
+    poolBox.replaceChildren();
+    for (const item of pool) {
+      const used = selected.includes(item.id);
+      const sticker = document.createElement("button");
+      sticker.type = "button";
+      sticker.className = `seq-sticker ${used ? "used" : ""}`.trim();
+      sticker.disabled = used;
+      sticker.textContent = `${item.emoji} ${item.label}`;
+
+      sticker.addEventListener("click", () => {
+        const emptyIndex = selected.indexOf(null);
+        if (emptyIndex === -1) return;
+        selected[emptyIndex] = item.id;
+        playSlotPlace();
+        syncUI();
+      });
+
+      poolBox.appendChild(sticker);
+    }
+
+    const filledCount = selected.filter(Boolean).length;
+    resetBtn.disabled = filledCount === 0;
+    submitBtn.disabled = filledCount < slotCount;
+  }
+
+  resetBtn.addEventListener("click", () => {
+    selected.fill(null);
+    playSlotRemove();
+    syncUI();
+  });
+
+  submitBtn.addEventListener("click", () => {
+    if (selected.includes(null)) return;
+    playClick();
+    const matchedKey = evaluateSequenceRules(selected, question.rules);
+    const endingsMap = question.endings || {};
+    const fallbackEntry = Object.entries(endingsMap)[0];
+    const resolvedKey = endingsMap[matchedKey] ? matchedKey : fallbackEntry?.[0];
+    const rawEnding = resolvedKey ? endingsMap[resolvedKey] : null;
+    if (rawEnding) {
+      const endingObj = rawEnding.id ? rawEnding : { ...rawEnding, id: resolvedKey };
+      onSubmit(endingObj, [...selected]);
+    }
+  });
+
+  syncUI();
+  container.replaceChildren(wrap);
+}

@@ -1,0 +1,29 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & Local Config
+.env
+.env.*
+~/.clasprc.json
+.clasprc.json
+
+# Raw assets, archives & stray local images (deploy optimized assets/ instead)
+assets_raw/
+*.zip
+Gemini_Generated_Image.jpeg
+
+# Local dev / planning docs (not needed on public GitHub Pages repo)
+AGENTS.md
+TODO.md
+cat-life-quiz-antigravity-spec.md
+README_ep*_antigravity.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

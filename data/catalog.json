@@ -1,0 +1,240 @@
+{
+  "game_title": "貓貓今天又翻車了？",
+  "game_subtitle": "生活常識大挑戰",
+  "version": "1.0.0",
+  "episodes": [
+    {
+      "id": "EP.01",
+      "file": "data/ep01.json",
+      "title": "貓貓的第一天：別再這樣生活啦！",
+      "subtitle": "微波便當物理課 × 地震停電防災包（上集）",
+      "badge": "連載第 1 集",
+      "cover_cat": "assets/cats/cat_04_idle.webp"
+    },
+    {
+      "id": "EP.02",
+      "file": "data/ep02.json",
+      "title": "危機升級！黑夜匿蹤與火燒貓掌",
+      "subtitle": "戰時匿蹤反轉（下集）× 切辣椒解辣化學課",
+      "badge": "連載第 2 集",
+      "cover_cat": "assets/cats/cat_03_fierce.webp"
+    },
+    {
+      "id": "EP.03",
+      "file": "data/ep03.json",
+      "title": "廚房與衣服大危機：直覺又翻車啦！",
+      "subtitle": "燉肉熱菜保存術 × 衣服滴油急救步驟",
+      "badge": "連載第 3 集",
+      "cover_cat": "assets/cats/cat_05_idle.webp"
+    },
+    {
+      "id": "EP.04",
+      "file": "data/ep04.json",
+      "title": "家電與延長線大作戰：別把家裡變火爐！",
+      "subtitle": "延長線與高功率家電安全 × 快煮壺檸檬酸除垢",
+      "badge": "連載第 4 集",
+      "cover_cat": "assets/cats/cat_01_idle.webp"
+    },
+    {
+      "id": "EP.05",
+      "file": "data/ep05.json",
+      "title": "容器大危機：香檳保溫瓶與油膩保鮮盒",
+      "subtitle": "保溫瓶熱拿鐵氣彈危機 × 塑膠保鮮盒秒去油神技",
+      "badge": "連載第 5 集",
+      "cover_cat": "assets/cats/cat_05_idle.webp"
+    },
+    {
+      "id": "EP.06",
+      "file": "data/ep06.json",
+      "title": "退冰與殘膠大作戰：細菌培養皿與頑固貼紙",
+      "subtitle": "冷凍肉安全退冰術 × 護手霜油脂溫和除殘膠",
+      "badge": "連載第 6 集",
+      "cover_cat": "assets/cats/cat_05_idle.webp"
+    },
+    {
+      "id": "EP.07",
+      "file": "data/ep07.json",
+      "title": "結晶蜂蜜、鈍剪刀與補水大挑戰",
+      "subtitle": "蜂蜜結晶溫水還原 × 鋁箔紙磨剪刀 × 科學補水護血管",
+      "badge": "連載第 7 集",
+      "cover_cat": "assets/cats/cat_06_idle.webp"
+    },
+    {
+      "id": "EP.08",
+      "file": "data/ep08.json",
+      "title": "熱脹冷縮大作戰：不沾鍋、水煮蛋與不蓋被",
+      "subtitle": "不沾鍋溫差保養 × 水煮蛋冰水脫膜 × 睡覺保暖護黏膜",
+      "badge": "連載第 8 集",
+      "cover_cat": "assets/cats/cat_01_idle.webp"
+    }
+  ],
+  "cats": [
+    {
+      "id": "cat_04",
+      "name": "灰奶虎斑・總主持",
+      "short_name": "總主持虎斑",
+      "look": "灰奶油虎斑、綠眼",
+      "role": "招牌主角／總主持／綜合生活常識",
+      "tags": ["#綜合常識", "#生活實驗室"],
+      "avatar": "assets/cats/cat_04_idle.webp",
+      "avatar_ready": true,
+      "accent": "#E8B982",
+      "coming_soon_note": "總主持目前忙著在每一集親自下海示範翻車，專屬綜合題籌備中！"
+    },
+    {
+      "id": "cat_05",
+      "name": "奶油重點色・料理貓",
+      "short_name": "奶油料理貓",
+      "look": "奶油重點色貓、藍眼",
+      "role": "微波料理・食物保存",
+      "tags": ["#微波料理", "#食物保存"],
+      "avatar": "assets/cats/cat_05_idle.webp",
+      "avatar_ready": true,
+      "accent": "#F2C69B",
+      "coming_soon_note": "更多廚房與微波秘技正在烤箱預熱中，敬請期待！"
+    },
+    {
+      "id": "cat_06",
+      "name": "橘白花貓・防災隊長",
+      "short_name": "橘白防災貓",
+      "look": "橘棕白花貓、琥珀棕眼",
+      "role": "居家與外出安全・省錢冷知識",
+      "tags": ["#居家與外出安全", "#省錢冷知識"],
+      "avatar": "assets/cats/cat_06_idle.webp",
+      "avatar_ready": true,
+      "accent": "#EFA675",
+      "coming_soon_note": "外出安全與省錢妙招持續收集中！"
+    },
+    {
+      "id": "cat_02",
+      "name": "藍眼白貓・清潔博士",
+      "short_name": "白貓化學家",
+      "look": "白貓、藍眼",
+      "role": "居家化學・清潔迷思",
+      "tags": ["#居家化學", "#清潔迷思"],
+      "avatar": "assets/cats/cat_02_idle.webp",
+      "avatar_ready": true,
+      "accent": "#9EC5DB",
+      "coming_soon_note": "更多居家去漬與化學小知識調配中！"
+    },
+    {
+      "id": "cat_01",
+      "name": "金眼黑貓・家電技師",
+      "short_name": "黑貓家電師",
+      "look": "黑貓、金眼",
+      "role": "家電物理・3C 急救",
+      "tags": ["#家電物理", "#3C急救"],
+      "avatar": "assets/cats/cat_01_idle.webp",
+      "avatar_ready": true,
+      "accent": "#8D99AE",
+      "coming_soon_note": "家電物理與 3C 急救專題即將登場！黑貓正在插頭旁嚴陣以待。"
+    },
+    {
+      "id": "cat_03",
+      "name": "虎紋小老虎・兇兇擔當",
+      "short_name": "兇兇小老虎",
+      "look": "橘棕虎紋小老虎、棕眼",
+      "role": "官方兇兇擔當／抓包巡邏員／魔王題專區",
+      "tags": ["#魔王題", "#抓包巡邏"],
+      "avatar": "assets/cats/cat_03_idle.webp",
+      "avatar_ready": true,
+      "accent": "#DF825F",
+      "coming_soon_note": "專屬魔王題即將登場！（目前先在 EP.02 防災包下集擔任夜間巡邏客串喔！）"
+    }
+  ],
+  "titles": {
+    "orthodox": [
+      {
+        "id": "rookie",
+        "icon": "🐣",
+        "name": "新手貓奴",
+        "min_cleared": 0,
+        "min_perfect": 0,
+        "desc": "剛踏進貓貓生活實驗室的見習生"
+      },
+      {
+        "id": "apprentice",
+        "icon": "🐾",
+        "name": "生活見習生",
+        "min_cleared": 1,
+        "min_perfect": 0,
+        "desc": "完成第 1 道挑戰，開始練就防翻車直覺"
+      },
+      {
+        "id": "expert",
+        "icon": "🌟",
+        "name": "居家達人",
+        "min_cleared": 2,
+        "min_perfect": 1,
+        "desc": "成功通關 2 題並拿過完美評價"
+      },
+      {
+        "id": "master",
+        "icon": "💡",
+        "name": "常識高手",
+        "min_cleared": 3,
+        "min_perfect": 2,
+        "desc": "家電、防災、化學都難不倒你"
+      },
+      {
+        "id": "legend",
+        "icon": "👑",
+        "name": "傳說生活王",
+        "min_cleared": 4,
+        "min_perfect": 4,
+        "desc": "累計 4 題以上完美制霸！貓貓們的救星"
+      }
+    ],
+    "quirky": [
+      {
+        "id": "penguin_friend",
+        "icon": "🐧",
+        "name": "南極企鵝之友",
+        "desc": "微波便當放正中間，成功召喚戴毛帽的南極企鵝",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep01_q01:center"
+        }
+      },
+      {
+        "id": "caught_by_tiger",
+        "icon": "🐯",
+        "name": "被老虎抓走的人",
+        "desc": "夜間匿蹤還背著超亮反光包，被小老虎巡邏員當場抓包",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep02_q01:orange_naked"
+        }
+      },
+      {
+        "id": "spicy_palm",
+        "icon": "🌶️",
+        "name": "辣味鐵砂掌",
+        "desc": "切完辣椒用冷水或牙膏急救，喜提冒火貓掌",
+        "rule": {
+          "type": "any_ending",
+          "ending_ids": ["ep02_q02:cold_fail", "ep02_q02:tooth_fail"]
+        }
+      },
+      {
+        "id": "amphibious_prepper",
+        "icon": "🥷",
+        "name": "雙棲防災達人",
+        "desc": "地震停電（上集）與戰時匿蹤（下集）雙雙完美過關",
+        "rule": {
+          "type": "all_endings",
+          "ending_ids": ["ep01_q02:orange", "ep02_q01:raincover_combo"]
+        }
+      },
+      {
+        "id": "collector_king",
+        "icon": "🏆",
+        "name": "全結局收集王",
+        "desc": "收集完目前題庫中所有的成功與翻車結局",
+        "rule": {
+          "type": "all_collected"
+        }
+      }
+    ]
+  }
+}

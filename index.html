@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>貓貓今天又翻車了？｜生活常識大挑戰</title>
+  <meta name="description" content="手機優先純前端連載小遊戲《貓貓今天又翻車了？— 生活常識大挑戰》，透過趣味翻車結局學物理、化學與防災真知識！" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- 背景圖與環境氣氛層 -->
+    <div id="stage-bg" class="stage-bg" aria-hidden="true"></div>
+    <div id="env-overlay" class="env-overlay" aria-hidden="true"></div>
+
+    <!-- 頂部導覽列 -->
+    <header class="top-bar">
+      <div id="top-nav-left" class="top-nav-left hidden">
+        <button id="btn-back" class="icon-pill hidden" type="button" aria-label="返回上一頁">
+          <span aria-hidden="true">←</span>
+          <span class="pill-label">上一頁</span>
+        </button>
+        <button id="btn-home" class="icon-pill" type="button" aria-label="回首頁">
+          <span aria-hidden="true">🏠</span>
+          <span class="pill-label">首頁</span>
+        </button>
+      </div>
+
+      <div id="top-brand" class="top-brand">
+        <span class="brand-paw" aria-hidden="true">🐾</span>
+        <span class="brand-title">貓貓今天又翻車了？</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-collection" class="icon-pill" type="button" aria-label="開啟結局圖鑑與稱號">
+          <span aria-hidden="true">📖</span>
+          <span id="nav-progress-badge" class="badge-count">0/0</span>
+        </button>
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="切換靜音" aria-pressed="false" title="切換音效靜音">
+          <span id="mute-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main id="main-view" class="main-view" aria-live="polite"></main>
+
+    <!-- 轉場倒數遮罩層（微波／手電筒掃描／搓泡泡） -->
+    <div id="countdown-overlay" class="countdown-overlay hidden" role="status" aria-live="assertive"></div>
+
+    <!-- 粒子特效容器 -->
+    <div id="particle-layer" class="particle-layer" aria-hidden="true"></div>
+
+    <!-- 稱號解鎖 Toast 容器 -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- 共用彈窗（圖鑑稱號 / 連續題保護提示） -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div id="modal-sheet" class="modal-sheet"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

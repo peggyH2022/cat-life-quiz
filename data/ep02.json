@@ -1,0 +1,165 @@
+{
+  "episode": "EP.02",
+  "title": "危機升級！黑夜匿蹤與火燒貓掌",
+  "questions": [
+    {
+      "id": "ep02_q01",
+      "series": "居家與外出安全",
+      "host_cat": "cat_06",
+      "difficulty": 2,
+      "bg": "bg_street",
+      "env_fx": "dusk",
+      "layout": "list_3",
+      "countdown": "flashlight_scan",
+      "linked_prev": "ep01_q02",
+      "linked_prev_label": "建議先玩上集：地震停電",
+      "scene_title": "【下集反轉】夜間警報撤離！這回該背哪一咖？",
+      "question": "情境大反轉！空襲警報響起，必須在昏暗街頭低調移動避免暴露行蹤，這時該怎麼準備防災包？",
+      "intro_text": "街燈昏暗、警報聲在遠方迴盪⋯⋯這次不是要讓人找到你，而是要安全低調地移動到避難所！",
+      "intro_cat": "cat_06_idle",
+      "think_cat": "cat_06_think",
+      "options": [
+        {
+          "id": "orange_naked",
+          "label": "直接背上集那咖亮橘反光包",
+          "sub": "上集才學到反光最棒，晚上越亮越安全吧？",
+          "icon": "🚨",
+          "result_level": "fail",
+          "cat_mood": "cat_06_explode",
+          "cameo_cat": "cat_03_fierce",
+          "cameo_label": "巡邏小老虎抓包！",
+          "cat_anim": "cameo",
+          "fx": "alert",
+          "result_img": "assets/results/case2_bag_orange_base.webp",
+          "result_title": "當場抓包！整條街最亮的大燈泡",
+          "dialogue": "反光條在街角閃閃發亮，巡邏小老虎一秒從巷口衝出來把貓貓抓個正著：「抓到了！亮到百米外都看見你！」",
+          "tip": "地震搜救需要「高能見度」，但戰時或夜間低調撤離反而要「降低反光與亮色暴露」，兩者需求恰好相反！",
+          "unlock_hint": "夜間撤離時直接背毫無遮蔽的高反光包"
+        },
+        {
+          "id": "tactical_only",
+          "label": "另外買超帥戰術包（但平時空空的）",
+          "sub": "低調迷彩滿分，只是因為太貴平時根本沒塞物資",
+          "icon": "🪖",
+          "result_level": "partial",
+          "cat_mood": "cat_06_awkward",
+          "cat_anim": "wobble",
+          "fx": "none",
+          "result_img": "assets/results/case2_bag_tactical_empty.webp",
+          "result_title": "成功隱身⋯⋯但包包裡面空空如也！",
+          "dialogue": "完美躲過了巡邏光束！結果坐下來一拉開拉鍊——裡面只剩一包過期濕紙巾跟寂寞的空氣⋯⋯",
+          "tip": "同時維護兩咖防災包容易忘記更新水與乾糧，物資集中在一咖固定檢查才是真正派得上用場的關鍵。",
+          "unlock_hint": "試試看單獨準備另一咖平時沒整理的戰術包"
+        },
+        {
+          "id": "raincover_combo",
+          "label": "亮橘防災包＋套上深色防水背包套",
+          "sub": "平時高能見度救命，需要低調時一秒套罩隱身兼防雨",
+          "icon": "🥷",
+          "result_level": "perfect",
+          "cat_mood": "cat_06_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/case2_bag_raincover.webp",
+          "result_title": "神級雙棲方案！一包搞定地震與匿蹤",
+          "dialogue": "輕輕套上深色防雨罩立刻低調融入夜色，需要求救時扯下罩子秒變亮橘反光包，巡邏完全沒發現！",
+          "tip": "最聰明的做法是「亮橘主包＋收納在側袋的深色防水背包套」：只需維護一份物資，卻能自由切換高能見度與低調防雨模式。",
+          "unlock_hint": "讓原本的亮橘包一秒切換成低調防雨模式"
+        }
+      ]
+    },
+    {
+      "id": "ep02_q02",
+      "series": "居家化學",
+      "host_cat": "cat_02",
+      "difficulty": 2,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "step_sequence",
+      "countdown": "wash_timer",
+      "linked_prev": null,
+      "scene_title": "切完朝天椒手辣到像著火！正確解辣三步驟？",
+      "question": "徒手切完辣椒，雙掌熱辣刺痛到快冒煙！請依序點選 3 個道具填入 ① → ② → ③ 槽位解辣：",
+      "intro_text": "剛切完一大盤紅通通的朝天椒，貓貓忘記戴手套，現在肉球燙到像剛摸過岩漿！快安排急救順序！",
+      "intro_cat": "cat_02_idle",
+      "think_cat": "cat_02_think",
+      "slots": 3,
+      "pool": [
+        { "id": "oil", "emoji": "🫗", "label": "食用油" },
+        { "id": "soap", "emoji": "🫧", "label": "洗碗精" },
+        { "id": "warm", "emoji": "♨️", "label": "微溫水" },
+        { "id": "cold", "emoji": "💧", "label": "狂沖冷水" },
+        { "id": "tooth", "emoji": "🦷", "label": "擠牙膏" }
+      ],
+      "rules": [
+        { "match": "exact", "order": ["oil", "soap", "warm"], "ending": "perfect" },
+        { "match": "contains", "item": "tooth", "ending": "tooth_fail" },
+        { "match": "exact", "order": ["oil", "soap", "cold"], "ending": "cold_rinse_ok" },
+        { "match": "contains", "item": "cold", "ending": "cold_fail" },
+        { "match": "fallback", "ending": "wrong_order" }
+      ],
+      "endings": {
+        "perfect": {
+          "id": "perfect",
+          "result_level": "perfect",
+          "cat_mood": "cat_02_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/case3_paws_clean.webp",
+          "result_title": "清爽得救！香噴噴白嫩肉球回來了",
+          "dialogue": "先用食用油溶解辣椒素，再用洗碗精乳化包覆，最後微溫水沖淨——灼熱感瞬間退散，肉球恢復粉嫩！",
+          "tip": "辣椒素是「脂溶性」而非水溶性：先抹「食用油」溶出辣椒素，再用「洗碗精」乳化油脂，最後用「微溫水」洗去油脂最徹底。",
+          "unlock_hint": "依序完成「油溶 → 乳化 → 溫水沖淨」"
+        },
+        "cold_rinse_ok": {
+          "id": "cold_rinse_ok",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "sparkle",
+          "result_img": "assets/results/case3_paws_clean.webp",
+          "result_title": "大致解辣！但油脂有點難沖乾淨",
+          "dialogue": "呼～前面「油 → 洗碗精」有做對，辣度已經消掉八成！只是最後沖冷水油脂比較滑膩，多搓了兩次才乾淨。",
+          "tip": "已經用食用油溶出並以洗碗精乳化後，最後改用冷水仍能帶走大部分辣椒素，只是「微溫水」去油效率會更好、更清爽。",
+          "unlock_hint": "前兩步先用「食用油 → 洗碗精」，最後改沖冷水"
+        },
+        "tooth_fail": {
+          "id": "tooth_fail",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "冰火五重天！牙膏刺激直接炸毛",
+          "dialogue": "薄荷涼感混著辣椒素灼燒，加上牙膏裡的研磨微粒摩擦皮膚，貓貓雙掌瞬間獲得「辣味鐵砂掌」體驗！",
+          "tip": "牙膏含研磨劑與界面刺激物，不但無法有效溶解辣椒素，還可能刺激受熱發紅的皮膚，千萬別亂塗牙膏止辣。",
+          "unlock_hint": "在步驟裡放進「擠牙膏」試試偏方"
+        },
+        "cold_fail": {
+          "id": "cold_fail",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "越沖越辣！辣椒素全面擴散",
+          "dialogue": "沒有先用油溶解乳化就直接狂沖冷水，辣椒素根本沖不掉反而順著水流擴散到整個手背，辣到炸毛啦！",
+          "tip": "辣椒素不溶於水！直接沖冷水只能短暫麻痺痛覺，一停水就會更辣；務必先「油溶 → 洗碗精乳化」再沖水。",
+          "unlock_hint": "還沒用油與洗碗精乳化前就先「狂沖冷水」（不含牙膏）"
+        },
+        "wrong_order": {
+          "id": "wrong_order",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "順序亂掉啦！肉球還是麻麻熱熱的",
+          "dialogue": "道具都挑對了，可是步驟順序顛倒了！洗碗精還沒碰到油就先沖掉，手上還留著餘辣⋯⋯",
+          "tip": "順序是關鍵：① 先「食用油」抓出脂溶性辣椒素 → ② 再「洗碗精」把油包起來 → ③ 最後「微溫水」一次沖掉！",
+          "unlock_hint": "選齊「油、洗碗精、微溫水」三樣，但把順序排顛倒"
+        }
+      }
+    }
+  ]
+}

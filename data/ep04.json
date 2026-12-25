@@ -1,0 +1,131 @@
+{
+  "episode": "EP.04",
+  "title": "家電與延長線大作戰：別把家裡變火爐！",
+  "questions": [
+    {
+      "id": "ep04_q01",
+      "series": "家電物理",
+      "host_cat": "cat_01",
+      "difficulty": 2,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "list_3",
+      "countdown": "power_check",
+      "linked_prev": null,
+      "scene_title": "冬天好冷！吹風機＋電暖器怎麼插最安全？",
+      "question": "冷氣團來襲，想同時開電暖器跟吹頭髮，延長線怎麼用才不會變隱形火爐？",
+      "intro_cat": "cat_01_idle",
+      "think_cat": "cat_01_think",
+      "options": [
+        {
+          "id": "overload",
+          "label": "吹風機＋電暖器同插一條延長線",
+          "sub": "反正插孔還有剩啊",
+          "icon": "🔌",
+          "result_level": "fail",
+          "cat_mood": "cat_01_explode",
+          "cat_anim": "shiver",
+          "cameo_cat": "cat_03_fierce",
+          "fx": "fire",
+          "result_img": "assets/results/ep04_strip_overload_4plugs.webp",
+          "result_title": "大翻車！插座過載變火爐",
+          "dialogue": "抓到了！1200W＋1000W 遠超一般延長線 1650W 上限，沒跳電內部也快熔掉了！",
+          "tip": "電線發熱遵循焦耳定律（熱量＝電流²×電阻×時間），高功率負載會讓發熱量平方倍劇增。",
+          "unlock_hint": "試試看把吹風機跟電暖器一起插在同一條延長線上"
+        },
+        {
+          "id": "bundled",
+          "label": "只插一台，但把電線綁緊塞地毯下",
+          "sub": "這樣收起來很整齊",
+          "icon": "🪢",
+          "result_level": "fail",
+          "cat_mood": "cat_01_awkward",
+          "cat_anim": "wobble",
+          "fx": "sweat",
+          "result_img": "assets/results/ep04_strip_bundled_fail.webp",
+          "result_title": "危險！隱形積熱小火爐",
+          "dialogue": "電線綁成一綑又塞死角，散熱面積大縮小，熱量悶在裡面一樣會熔化外皮起火！",
+          "tip": "延長線電線務必完全解開攤平，絕不綑綁、重壓或藏於地毯下。",
+          "unlock_hint": "試試看為了整齊把延長線電線綁緊藏進地毯下"
+        },
+        {
+          "id": "wall_safe",
+          "label": "發熱家電插牆壁插座＋電線解開攤平",
+          "sub": "各走各的路最安心",
+          "icon": "🛡️",
+          "result_level": "perfect",
+          "cat_mood": "cat_01_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/ep04_strip_safe_perfect.webp",
+          "result_title": "安全滿分！用電超放心",
+          "dialogue": "高功率發熱電器單獨插牆壁，延長線選 BSMI＋2.0mm²＋過載斷電保護才穩！",
+          "tip": "口訣：發熱家電插牆壁，電線攤開不綑綁。",
+          "unlock_hint": "把高功率發熱家電插牆壁插座並將電線完全攤平"
+        }
+      ]
+    },
+    {
+      "id": "ep04_q02",
+      "series": "居家化學",
+      "host_cat": "cat_02",
+      "difficulty": 1,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "list_3",
+      "countdown": "wash_timer",
+      "linked_prev": null,
+      "scene_title": "快煮壺底結了一層白色硬垢，怎麼洗？",
+      "question": "打開快煮壺發現底部白白一塊塊的，用什麼清潔才不會把壺刷壞？",
+      "intro_cat": "cat_02_idle",
+      "think_cat": "cat_02_think",
+      "options": [
+        {
+          "id": "steel_wool",
+          "label": "拿鋼刷死命猛刷壺底",
+          "sub": "用力刷總會掉吧",
+          "icon": "🧽",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "sweat",
+          "result_img": "assets/results/ep04_kettle_scratch_fail.webp",
+          "result_title": "翻車！不鏽鋼刮花提早生鏽",
+          "dialogue": "水垢沒刷乾淨，反而刮傷不鏽鋼鈍化保護膜，以後更容易卡垢又生鏽啦！",
+          "tip": "白色硬塊是鈣鎂離子析出的碳酸鈣與氫氧化鎂（水垢），切忌用鋼刷或硬菜瓜布猛刷。",
+          "unlock_hint": "試試看用鋼刷用力猛刷不鏽鋼壺底"
+        },
+        {
+          "id": "baking_soda",
+          "label": "倒小蘇打粉進去煮沸",
+          "sub": "萬用小蘇打應該行吧",
+          "icon": "🧂",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "sweat",
+          "result_img": "assets/results/ep04_kettle_scale_partial.webp",
+          "result_title": "白忙一場⋯⋯鹼碰鹼沒反應",
+          "dialogue": "小蘇打跟水垢都是鹼性，兩個互不理睬，水垢還穩穩黏在壺底耶！",
+          "tip": "水垢屬於鹼性鹽類，要用弱酸性清潔劑中和溶解，小蘇打對它幾乎無效。",
+          "unlock_hint": "試試看倒進鹼性的小蘇打粉一起煮沸"
+        },
+        {
+          "id": "citric_acid",
+          "label": "加檸檬酸煮沸後靜置 30～60 分鐘",
+          "sub": "最後用海綿輕抹＋清水煮一次",
+          "icon": "🍋",
+          "result_level": "perfect",
+          "cat_mood": "cat_02_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/ep04_kettle_clean_perfect.webp",
+          "result_title": "亮晶晶！無痛酸鹼中和去垢",
+          "dialogue": "注入八分滿水＋1～2 大匙食品級檸檬酸煮沸靜置，海綿一抹就跟新的一樣！",
+          "tip": "口訣：水垢是鹼要用酸，檸檬酸煮沸靜置免硬刷。",
+          "unlock_hint": "利用弱酸性清潔劑煮沸靜置來中和溶解水垢"
+        }
+      ]
+    }
+  ]
+}
