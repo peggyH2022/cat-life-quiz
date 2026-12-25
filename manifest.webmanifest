@@ -1,0 +1,25 @@
+{
+  "name": "貓貓今天又翻車了？",
+  "short_name": "貓貓翻車",
+  "description": "手機優先純前端連載小遊戲《貓貓今天又翻車了？— 生活常識大挑戰》，透過趣味翻車結局學物理、化學與防災真知識！",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#faf5ea",
+  "background_color": "#faf5ea",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
