@@ -402,3 +402,274 @@ export function evaluateTitles(catalog, allQuestions, persistNew = false) {
     summary,
   };
 }
+
+/* =========================================================
+   純前端存檔備份／匯入（繼承碼 CLQ1 + JSON 檔，含校驗與清理）
+   ========================================================= */
+const BACKUP_PREFIX = "CLQ1";
+const MAX_BACKUP_LENGTH = 65536;
+const SAFE_ID_RE = /^[a-zA-Z0-9_:-]{1,96}$/;
+const ALLOWED_LEVELS = new Set(["perfect", "partial", "fail"]);
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function fnv1a32Hex(str) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < str.length; i += 1) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
+function utf8ToBase64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return window.btoa(binary);
+}
+
+function base64ToUtf8(b64) {
+  const binary = window.atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+function sanitizeImportedSave(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return null;
+  }
+
+  const out = createEmptySave();
+  if (typeof raw.attempts === "number" && Number.isFinite(raw.attempts) && raw.attempts >= 0) {
+    out.attempts = Math.min(1000000, Math.floor(raw.attempts));
+  }
+
+  if (raw.questions && typeof raw.questions === "object" && !Array.isArray(raw.questions)) {
+    for (const [qId, rec] of Object.entries(raw.questions)) {
+      if (FORBIDDEN_KEYS.has(qId) || !SAFE_ID_RE.test(qId)) continue;
+      if (!rec || typeof rec !== "object" || Array.isArray(rec)) continue;
+      const lastEnding =
+        typeof rec.lastEnding === "string" && SAFE_ID_RE.test(rec.lastEnding)
+          ? rec.lastEnding
+          : null;
+      const attempts =
+        typeof rec.attempts === "number" && Number.isFinite(rec.attempts) && rec.attempts >= 0
+          ? Math.min(100000, Math.floor(rec.attempts))
+          : 0;
+      const perfect = Boolean(rec.perfect);
+      const cleared = Boolean(rec.cleared) || perfect;
+      out.questions[qId] = { cleared, perfect, attempts, lastEnding };
+    }
+  }
+
+  if (raw.endings && typeof raw.endings === "object" && !Array.isArray(raw.endings)) {
+    for (const [eKey, rec] of Object.entries(raw.endings)) {
+      if (FORBIDDEN_KEYS.has(eKey) || !SAFE_ID_RE.test(eKey) || !eKey.includes(":")) continue;
+      if (!rec || typeof rec !== "object" || Array.isArray(rec)) continue;
+      const level = ALLOWED_LEVELS.has(rec.level) ? rec.level : "fail";
+      const unlockedAt =
+        typeof rec.unlockedAt === "number" && Number.isFinite(rec.unlockedAt) && rec.unlockedAt > 0
+          ? Math.floor(rec.unlockedAt)
+          : Date.now();
+      out.endings[eKey] = { unlockedAt, level };
+    }
+  }
+
+  if (Array.isArray(raw.unlockedTitles)) {
+    const titleSet = new Set(["rookie"]);
+    for (const id of raw.unlockedTitles) {
+      if (typeof id === "string" && !FORBIDDEN_KEYS.has(id) && SAFE_ID_RE.test(id)) {
+        titleSet.add(id);
+      }
+    }
+    out.unlockedTitles = Array.from(titleSet);
+  }
+
+  return out;
+}
+
+/**
+ * 匯出精簡繼承碼（格式：CLQ1:<8碼校驗>:<base64>）
+ */
+export function exportSaveCode() {
+  const data = loadSaveData();
+  const compact = {
+    v: 1,
+    a: data.attempts,
+    q: data.questions,
+    e: data.endings,
+    t: data.unlockedTitles,
+  };
+  const b64 = utf8ToBase64(JSON.stringify(compact));
+  const checksum = fnv1a32Hex(b64);
+  return `${BACKUP_PREFIX}:${checksum}:${b64}`;
+}
+
+/**
+ * 匯出完整格式化 JSON 備份檔文字
+ */
+export function exportSaveJson() {
+  const payload = {
+    app: "cat-life-quiz",
+    formatVersion: 1,
+    exportedAt: new Date().toISOString(),
+    save: loadSaveData(),
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+/**
+ * 解析並驗證繼承碼或 JSON 備份字串（不含任何副作用）
+ */
+export function parseAndValidateBackup(rawText) {
+  if (typeof rawText !== "string") {
+    return { ok: false, error: "請先貼上繼承碼或選擇備份檔。" };
+  }
+  const trimmed = rawText.trim();
+  if (!trimmed) {
+    return { ok: false, error: "內容為空，請先貼上繼承碼或選擇備份檔。" };
+  }
+  if (trimmed.length > MAX_BACKUP_LENGTH) {
+    return { ok: false, error: "備份內容超過 64 KB 上限，請確認檔案是否正確。" };
+  }
+
+  let candidateObj = null;
+
+  if (trimmed.startsWith(`${BACKUP_PREFIX}:`)) {
+    const cleaned = trimmed.replace(/\s+/g, "");
+    const parts = cleaned.split(":");
+    if (parts.length !== 3 || parts[0] !== BACKUP_PREFIX) {
+      return { ok: false, error: "繼承碼格式不正確，請重新完整複製。" };
+    }
+    const [, checksum, b64] = parts;
+    if (!/^[0-9a-f]{8}$/i.test(checksum) || !b64) {
+      return { ok: false, error: "繼承碼校驗碼格式錯誤，請確認未遺漏字元。" };
+    }
+    if (fnv1a32Hex(b64) !== checksum.toLowerCase()) {
+      return { ok: false, error: "繼承碼校驗未通過（可能複製漏字或誤改），請重新複製。" };
+    }
+    try {
+      const parsed = JSON.parse(base64ToUtf8(b64));
+      if (!parsed || typeof parsed !== "object" || parsed.v !== 1) {
+        return { ok: false, error: "繼承碼版本不支援或資料損毀。" };
+      }
+      candidateObj = {
+        version: 1,
+        attempts: parsed.a,
+        questions: parsed.q,
+        endings: parsed.e,
+        unlockedTitles: parsed.t,
+      };
+    } catch {
+      return { ok: false, error: "繼承碼解碼失敗，請確認已完整複製。" };
+    }
+  } else {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === "object" && parsed.save && typeof parsed.save === "object") {
+        candidateObj = parsed.save;
+      } else {
+        candidateObj = parsed;
+      }
+    } catch {
+      return { ok: false, error: "無法辨識格式，請貼上 CLQ1 開頭的繼承碼或 .json 備份檔。" };
+    }
+  }
+
+  const sanitized = sanitizeImportedSave(candidateObj);
+  if (!sanitized) {
+    return { ok: false, error: "備份資料結構無效，請確認來源檔案正確。" };
+  }
+
+  const hasAnyKeys =
+    Object.keys(sanitized.endings).length > 0 ||
+    Object.keys(sanitized.questions).length > 0 ||
+    sanitized.attempts > 0;
+  if (!hasAnyKeys && !trimmed.startsWith(`${BACKUP_PREFIX}:`)) {
+    return { ok: false, error: "檔案中未偵測到有效的遊戲進度資料。" };
+  }
+
+  return {
+    ok: true,
+    data: sanitized,
+    endingCount: Object.keys(sanitized.endings).length,
+    perfectCount: Object.values(sanitized.questions).filter((q) => q.perfect).length,
+  };
+}
+
+/**
+ * 匯入備份存檔（預設採 merge 智慧合併，保留兩邊已解鎖結局與最佳通關紀錄）
+ */
+export function importSaveBackup(rawText, mode = "merge") {
+  const parsed = parseAndValidateBackup(rawText);
+  if (!parsed.ok) {
+    return parsed;
+  }
+
+  const incoming = parsed.data;
+  const current = loadSaveData();
+  const prevEndingCount = Object.keys(current.endings).length;
+
+  let nextSave;
+  if (mode === "replace") {
+    nextSave = incoming;
+  } else {
+    nextSave = createEmptySave();
+    nextSave.attempts = Math.max(current.attempts, incoming.attempts);
+
+    const allQIds = new Set([
+      ...Object.keys(current.questions),
+      ...Object.keys(incoming.questions),
+    ]);
+    for (const qId of allQIds) {
+      const a = current.questions[qId];
+      const b = incoming.questions[qId];
+      if (a && b) {
+        const perfect = Boolean(a.perfect || b.perfect);
+        nextSave.questions[qId] = {
+          cleared: Boolean(a.cleared || b.cleared || perfect),
+          perfect,
+          attempts: Math.max(a.attempts || 0, b.attempts || 0),
+          lastEnding: b.lastEnding || a.lastEnding || null,
+        };
+      } else {
+        nextSave.questions[qId] = { ...(b || a) };
+      }
+    }
+
+    const allEKeys = new Set([
+      ...Object.keys(current.endings),
+      ...Object.keys(incoming.endings),
+    ]);
+    for (const eKey of allEKeys) {
+      const a = current.endings[eKey];
+      const b = incoming.endings[eKey];
+      if (a && b) {
+        nextSave.endings[eKey] = {
+          unlockedAt: Math.min(a.unlockedAt || Date.now(), b.unlockedAt || Date.now()),
+          level: a.level || b.level,
+        };
+      } else {
+        nextSave.endings[eKey] = { ...(b || a) };
+      }
+    }
+
+    nextSave.unlockedTitles = Array.from(
+      new Set(["rookie", ...(current.unlockedTitles || []), ...(incoming.unlockedTitles || [])])
+    );
+  }
+
+  const saved = saveData(nextSave);
+  const totalEndings = Object.keys(saved.endings).length;
+  return {
+    ok: true,
+    save: saved,
+    totalEndings,
+    addedEndings: Math.max(0, totalEndings - prevEndingCount),
+  };
+}

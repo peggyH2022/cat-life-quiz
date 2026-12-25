@@ -10,8 +10,11 @@
 
 import {
   evaluateTitles,
+  exportSaveCode,
+  exportSaveJson,
   getProgressSummary,
   getQuestionEndings,
+  importSaveBackup,
   isQuestionCleared,
   isQuestionPerfect,
   loadSaveData,
@@ -230,7 +233,9 @@ function showTitleToast(newTitles) {
       const heading = document.createElement("span");
       heading.className = "toast-title";
       heading.textContent =
-        title.track === "orthodox"
+        title.track === "system"
+          ? title.name
+          : title.track === "orthodox"
           ? `稱號升級！${title.name}`
           : `解鎖稱號！${title.name}`;
 
@@ -2093,9 +2098,19 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
     afterModalMount = renderEndingEpisodeIndex(summary, frag);
   }
 
-  // 重置紀錄區
+  // 底部功能列（左側備份／匯入存檔，右側清除存檔，維持同行零增高）
   const danger = document.createElement("div");
   danger.className = "danger-zone";
+
+  const backupBtn = document.createElement("button");
+  backupBtn.type = "button";
+  backupBtn.className = "btn-text-backup";
+  backupBtn.textContent = "📦 備份／匯入存檔";
+  backupBtn.addEventListener("click", () => {
+    playClick();
+    openBackupPopup(activeTab, titleTrack);
+  });
+
   const resetBtn = document.createElement("button");
   resetBtn.type = "button";
   resetBtn.className = "btn-text-danger";
@@ -2107,13 +2122,220 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
       renderHome();
     }
   });
-  danger.appendChild(resetBtn);
+  danger.append(backupBtn, resetBtn);
   frag.appendChild(danger);
 
   openModal(frag);
   if (afterModalMount) {
     afterModalMount();
   }
+}
+
+/**
+ * 次級彈窗：純前端存檔備份／匯入（繼承碼複製貼上＋.json 檔案下載／選檔）
+ */
+function openBackupPopup(returnTab = "titles", returnTrack = null) {
+  const frag = document.createDocumentFragment();
+
+  const header = document.createElement("div");
+  header.className = "detail-popup-header";
+  const title = document.createElement("h4");
+  title.className = "detail-popup-title";
+  title.textContent = "📦 換機備份／匯入存檔";
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "icon-btn";
+  closeBtn.setAttribute("aria-label", "關閉備份視窗");
+  closeBtn.textContent = "✕";
+  closeBtn.addEventListener("click", () => {
+    playClick();
+    closeDetailPopup();
+  });
+  header.append(title, closeBtn);
+
+  // 區塊 1：匯出給新手機
+  const exportSec = document.createElement("div");
+  exportSec.className = "backup-section";
+
+  const exportLabel = document.createElement("div");
+  exportLabel.className = "backup-label";
+  exportLabel.textContent = "1. 匯出目前進度（貼到 LINE Keep 或下載備份檔）";
+
+  const codeBox = document.createElement("textarea");
+  codeBox.className = "backup-textarea";
+  codeBox.readOnly = true;
+  codeBox.rows = 3;
+  codeBox.value = exportSaveCode();
+  codeBox.setAttribute("aria-label", "目前存檔繼承碼");
+  codeBox.addEventListener("click", () => codeBox.select());
+
+  const exportBtns = document.createElement("div");
+  exportBtns.className = "btn-row";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "btn btn-primary btn-sm";
+  copyBtn.textContent = "📋 複製繼承碼";
+  copyBtn.addEventListener("click", async () => {
+    playClick();
+    const code = codeBox.value;
+    let copied = false;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(code);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+    if (!copied) {
+      codeBox.focus();
+      codeBox.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      }
+    }
+    setStatus(
+      copied ? "✅ 已複製繼承碼！可貼到 LINE Keep 或備忘錄保存。" : "⚠️ 請長按上方框內文字手動複製。",
+      copied ? "ok" : "warn"
+    );
+  });
+
+  const downloadBtn = document.createElement("button");
+  downloadBtn.type = "button";
+  downloadBtn.className = "btn btn-secondary btn-sm";
+  downloadBtn.textContent = "💾 下載 .json";
+  downloadBtn.addEventListener("click", () => {
+    playClick();
+    const jsonText = exportSaveJson();
+    const now = new Date();
+    const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(
+      now.getDate()
+    ).padStart(2, "0")}`;
+    const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `cat-life-quiz-backup-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus("💾 已下載備份檔！換手機時點下方「選擇 .json 檔」即可還原。", "ok");
+  });
+
+  exportBtns.append(copyBtn, downloadBtn);
+  exportSec.append(exportLabel, codeBox, exportBtns);
+
+  // 區塊 2：匯入並合併進度
+  const importSec = document.createElement("div");
+  importSec.className = "backup-section";
+
+  const importLabel = document.createElement("div");
+  importLabel.className = "backup-label";
+  importLabel.textContent = "2. 匯入舊手機紀錄（自動與本機進度合併保留）";
+
+  const inputBox = document.createElement("textarea");
+  inputBox.className = "backup-textarea";
+  inputBox.rows = 3;
+  inputBox.placeholder = "貼上 CLQ1:... 繼承碼，或點下方選擇 .json 備份檔";
+  inputBox.setAttribute("aria-label", "貼上繼承碼或備份檔內容");
+
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = ".json,.txt,application/json,text/plain";
+  fileInput.className = "hidden";
+
+  const importBtns = document.createElement("div");
+  importBtns.className = "btn-row";
+
+  const applyBtn = document.createElement("button");
+  applyBtn.type = "button";
+  applyBtn.className = "btn btn-primary btn-sm";
+  applyBtn.textContent = "📥 匯入並還原";
+
+  const fileBtn = document.createElement("button");
+  fileBtn.type = "button";
+  fileBtn.className = "btn btn-secondary btn-sm";
+  fileBtn.textContent = "📂 選擇 .json 檔";
+
+  const statusEl = document.createElement("p");
+  statusEl.className = "backup-status hidden";
+
+  function setStatus(msg, tone = "ok") {
+    statusEl.textContent = msg;
+    statusEl.className = `backup-status tone-${tone}`;
+  }
+
+  function handleImportText(rawText) {
+    const res = importSaveBackup(rawText, "merge");
+    if (!res.ok) {
+      setStatus(`❌ ${res.error}`, "fail");
+      return;
+    }
+
+    evaluateTitles(state.catalog, state.allQuestions, true);
+    updateTopBar();
+    if (state.view === "home") {
+      renderHome();
+    } else if (state.view === "serial") {
+      renderSerialView();
+    } else if (state.view === "topic") {
+      if (state.selectedCatId) {
+        renderCatTopicDetailView(state.selectedCatId, state.selectedCatTab || "active");
+      } else {
+        renderTopicView();
+      }
+    }
+
+    // 關閉備份次級彈窗並重繪圖鑑彈窗，立刻顯示還原後的進度與稱號
+    closeDetailPopup();
+    openCollectionModal(returnTab, returnTrack);
+    showTitleToast([
+      {
+        track: "system",
+        icon: "📦",
+        name: `存檔匯入成功（已解鎖 ${res.totalEndings} 結局）`,
+        desc: res.addedEndings > 0 ? `本次新增匯入 ${res.addedEndings} 個結局紀錄` : "已與本機進度完成合併",
+      },
+    ]);
+  }
+
+  applyBtn.addEventListener("click", () => {
+    playClick();
+    handleImportText(inputBox.value);
+  });
+
+  fileBtn.addEventListener("click", () => {
+    playClick();
+    fileInput.value = "";
+    fileInput.click();
+  });
+
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    if (file.size > 65536) {
+      setStatus("❌ 檔案超過 64 KB 上限，請確認是否選錯檔案。", "fail");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      handleImportText(String(reader.result || ""));
+    };
+    reader.onerror = () => {
+      setStatus("❌ 讀取檔案失敗，請重試。", "fail");
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  importBtns.append(applyBtn, fileBtn);
+  importSec.append(importLabel, inputBox, fileInput, importBtns);
+
+  frag.append(header, exportSec, importSec, statusEl);
+  openDetailPopup(frag);
 }
 
 function createEndingCard(end, unlocked) {

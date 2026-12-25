@@ -2438,7 +2438,19 @@ button:focus-visible {
   padding-top: 8px;
   border-top: 1px dashed var(--line);
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-text-backup {
+  background: none;
+  border: none;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 6px;
+  cursor: pointer;
 }
 
 .btn-text-danger {
@@ -2448,6 +2460,71 @@ button:focus-visible {
   font-size: 0.78rem;
   font-weight: 700;
   padding: 4px 8px;
+}
+
+/* 備份／匯入存檔彈窗 */
+.backup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--paper-bg);
+}
+
+.backup-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.backup-textarea {
+  width: 100%;
+  resize: none;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 8px 10px;
+  word-break: break-all;
+}
+
+.backup-textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.btn-sm {
+  padding: 9px 10px;
+  font-size: 0.82rem;
+}
+
+.backup-status {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.backup-status.tone-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.backup-status.tone-warn {
+  background: var(--warn-soft);
+  color: #9b6414;
+}
+
+.backup-status.tone-fail {
+  background: var(--fail-soft);
+  color: var(--fail);
 }
 
 @media (max-width: 360px) {
