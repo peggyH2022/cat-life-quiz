@@ -742,6 +742,12 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.auto-deck-wrap {
+  flex-shrink: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
 .deck-scroller {
   display: flex;
   overflow-x: auto;
@@ -844,6 +850,52 @@ button:focus-visible {
 .q-row-btn:hover:not(:disabled) {
   border-color: var(--accent);
   background: #fff9f2;
+}
+
+/* 總主持虎斑「隨機客串」關卡按鈕 */
+.random-cameo-slot {
+  padding: 0 2px;
+  margin-bottom: 8px;
+}
+
+.random-cameo-btn {
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, #fffdf8 0%, #fff4e3 100%);
+  box-shadow: 0 3px 0 rgba(201, 100, 50, 0.16);
+  padding: 10px 14px 10px 10px;
+}
+
+.random-cameo-btn:hover:not(:disabled) {
+  border-color: var(--accent-dark);
+  background: linear-gradient(135deg, #fffdf8 0%, #ffebd0 100%);
+}
+
+.random-cameo-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  background: var(--gold-soft);
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.random-cameo-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.random-cameo-dice {
+  font-size: 2.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(71, 54, 43, 0.16));
+  transform: rotate(-6deg);
 }
 
 .q-row-btn.locked,
@@ -1259,6 +1311,12 @@ button:focus-visible {
   justify-content: center;
   font-size: 1.35rem;
   flex-shrink: 0;
+}
+
+.list-3-icon svg {
+  width: 30px;
+  height: 30px;
+  display: block;
 }
 
 .list-3-body {

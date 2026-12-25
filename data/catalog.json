@@ -148,46 +148,42 @@
         "id": "rookie",
         "icon": "🐣",
         "name": "新手貓奴",
-        "min_cleared": 0,
-        "min_perfect": 0,
+        "min_perfect_episodes": 0,
         "desc": "剛踏進貓貓生活實驗室的見習生"
       },
       {
         "id": "apprentice",
         "icon": "🐾",
         "name": "生活見習生",
-        "min_cleared": 1,
-        "min_perfect": 0,
-        "desc": "完成第 1 道挑戰，開始練就防翻車直覺"
-      },
-      {
-        "id": "expert",
-        "icon": "🌟",
-        "name": "居家達人",
-        "min_cleared": 2,
-        "min_perfect": 1,
-        "desc": "成功通關 2 題並拿過完美評價"
+        "min_perfect_episodes": 10,
+        "desc": "累計完美通關 10 個 EP，正式練就防翻車直覺"
       },
       {
         "id": "master",
         "icon": "💡",
         "name": "常識高手",
-        "min_cleared": 3,
-        "min_perfect": 2,
-        "desc": "家電、防災、化學都難不倒你"
+        "min_perfect_episodes": 20,
+        "desc": "累計完美通關 20 個 EP，家電、防災、化學都難不倒你"
+      },
+      {
+        "id": "expert",
+        "icon": "🌟",
+        "name": "居家達人",
+        "min_perfect_episodes": 30,
+        "desc": "累計完美通關 30 個 EP，居家生活難題信手拈來"
       },
       {
         "id": "legend",
         "icon": "👑",
         "name": "傳說生活王",
-        "min_cleared": 4,
-        "min_perfect": 4,
-        "desc": "累計 4 題以上完美制霸！貓貓們的救星"
+        "min_perfect_episodes": 40,
+        "desc": "累計完美通關 40 個 EP！貓貓們的終極救星"
       }
     ],
     "quirky": [
       {
         "id": "penguin_friend",
+        "category": "quirky",
         "icon": "🐧",
         "name": "南極企鵝之友",
         "desc": "微波便當放正中間，成功召喚戴毛帽的南極企鵝",
@@ -198,6 +194,7 @@
       },
       {
         "id": "caught_by_tiger",
+        "category": "quirky",
         "icon": "🐯",
         "name": "被老虎抓走的人",
         "desc": "夜間匿蹤還背著超亮反光包，被小老虎巡邏員當場抓包",
@@ -208,6 +205,7 @@
       },
       {
         "id": "spicy_palm",
+        "category": "quirky",
         "icon": "🌶️",
         "name": "辣味鐵砂掌",
         "desc": "切完辣椒用冷水或牙膏急救，喜提冒火貓掌",
@@ -218,6 +216,7 @@
       },
       {
         "id": "amphibious_prepper",
+        "category": "quirky",
         "icon": "🥷",
         "name": "雙棲防災達人",
         "desc": "地震停電（上集）與戰時匿蹤（下集）雙雙完美過關",
@@ -227,12 +226,193 @@
         }
       },
       {
-        "id": "collector_king",
-        "icon": "🏆",
-        "name": "全結局收集王",
-        "desc": "收集完目前題庫中所有的成功與翻車結局",
+        "id": "bacteria_party_host",
+        "category": "quirky",
+        "icon": "🦠",
+        "name": "細菌派對主辦人",
+        "desc": "燉肉室溫放到隔夜＋生肉放室溫退冰，兩場細菌溫泉派對都辦好辦滿",
         "rule": {
-          "type": "all_collected"
+          "type": "all_endings",
+          "ending_ids": ["ep03_q01:overnight", "ep06_q01:counter_all_day"]
+        }
+      },
+      {
+        "id": "thermos_sommelier",
+        "category": "quirky",
+        "icon": "🍾",
+        "name": "保溫瓶侍酒師",
+        "desc": "保溫瓶裝拿鐵放整天釀成香檳炸彈或高壓噴濺開瓶",
+        "rule": {
+          "type": "any_ending",
+          "ending_ids": ["ep05_q01:all_day", "ep05_q01:force_open"]
+        }
+      },
+      {
+        "id": "human_fire_alarm",
+        "category": "quirky",
+        "icon": "🔥",
+        "name": "人形走火警報器",
+        "desc": "延長線高功率過載與綑綁積熱雙雙翻車，家電安全警報狂響",
+        "rule": {
+          "type": "all_endings",
+          "ending_ids": ["ep04_q01:overload", "ep04_q01:bundled"]
+        }
+      },
+      {
+        "id": "scratch_legend",
+        "category": "quirky",
+        "icon": "✨",
+        "name": "刮花界傳奇",
+        "desc": "快煮壺、保鮮盒、玻璃罐與不沾鍋通通被硬刷金屬刮花一遍",
+        "rule": {
+          "type": "all_endings",
+          "ending_ids": [
+            "ep04_q02:steel_wool",
+            "ep05_q02:rough_sponge",
+            "ep06_q02:metal_ruler_scrape",
+            "ep08_q01:steel_wool_scrub"
+          ]
+        }
+      },
+      {
+        "id": "enzyme_terminator",
+        "category": "quirky",
+        "icon": "🍯",
+        "name": "酵素終結者",
+        "desc": "結晶蜂蜜直接大火滾水或高溫微波，把營養酵素通通煮光光",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep07_q01:boil_or_microwave"
+        }
+      },
+      {
+        "id": "foil_jam_master",
+        "category": "quirky",
+        "icon": "✂️",
+        "name": "鋁箔卡刀師傅",
+        "desc": "刀口已經嚴重缺角變形還硬剪鋁箔紙，讓鋁箔卡在缺口裡",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep07_q02:chipped_foil_fail"
+        }
+      },
+      {
+        "id": "polar_water_god",
+        "category": "quirky",
+        "icon": "💧",
+        "name": "兩極化水神",
+        "desc": "整天幾乎不喝水與一次猛灌超量喝水兩個極端結局全解鎖",
+        "rule": {
+          "type": "all_endings",
+          "ending_ids": ["ep07_q03:barely_drink", "ep07_q03:chug_all_at_once"]
+        }
+      },
+      {
+        "id": "moon_crater_artist",
+        "category": "quirky",
+        "icon": "🌕",
+        "name": "月球表面藝術家",
+        "desc": "水煮蛋室溫乾剝，成功雕刻出坑坑洞洞的月球表面蛋",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep08_q02:peel_dry_crater"
+        }
+      },
+      {
+        "id": "cold_myth_defender",
+        "category": "quirky",
+        "icon": "❄️",
+        "name": "雪花冤案辯護人",
+        "desc": "發現「低溫本身不是病毒」，揭開吹冷風感冒的常見迷思",
+        "rule": {
+          "type": "ending",
+          "ending_id": "ep08_q03:cold_is_virus_myth"
+        }
+      },
+      {
+        "id": "fierce_tiger_regular",
+        "category": "collector",
+        "icon": "🐯",
+        "name": "虎視眈眈常客",
+        "desc": "累計觸發 5 個小老虎巡邏員登場抓包的大翻車結局",
+        "rule": {
+          "type": "cameo_count",
+          "cameo_cat": "cat_03_fierce",
+          "min_count": 5
+        }
+      },
+      {
+        "id": "kitchen_disaster_maker",
+        "category": "collector",
+        "icon": "🍳",
+        "name": "廚房災難製造機",
+        "desc": "食物保存與微波料理系列累計觸發 8 個大翻車結局",
+        "rule": {
+          "type": "series_level_count",
+          "series": ["食物保存", "微波料理"],
+          "level": "fail",
+          "min_count": 8
+        }
+      },
+      {
+        "id": "home_wrecker_king",
+        "category": "collector",
+        "icon": "💥",
+        "name": "居家破壞王",
+        "desc": "保鮮盒刮傷、罐子刮傷／霧化、剪刀報銷、不沾鍋毀損、延長線焦黑全解鎖",
+        "rule": {
+          "type": "all_groups",
+          "groups": [
+            ["ep05_q02:rough_sponge"],
+            ["ep06_q02:metal_ruler_scrape", "ep06_q02:alcohol_spray"],
+            ["ep07_q02:whetstone_ruin"],
+            ["ep08_q01:cold_water_shock", "ep08_q01:steel_wool_scrub"],
+            ["ep04_q01:overload"]
+          ]
+        }
+      },
+      {
+        "id": "collector_10",
+        "category": "collector",
+        "icon": "🥉",
+        "name": "見習生全圖鑑制霸",
+        "desc": "累計 10 個 EP 全結局制霸（所有成功與翻車結局全收齊）",
+        "rule": {
+          "type": "completed_episodes",
+          "min_episodes": 10
+        }
+      },
+      {
+        "id": "collector_20",
+        "category": "collector",
+        "icon": "🥈",
+        "name": "高手全圖鑑制霸",
+        "desc": "累計 20 個 EP 全結局制霸，各種花式翻車都看透",
+        "rule": {
+          "type": "completed_episodes",
+          "min_episodes": 20
+        }
+      },
+      {
+        "id": "collector_30",
+        "category": "collector",
+        "icon": "🥇",
+        "name": "達人全圖鑑制霸",
+        "desc": "累計 30 個 EP 全結局制霸，貓貓實驗室的活百科",
+        "rule": {
+          "type": "completed_episodes",
+          "min_episodes": 30
+        }
+      },
+      {
+        "id": "collector_40",
+        "category": "collector",
+        "icon": "🏆",
+        "name": "傳說圖鑑",
+        "desc": "累計 40 個 EP 全結局制霸！登峰造極的究極收集狂",
+        "rule": {
+          "type": "completed_episodes",
+          "min_episodes": 40
         }
       }
     ]

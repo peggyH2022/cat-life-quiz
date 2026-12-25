@@ -126,7 +126,49 @@ const SVG_PRESETS = {
       <rect x="90" y="74" width="14" height="5" rx="2" fill="#7D4C2D"/>
     </svg>
   `,
+  shallow_box: `
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 22 15 Q 24 10 26 15" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 32 13 Q 34 8 36 13" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 42 15 Q 44 10 46 15" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 10 29 L 54 29 L 50 49 Q 49 52 46 52 L 18 52 Q 15 52 14 49 Z" fill="#EAF5FA" stroke="#5A86A3" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 14 36 L 50 36 L 47.5 48 Q 47 49.5 45 49.5 L 19 49.5 Q 17 49.5 16.5 48 Z" fill="#E39758"/>
+      <rect x="20" y="39" width="8" height="6" rx="2" fill="#9E562E"/>
+      <rect x="31" y="38" width="9" height="7" rx="2" fill="#8B4724"/>
+      <circle cx="44" cy="43" r="3" fill="#D96B38"/>
+      <rect x="7" y="22" width="50" height="7" rx="3.5" fill="#8CC5E3" stroke="#4D7A96" stroke-width="2.4"/>
+      <rect x="5" y="25" width="5" height="9" rx="2" fill="#5A86A3"/>
+      <rect x="54" y="25" width="5" height="9" rx="2" fill="#5A86A3"/>
+    </svg>
+  `,
+  chipped_scissors: `
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 27 32 L 54 10 L 57 14 L 49 21 L 46 18 L 43 24 L 38 22 L 36 28 L 29 35 Z" fill="#CBD3DA" stroke="#5C493C" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 28 33 L 58 31 L 56 37 L 48 36 L 45 40 L 40 36 L 29 38 Z" fill="#AEB8C2" stroke="#5C493C" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="44" cy="18" r="2.2" fill="#B85D3B"/>
+      <circle cx="47" cy="34" r="2" fill="#B85D3B"/>
+      <line x1="39" y1="15" x2="36" y2="10" stroke="#D65A53" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="49" y1="24" x2="54" y2="23" stroke="#D65A53" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="29" cy="35" r="3.2" fill="#7D4C2D"/>
+      <circle cx="17" cy="24" r="8" fill="none" stroke="#D65A53" stroke-width="4.2"/>
+      <circle cx="17" cy="46" r="8" fill="none" stroke="#D65A53" stroke-width="4.2"/>
+      <line x1="23" y1="29" x2="29" y2="35" stroke="#D65A53" stroke-width="4" stroke-linecap="round"/>
+      <line x1="23" y1="41" x2="29" y2="35" stroke="#D65A53" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  `,
 };
+
+/**
+ * Fisher-Yates 隨機洗牌（回傳新陣列，不更動原始題庫陣列）
+ */
+function shuffleArray(items) {
+  const arr = [...(items || [])];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 export function getSvgPreset(presetName) {
   const svgMarkup = SVG_PRESETS[presetName];
@@ -145,7 +187,7 @@ export function renderGrid3(question, container, onSelect) {
   const wrap = document.createElement("div");
   wrap.className = "grid-3-wrap";
 
-  for (const opt of question.options || []) {
+  for (const opt of shuffleArray(question.options)) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "grid-3-card";
@@ -194,7 +236,7 @@ export function renderList3(question, container, onSelect) {
   const wrap = document.createElement("div");
   wrap.className = "list-3-wrap";
 
-  for (const opt of question.options || []) {
+  for (const opt of shuffleArray(question.options)) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "list-3-card";
@@ -202,7 +244,14 @@ export function renderList3(question, container, onSelect) {
 
     const iconBox = document.createElement("div");
     iconBox.className = "list-3-icon";
-    if (opt.visual_type === "image" && opt.visual_value) {
+    if (opt.visual_type === "svg_preset") {
+      const svgNode = getSvgPreset(opt.visual_value);
+      if (svgNode) {
+        iconBox.appendChild(svgNode);
+      } else {
+        iconBox.textContent = opt.icon || "🐾";
+      }
+    } else if (opt.visual_type === "image" && opt.visual_value) {
       iconBox.appendChild(createSafeImage(opt.visual_value, opt.label));
     } else {
       iconBox.textContent = opt.icon || "🎒";
@@ -264,7 +313,7 @@ export function evaluateSequenceRules(selectedIds, rules = []) {
  */
 export function renderStepSequence(question, container, onSubmit) {
   const slotCount = Number(question.slots) || 3;
-  const pool = question.pool || [];
+  const pool = shuffleArray(question.pool);
   const poolMap = new Map(pool.map((item) => [item.id, item]));
   const selected = new Array(slotCount).fill(null);
 

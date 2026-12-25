@@ -60,6 +60,8 @@ const state = {
   currentQuestion: null,
   phase: "intro", // intro | choice | countdown | result
   activeTimers: [],
+  mainAutoDeck: null,
+  modalAutoDeck: null,
 };
 
 const dom = {
@@ -616,20 +618,7 @@ function renderTopicView() {
     card.append(av, nm, ct);
     card.addEventListener("click", () => {
       playClick();
-      if (isHostRandom) {
-        // 先優先登場「總主持 cat_04 主導且尚未完美過關」的專屬關卡，之後再導入隨機池
-        const unfinishedHostQs = state.allQuestions.filter(
-          (q) => q.host_cat === "cat_04" && !isQuestionPerfect(q.id)
-        );
-        const hostIdSet = new Set(unfinishedHostQs.map((q) => q.id));
-        const restQs = state.allQuestions.filter((q) => !hostIdSet.has(q.id));
-        const queue = [...unfinishedHostQs, ...shuffleQuestions(restQs)];
-        if (queue.length > 0) {
-          tryStartQuestion(queue[0], queue, 0, true, "random");
-        }
-      } else {
-        renderCatTopicDetailView(cat.id, "active");
-      }
+      renderCatTopicDetailView(cat.id, "active");
     });
 
     roster.appendChild(card);
@@ -646,116 +635,286 @@ function isQuestionAllEndingsUnlocked(question) {
 }
 
 /**
- * 以每 3 關為一頁的橫向左右滑動輪播（支援觸控滑動、圓點與左右箭頭切換）
+ * 方案 A：共用動態高度自動分頁引擎
+ * 先於同幀量測容器剩餘可用高度與各卡片實際高度，塞得下就單頁呈現、會超出需要滑動才自動拆成左右滑動多頁。
  */
-function renderPagedQuestionDeck(questions, queue, hostCard) {
-  const PAGE_SIZE = 3;
-  const pages = [];
-  for (let i = 0; i < questions.length; i += PAGE_SIZE) {
-    pages.push(questions.slice(i, i + PAGE_SIZE));
-  }
-
-  const scroller = document.createElement("div");
-  scroller.className = "deck-scroller";
-
-  pages.forEach((pageQs) => {
-    const pageEl = document.createElement("div");
-    pageEl.className = "deck-page";
-    pageQs.forEach((q) => {
-      const qIdx = queue.findIndex((item) => item.id === q.id);
-      pageEl.appendChild(
-        createQuestionRowButton(q, queue, qIdx >= 0 ? qIdx : 0, {
-          showEpisode: false,
-          showLinkedTag: false,
-          entryMode: "topic",
-        })
-      );
-    });
-    scroller.appendChild(pageEl);
-  });
-
-  hostCard.appendChild(scroller);
-
-  if (pages.length <= 1) return;
-
-  const pager = document.createElement("div");
-  pager.className = "deck-pager";
-
-  const prevBtn = document.createElement("button");
-  prevBtn.type = "button";
-  prevBtn.className = "deck-arrow-btn";
-  prevBtn.setAttribute("aria-label", "上一頁關卡");
-  prevBtn.textContent = "‹";
-
-  const dotsWrap = document.createElement("div");
-  dotsWrap.className = "deck-dots";
-  const dotBtns = pages.map((_, idx) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = `deck-dot ${idx === 0 ? "active" : ""}`.trim();
-    dot.setAttribute("aria-label", `第 ${idx + 1} 頁`);
-    dot.addEventListener("click", () => {
-      playClick();
-      goToPage(idx);
-    });
-    dotsWrap.appendChild(dot);
-    return dot;
-  });
-
-  const pageNum = document.createElement("span");
-  pageNum.className = "deck-page-num";
-  pageNum.textContent = `1 / ${pages.length}`;
-
-  const nextBtn = document.createElement("button");
-  nextBtn.type = "button";
-  nextBtn.className = "deck-arrow-btn";
-  nextBtn.setAttribute("aria-label", "下一頁關卡");
-  nextBtn.textContent = "›";
+function mountAutoPagedDeck(items, hostEl, options = {}) {
+  const {
+    context = "main",
+    columns = 1,
+    rowGap = 8,
+    gridClass = "gallery-ep-grid",
+    itemLabel = "項目",
+    formatPageLabel = null,
+  } = options;
 
   let currentPage = 0;
 
-  function syncPager(pageIdx) {
-    currentPage = Math.max(0, Math.min(pages.length - 1, pageIdx));
-    dotBtns.forEach((d, idx) => d.classList.toggle("active", idx === currentPage));
-    pageNum.textContent = `${currentPage + 1} / ${pages.length}`;
-    prevBtn.disabled = currentPage === 0;
-    nextBtn.disabled = currentPage === pages.length - 1;
-  }
-
-  function goToPage(pageIdx) {
-    const clamped = Math.max(0, Math.min(pages.length - 1, pageIdx));
-    const width = scroller.clientWidth || 1;
-    scroller.scrollTo({ left: clamped * width, behavior: "smooth" });
-    syncPager(clamped);
-  }
-
-  prevBtn.addEventListener("click", () => {
-    playClick();
-    goToPage(currentPage - 1);
-  });
-
-  nextBtn.addEventListener("click", () => {
-    playClick();
-    goToPage(currentPage + 1);
-  });
-
-  let rafPending = false;
-  scroller.addEventListener("scroll", () => {
-    if (rafPending) return;
-    rafPending = true;
-    window.requestAnimationFrame(() => {
-      rafPending = false;
-      const width = scroller.clientWidth || 1;
-      const idx = Math.round(scroller.scrollLeft / width);
-      if (idx !== currentPage) {
-        syncPager(idx);
+  function computeAvailableHeights() {
+    const pagerReserve = 50;
+    if (context === "modal") {
+      const sheetStyle = window.getComputedStyle(dom.modalSheet);
+      const padV =
+        (parseFloat(sheetStyle.paddingTop) || 18) + (parseFloat(sheetStyle.paddingBottom) || 20);
+      const sheetGap = parseFloat(sheetStyle.rowGap || sheetStyle.gap) || 14;
+      const modalMaxH = Math.floor(window.innerHeight * 0.85) - 6;
+      const children = Array.from(dom.modalSheet.children);
+      let otherH = 0;
+      for (const ch of children) {
+        if (ch !== hostEl) {
+          otherH += ch.getBoundingClientRect().height;
+        }
       }
+      const chromeH = padV + otherH + sheetGap * Math.max(0, children.length - 1);
+      const availableNoPager = Math.max(120, Math.floor(modalMaxH - chromeH));
+      const availableWithPager = Math.max(120, availableNoPager - pagerReserve);
+      return { availableNoPager, availableWithPager };
+    }
+
+    const hostTop = hostEl.getBoundingClientRect().top;
+    const cardEl = hostEl.closest(".deck-card") || hostEl;
+    const cardPadB = parseFloat(window.getComputedStyle(cardEl).paddingBottom) || 10;
+    const availableNoPager = Math.max(140, Math.floor(window.innerHeight - hostTop - cardPadB - 18));
+    const availableWithPager = Math.max(140, availableNoPager - pagerReserve);
+    return { availableNoPager, availableWithPager };
+  }
+
+  function buildPageElement(pageRows) {
+    const pageEl = document.createElement("div");
+    pageEl.className = "deck-page";
+    if (columns === 2) {
+      const grid = document.createElement("div");
+      grid.className = gridClass;
+      for (const row of pageRows) {
+        for (const el of row) grid.appendChild(el);
+      }
+      pageEl.appendChild(grid);
+    } else {
+      for (const row of pageRows) {
+        for (const el of row) pageEl.appendChild(el);
+      }
+    }
+    return pageEl;
+  }
+
+  function relayout(targetPage = currentPage) {
+    if (!hostEl.isConnected || items.length === 0) return;
+
+    // 步驟 1：先於單頁容器量測每張卡片在當前寬度的真實高度
+    const rows = [];
+    for (let i = 0; i < items.length; i += columns) {
+      rows.push(items.slice(i, i + columns));
+    }
+
+    const measureScroller = document.createElement("div");
+    measureScroller.className = "deck-scroller";
+    measureScroller.appendChild(buildPageElement(rows));
+    hostEl.replaceChildren(measureScroller);
+
+    const { availableNoPager, availableWithPager } = computeAvailableHeights();
+
+    const rowHeights = rows.map((row) =>
+      Math.ceil(Math.max(...row.map((el) => el.getBoundingClientRect().height || 0)))
+    );
+    const totalH =
+      rowHeights.reduce((acc, h) => acc + h, 0) + rowGap * Math.max(0, rows.length - 1);
+
+    // 單頁塞得下，不出現頁碼列
+    if (totalH <= availableNoPager) {
+      currentPage = 0;
+      return;
+    }
+
+    // 步驟 2：依可用高度貪婪裝頁（保底每頁至少 1 列）
+    const pages = [];
+    let curRows = [];
+    let curH = 0;
+    for (let i = 0; i < rows.length; i += 1) {
+      const rh = rowHeights[i];
+      const nextH = curRows.length === 0 ? rh : curH + rowGap + rh;
+      if (curRows.length > 0 && nextH > availableWithPager) {
+        pages.push(curRows);
+        curRows = [rows[i]];
+        curH = rh;
+      } else {
+        curRows.push(rows[i]);
+        curH = nextH;
+      }
+    }
+    if (curRows.length > 0) pages.push(curRows);
+
+    if (pages.length <= 1) {
+      currentPage = 0;
+      return;
+    }
+
+    // 步驟 3：建立多頁橫向輪播＋頁碼控制列
+    const scroller = document.createElement("div");
+    scroller.className = "deck-scroller";
+    pages.forEach((pageRows) => {
+      scroller.appendChild(buildPageElement(pageRows));
+    });
+
+    const pager = document.createElement("div");
+    pager.className = "deck-pager";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "deck-arrow-btn";
+    prevBtn.setAttribute("aria-label", `上一頁${itemLabel}`);
+    prevBtn.textContent = "‹";
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "deck-dots";
+    const dotBtns = pages.map((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = `deck-dot ${idx === 0 ? "active" : ""}`.trim();
+      dot.setAttribute("aria-label", `第 ${idx + 1} 頁`);
+      dot.addEventListener("click", () => {
+        playClick();
+        goToPage(idx);
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    const pageNum = document.createElement("span");
+    pageNum.className = "deck-page-num";
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "deck-arrow-btn";
+    nextBtn.setAttribute("aria-label", `下一頁${itemLabel}`);
+    nextBtn.textContent = "›";
+
+    function syncPager(pageIdx) {
+      currentPage = Math.max(0, Math.min(pages.length - 1, pageIdx));
+      dotBtns.forEach((d, idx) => d.classList.toggle("active", idx === currentPage));
+      const flatPageItems = pages[currentPage].flat();
+      pageNum.textContent = formatPageLabel
+        ? formatPageLabel(flatPageItems, currentPage, pages.length)
+        : `${currentPage + 1} / ${pages.length}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === pages.length - 1;
+    }
+
+    function goToPage(pageIdx, instant = false) {
+      const clamped = Math.max(0, Math.min(pages.length - 1, pageIdx));
+      const width = scroller.clientWidth || 1;
+      scroller.scrollTo({ left: clamped * width, behavior: instant ? "auto" : "smooth" });
+      syncPager(clamped);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      playClick();
+      goToPage(currentPage - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      playClick();
+      goToPage(currentPage + 1);
+    });
+
+    let rafPending = false;
+    scroller.addEventListener("scroll", () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        rafPending = false;
+        const width = scroller.clientWidth || 1;
+        const idx = Math.round(scroller.scrollLeft / width);
+        if (idx !== currentPage) {
+          syncPager(idx);
+        }
+      });
+    });
+
+    pager.append(prevBtn, dotsWrap, pageNum, nextBtn);
+    hostEl.replaceChildren(scroller, pager);
+
+    const safeTarget = Math.max(0, Math.min(pages.length - 1, targetPage));
+    goToPage(safeTarget, true);
+  }
+
+  const controller = { hostEl, relayout };
+  if (context === "modal") {
+    state.modalAutoDeck = controller;
+  } else {
+    state.mainAutoDeck = controller;
+  }
+
+  relayout(0);
+  return controller;
+}
+
+/**
+ * 準備貓咪主題關卡自動分頁容器（回傳掛載完 DOM 後呼叫的 layout 回呼）
+ */
+function preparePagedQuestionDeck(questions, queue, hostCard) {
+  const deckWrap = document.createElement("div");
+  deckWrap.className = "auto-deck-wrap";
+  hostCard.appendChild(deckWrap);
+
+  const itemEls = questions.map((q) => {
+    const qIdx = queue.findIndex((item) => item.id === q.id);
+    return createQuestionRowButton(q, queue, qIdx >= 0 ? qIdx : 0, {
+      showEpisode: false,
+      showLinkedTag: false,
+      entryMode: "topic",
     });
   });
 
-  syncPager(0);
-  pager.append(prevBtn, dotsWrap, pageNum, nextBtn);
-  hostCard.appendChild(pager);
+  return () =>
+    mountAutoPagedDeck(itemEls, deckWrap, {
+      context: "main",
+      columns: 1,
+      rowGap: 8,
+      itemLabel: "關卡",
+    });
+}
+
+function createRandomCameoButton() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "q-row-btn random-cameo-btn";
+
+  const avatar = document.createElement("div");
+  avatar.className = "random-cameo-avatar";
+  avatar.appendChild(
+    createSafeImage("assets/cats/cat_04_happy.webp", "總主持虎斑完美通關開心貼圖", "cat-still", {
+      eager: true,
+    })
+  );
+
+  const body = document.createElement("div");
+  body.className = "q-row-left";
+
+  const title = document.createElement("span");
+  title.className = "q-row-title";
+  title.textContent = "隨機客串";
+
+  const tags = document.createElement("div");
+  tags.className = "q-row-tags";
+  tags.append(createTagPill("總主持虎斑隨機出題代班！", "accent"));
+
+  body.append(title, tags);
+
+  const dice = document.createElement("span");
+  dice.className = "random-cameo-dice";
+  dice.setAttribute("aria-hidden", "true");
+  dice.textContent = "🎲";
+
+  btn.append(avatar, body, dice);
+  btn.addEventListener("click", () => {
+    playClick();
+    const queue = shuffleQuestions(state.allQuestions);
+    if (queue.length > 0) {
+      tryStartQuestion(queue[0], queue, 0, true, "random");
+    }
+  });
+
+  return btn;
 }
 
 function renderCatTopicDetailView(catId, tabMode = "active") {
@@ -773,7 +932,9 @@ function renderCatTopicDetailView(catId, tabMode = "active") {
     return;
   }
 
+  const isHostCat = catId === "cat_04";
   const catQuestions = state.allQuestions.filter((q) => q.host_cat === catId);
+  const allHostPerfect = isHostCat && catQuestions.every((q) => isQuestionPerfect(q.id));
   const completedList = catQuestions.filter((q) => isQuestionAllEndingsUnlocked(q));
   const activeList = catQuestions
     .filter((q) => !isQuestionAllEndingsUnlocked(q))
@@ -812,42 +973,52 @@ function renderCatTopicDetailView(catId, tabMode = "active") {
   }
   frag.appendChild(nav);
 
+  state.mainAutoDeck = null;
+  let afterMountLayout = null;
+
   if (catQuestions.length === 0) {
-    const soon = document.createElement("section");
-    soon.className = "paper-card coming-soon-card";
+    if (isHostCat) {
+      const listCard = document.createElement("section");
+      listCard.className = "paper-card deck-card";
+      listCard.appendChild(createRandomCameoButton());
+      frag.appendChild(listCard);
+    } else {
+      const soon = document.createElement("section");
+      soon.className = "paper-card coming-soon-card";
 
-    const av = document.createElement("div");
-    av.className = "coming-soon-avatar";
-    av.appendChild(
-      createSafeImage(selectedCat.avatar, selectedCat.name, "cat-still", {
-        placeholderLabel: "待補立繪",
-        placeholderOnly: selectedCat.avatar_ready === false,
-      })
-    );
+      const av = document.createElement("div");
+      av.className = "coming-soon-avatar";
+      av.appendChild(
+        createSafeImage(selectedCat.avatar, selectedCat.name, "cat-still", {
+          placeholderLabel: "待補立繪",
+          placeholderOnly: selectedCat.avatar_ready === false,
+        })
+      );
 
-    const badge = document.createElement("span");
-    badge.className = "coming-soon-badge";
-    badge.textContent = "✨ 即將登場 Coming Soon";
+      const badge = document.createElement("span");
+      badge.className = "coming-soon-badge";
+      badge.textContent = "✨ 即將登場 Coming Soon";
 
-    const title = document.createElement("h3");
-    title.className = "coming-soon-title";
-    title.textContent = `${selectedCat.name} 的專屬題目籌備中！`;
+      const title = document.createElement("h3");
+      title.className = "coming-soon-title";
+      title.textContent = `${selectedCat.name} 的專屬題目籌備中！`;
 
-    const desc = document.createElement("p");
-    desc.className = "coming-soon-text";
-    desc.textContent = `${selectedCat.role}｜${selectedCat.coming_soon_note || "新集數題庫更新後就會自動出現喔！"}`;
+      const desc = document.createElement("p");
+      desc.className = "coming-soon-text";
+      desc.textContent = `${selectedCat.role}｜${selectedCat.coming_soon_note || "新集數題庫更新後就會自動出現喔！"}`;
 
-    const backCats = document.createElement("button");
-    backCats.type = "button";
-    backCats.className = "btn btn-secondary";
-    backCats.textContent = "🐾 返回選其他貓咪";
-    backCats.addEventListener("click", () => {
-      playClick();
-      renderTopicView();
-    });
+      const backCats = document.createElement("button");
+      backCats.type = "button";
+      backCats.className = "btn btn-secondary";
+      backCats.textContent = "🐾 返回選其他貓咪";
+      backCats.addEventListener("click", () => {
+        playClick();
+        renderTopicView();
+      });
 
-    soon.append(av, badge, title, desc, backCats);
-    frag.appendChild(soon);
+      soon.append(av, badge, title, desc, backCats);
+      frag.appendChild(soon);
+    }
   } else if (tabMode === "completed") {
     if (completedList.length === 0) {
       const emptyCard = document.createElement("section");
@@ -871,40 +1042,57 @@ function renderCatTopicDetailView(catId, tabMode = "active") {
     } else {
       const listCard = document.createElement("section");
       listCard.className = "paper-card deck-card";
-      renderPagedQuestionDeck(completedList, completedList, listCard);
+      afterMountLayout = preparePagedQuestionDeck(completedList, completedList, listCard);
       frag.appendChild(listCard);
     }
   } else if (activeList.length === 0) {
-    // 全部關卡都已經全結局制霸
-    const doneCard = document.createElement("section");
-    doneCard.className = "paper-card coming-soon-card";
-    const badge = document.createElement("span");
-    badge.className = "coming-soon-badge";
-    badge.textContent = "🏆 全結局制霸";
-    const t = document.createElement("h3");
-    t.className = "coming-soon-title";
-    t.textContent = `${selectedCat.short_name || selectedCat.name} 的全部結局都收集完囉！`;
-    const d = document.createElement("p");
-    d.className = "coming-soon-text";
-    d.textContent = "可以點下方按鈕進入全結局殿堂重溫，或回去挑選其他貓咪！";
-    const goComp = document.createElement("button");
-    goComp.type = "button";
-    goComp.className = "btn btn-primary";
-    goComp.textContent = "🏆 查看全結局關卡";
-    goComp.addEventListener("click", () => {
-      playClick();
-      renderCatTopicDetailView(catId, "completed");
-    });
-    doneCard.append(badge, t, d, goComp);
-    frag.appendChild(doneCard);
+    if (isHostCat) {
+      // 總主持專屬關卡皆已全結局制霸，主畫面顯示「隨機客串」關卡按鈕
+      const listCard = document.createElement("section");
+      listCard.className = "paper-card deck-card";
+      listCard.appendChild(createRandomCameoButton());
+      frag.appendChild(listCard);
+    } else {
+      // 全部關卡都已經全結局制霸
+      const doneCard = document.createElement("section");
+      doneCard.className = "paper-card coming-soon-card";
+      const badge = document.createElement("span");
+      badge.className = "coming-soon-badge";
+      badge.textContent = "🏆 全結局制霸";
+      const t = document.createElement("h3");
+      t.className = "coming-soon-title";
+      t.textContent = `${selectedCat.short_name || selectedCat.name} 的全部結局都收集完囉！`;
+      const d = document.createElement("p");
+      d.className = "coming-soon-text";
+      d.textContent = "可以點下方按鈕進入全結局殿堂重溫，或回去挑選其他貓咪！";
+      const goComp = document.createElement("button");
+      goComp.type = "button";
+      goComp.className = "btn btn-primary";
+      goComp.textContent = "🏆 查看全結局關卡";
+      goComp.addEventListener("click", () => {
+        playClick();
+        renderCatTopicDetailView(catId, "completed");
+      });
+      doneCard.append(badge, t, d, goComp);
+      frag.appendChild(doneCard);
+    }
   } else {
     const listCard = document.createElement("section");
     listCard.className = "paper-card deck-card";
-    renderPagedQuestionDeck(activeList, activeList, listCard);
+    if (allHostPerfect) {
+      const cameoWrap = document.createElement("div");
+      cameoWrap.className = "random-cameo-slot";
+      cameoWrap.appendChild(createRandomCameoButton());
+      listCard.appendChild(cameoWrap);
+    }
+    afterMountLayout = preparePagedQuestionDeck(activeList, activeList, listCard);
     frag.appendChild(listCard);
   }
 
   dom.mainView.replaceChildren(frag);
+  if (afterMountLayout) {
+    afterMountLayout();
+  }
 }
 
 function createBackButton(label, onClick) {
@@ -1515,6 +1703,7 @@ function openModal(contentFrag) {
 }
 
 function closeModal() {
+  state.modalAutoDeck = null;
   closeDetailPopup();
   dom.modalBackdrop.classList.add("hidden");
   dom.modalSheet.replaceChildren();
@@ -1747,7 +1936,13 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
   tabs.append(tabTitles, tabEndings);
   frag.append(header, tabs);
 
+  state.modalAutoDeck = null;
+  let afterModalMount = null;
+
   if (activeTab === "titles") {
+    const quirkyFunStates = quirkyStates.filter((t) => (t.category || "quirky") !== "collector");
+    const collectorStates = quirkyStates.filter((t) => t.category === "collector");
+
     if (!titleTrack) {
       // 第一層：兩個獨立按鈕進入下一層
       const orthoUnlocked = orthodoxStates.filter((t) => t.unlocked).length;
@@ -1762,9 +1957,9 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
       orthoBtn.append(
         createEntryIcon(currentOrthodox?.icon || "🏅"),
         createEntryBody(
-          "正統稱號（累計通關／完美數）",
+          "正統稱號（累計完美通關 EP）",
           `${orthoUnlocked}/${orthodoxStates.length}`,
-          `目前稱號：${currentOrthodox?.name || "新手貓奴"}・點擊查看完整里程碑`
+          `目前稱號：${currentOrthodox?.name || "新手貓奴"}・已完成 ${summary.perfectEpisodes} EP`
         ),
         createEntryArrow()
       );
@@ -1779,9 +1974,9 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
       quirkyBtn.append(
         createEntryIcon("🎭"),
         createEntryBody(
-          "歪樓／收集狂稱號（踩雷與全結局）",
+          "歪樓／收集狂稱號",
           `${quirkyUnlocked}/${quirkyStates.length}`,
-          "點擊查看所有隱藏翻車彩蛋與全收集成就"
+          `歪樓彩蛋與跨集全圖鑑收集（已制霸 ${summary.completedEpisodes} EP）`
         ),
         createEntryArrow()
       );
@@ -1792,8 +1987,8 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
 
       trackWrap.append(orthoBtn, quirkyBtn);
       frag.appendChild(trackWrap);
-    } else {
-      // 第二層：顯示所選稱號軌道清單＋返回按鈕
+    } else if (titleTrack === "quirky") {
+      // 第二層：歪樓／收集狂雙分流入口（歪樓 a/b ＋ 收集狂稱號 c/d）
       const subBar = document.createElement("div");
       subBar.className = "view-nav-header";
 
@@ -1806,25 +2001,96 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
         openCollectionModal("titles", null);
       });
 
-      const trackHeading = createTagPill(
-        titleTrack === "orthodox" ? "正統稱號" : "歪樓／收集狂稱號",
-        "accent"
+      subBar.append(backTrackBtn, createTagPill("歪樓／收集狂稱號", "accent"));
+
+      const funUnlocked = quirkyFunStates.filter((t) => t.unlocked).length;
+      const colUnlocked = collectorStates.filter((t) => t.unlocked).length;
+
+      const subWrap = document.createElement("div");
+      subWrap.className = "track-entry-list";
+
+      const funBtn = document.createElement("button");
+      funBtn.type = "button";
+      funBtn.className = "track-entry-btn";
+      funBtn.append(
+        createEntryIcon("🤪"),
+        createEntryBody(
+          "歪樓稱號",
+          `${funUnlocked}/${quirkyFunStates.length}`,
+          "單題與組合翻車彩蛋稱號"
+        ),
+        createEntryArrow()
       );
+      funBtn.addEventListener("click", () => {
+        playClick();
+        openCollectionModal("titles", "quirky_fun");
+      });
+
+      const colBtn = document.createElement("button");
+      colBtn.type = "button";
+      colBtn.className = "track-entry-btn";
+      colBtn.append(
+        createEntryIcon("🏆"),
+        createEntryBody(
+          "收集狂稱號",
+          `${colUnlocked}/${collectorStates.length}`,
+          `跨集累計與 10～40 EP 全圖鑑制霸（已制霸 ${summary.completedEpisodes} EP）`
+        ),
+        createEntryArrow()
+      );
+      colBtn.addEventListener("click", () => {
+        playClick();
+        openCollectionModal("titles", "collector");
+      });
+
+      subWrap.append(funBtn, colBtn);
+      frag.append(subBar, subWrap);
+    } else {
+      // 稱號清單層（orthodox / quirky_fun / collector），統一採方案 A 動態高度自動分頁
+      const subBar = document.createElement("div");
+      subBar.className = "view-nav-header";
+
+      const isSubQuirky = titleTrack === "quirky_fun" || titleTrack === "collector";
+      const backTrackBtn = document.createElement("button");
+      backTrackBtn.type = "button";
+      backTrackBtn.className = "back-link";
+      backTrackBtn.textContent = isSubQuirky ? "← 返回上一層" : "← 返回雙軌稱號";
+      backTrackBtn.addEventListener("click", () => {
+        playClick();
+        openCollectionModal("titles", isSubQuirky ? "quirky" : null);
+      });
+
+      const headingMap = {
+        orthodox: "正統稱號",
+        quirky_fun: "歪樓稱號",
+        collector: "收集狂稱號",
+      };
+      const trackHeading = createTagPill(headingMap[titleTrack] || "雙軌稱號", "accent");
       subBar.append(backTrackBtn, trackHeading);
 
-      const list = document.createElement("div");
-      list.className = "title-track-list";
-      const items = titleTrack === "orthodox" ? orthodoxStates : quirkyStates;
-      for (const t of items) {
-        list.appendChild(createTitleItemRow(t));
-      }
+      const deckWrap = document.createElement("div");
+      deckWrap.className = "auto-deck-wrap";
+      const items =
+        titleTrack === "orthodox"
+          ? orthodoxStates
+          : titleTrack === "collector"
+          ? collectorStates
+          : quirkyFunStates;
+      const itemEls = items.map((t) => createTitleItemRow(t));
+      afterModalMount = () =>
+        mountAutoPagedDeck(itemEls, deckWrap, {
+          context: "modal",
+          columns: 1,
+          rowGap: 8,
+          itemLabel: "稱號",
+        });
 
-      frag.append(subBar, list);
+      frag.append(subBar, deckWrap);
     }
   } else if (typeof titleTrack === "number") {
-    renderEndingGalleryByEpisode(summary, frag, titleTrack);
+    afterModalMount = renderEndingGalleryByEpisode(summary, frag, titleTrack);
   } else {
-    renderEndingEpisodeIndex(summary, frag);
+    afterModalMount = renderEndingEpisodeIndex(summary, frag);
   }
 
   // 重置紀錄區
@@ -1845,6 +2111,9 @@ function openCollectionModal(activeTab = "titles", titleTrack = null) {
   frag.appendChild(danger);
 
   openModal(frag);
+  if (afterModalMount) {
+    afterModalMount();
+  }
 }
 
 function createEndingCard(end, unlocked) {
@@ -1913,136 +2182,76 @@ function buildEpisodeGalleryPages(summary) {
 }
 
 /**
- * 結局圖鑑第一層：EP.01~10 分卷總覽（顯示各 EP 的 a/b 解鎖進度）
+ * 結局圖鑑第一層：EP 雙欄總覽（採方案 A 依彈窗可用高度自動分頁）
  */
 function renderEndingEpisodeIndex(summary, frag) {
-  const VOLUME_SIZE = 10;
   const epPages = buildEpisodeGalleryPages(summary);
-  if (epPages.length === 0) return;
+  if (epPages.length === 0) return null;
 
-  const volumes = [];
-  for (let i = 0; i < epPages.length; i += VOLUME_SIZE) {
-    const slice = epPages.slice(i, i + VOLUME_SIZE);
-    const unlocked = slice.reduce((acc, p) => acc + p.unlockedCount, 0);
-    const total = slice.reduce((acc, p) => acc + p.endings.length, 0);
-    const firstId = slice[0].id;
-    const lastId = slice[slice.length - 1].id;
-    volumes.push({
-      label: slice.length > 1 ? `${firstId}～${lastId}` : firstId,
-      unlocked,
-      total,
-      episodes: slice,
+  const deckWrap = document.createElement("div");
+  deckWrap.className = "auto-deck-wrap";
+
+  const cardEls = epPages.map((ep) => {
+    const isAll = ep.endings.length > 0 && ep.unlockedCount === ep.endings.length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `gallery-ep-card ${isAll ? "all-clear" : ""}`.trim();
+    btn.dataset.epId = ep.id;
+
+    const topRow = document.createElement("div");
+    topRow.className = "gallery-ep-card-top";
+
+    const idEl = document.createElement("span");
+    idEl.className = "gallery-ep-card-id";
+    idEl.textContent = ep.id;
+
+    const countEl = document.createElement("span");
+    countEl.className = `gallery-ep-card-count ${isAll ? "done" : ""}`.trim();
+    countEl.textContent = isAll
+      ? `${ep.unlockedCount}/${ep.endings.length} ✓`
+      : `${ep.unlockedCount}/${ep.endings.length}`;
+
+    topRow.append(idEl, countEl);
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "gallery-ep-card-title";
+    titleEl.textContent = ep.title;
+
+    btn.append(topRow, titleEl);
+    btn.addEventListener("click", () => {
+      playClick();
+      openCollectionModal("endings", ep.globalIdx);
     });
-  }
-
-  let volChips = [];
-  if (volumes.length > 1) {
-    const chipsRow = document.createElement("div");
-    chipsRow.className = "gallery-ep-chips";
-    volChips = volumes.map((vol, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `gallery-ep-chip ${idx === 0 ? "active" : ""}`.trim();
-      btn.textContent = `${vol.label} (${vol.unlocked}/${vol.total})`;
-      btn.addEventListener("click", () => {
-        playClick();
-        goToVol(idx);
-      });
-      chipsRow.appendChild(btn);
-      return btn;
-    });
-    frag.appendChild(chipsRow);
-  }
-
-  const scroller = document.createElement("div");
-  scroller.className = "deck-scroller gallery-scroller";
-
-  volumes.forEach((vol) => {
-    const page = document.createElement("div");
-    page.className = "deck-page gallery-page";
-
-    const grid = document.createElement("div");
-    grid.className = "gallery-ep-grid";
-
-    for (const ep of vol.episodes) {
-      const isAll = ep.endings.length > 0 && ep.unlockedCount === ep.endings.length;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `gallery-ep-card ${isAll ? "all-clear" : ""}`.trim();
-
-      const topRow = document.createElement("div");
-      topRow.className = "gallery-ep-card-top";
-
-      const idEl = document.createElement("span");
-      idEl.className = "gallery-ep-card-id";
-      idEl.textContent = ep.id;
-
-      const countEl = document.createElement("span");
-      countEl.className = `gallery-ep-card-count ${isAll ? "done" : ""}`.trim();
-      countEl.textContent = isAll
-        ? `${ep.unlockedCount}/${ep.endings.length} ✓`
-        : `${ep.unlockedCount}/${ep.endings.length}`;
-
-      topRow.append(idEl, countEl);
-
-      const titleEl = document.createElement("span");
-      titleEl.className = "gallery-ep-card-title";
-      titleEl.textContent = ep.title;
-
-      btn.append(topRow, titleEl);
-      btn.addEventListener("click", () => {
-        playClick();
-        openCollectionModal("endings", ep.globalIdx);
-      });
-
-      grid.appendChild(btn);
-    }
-
-    page.appendChild(grid);
-    scroller.appendChild(page);
+    return btn;
   });
 
-  let currentVol = 0;
-  function syncVol(idx) {
-    currentVol = Math.max(0, Math.min(volumes.length - 1, idx));
-    volChips.forEach((c, i) => c.classList.toggle("active", i === currentVol));
-  }
-  function goToVol(idx) {
-    const clamped = Math.max(0, Math.min(volumes.length - 1, idx));
-    const width = scroller.clientWidth || 1;
-    scroller.scrollTo({ left: clamped * width, behavior: "smooth" });
-    syncVol(clamped);
-  }
+  frag.appendChild(deckWrap);
 
-  if (volumes.length > 1) {
-    let rafPending = false;
-    scroller.addEventListener("scroll", () => {
-      if (rafPending) return;
-      rafPending = true;
-      window.requestAnimationFrame(() => {
-        rafPending = false;
-        const width = scroller.clientWidth || 1;
-        const idx = Math.round(scroller.scrollLeft / width);
-        if (idx !== currentVol) syncVol(idx);
-      });
+  return () =>
+    mountAutoPagedDeck(cardEls, deckWrap, {
+      context: "modal",
+      columns: 2,
+      rowGap: 8,
+      itemLabel: "集數",
+      formatPageLabel: (pageEls, pageIdx, totalPages) => {
+        const firstId = pageEls[0]?.dataset?.epId || "";
+        const lastId = pageEls[pageEls.length - 1]?.dataset?.epId || "";
+        const range = firstId && lastId && firstId !== lastId ? `${firstId}～${lastId}` : firstId;
+        return range ? `${range} · ${pageIdx + 1}/${totalPages}` : `${pageIdx + 1} / ${totalPages}`;
+      },
     });
-  }
-
-  frag.appendChild(scroller);
 }
 
 /**
- * 結局圖鑑第二層：同卷 EP 膠囊切換＋橫向滑動結局縮圖頁
+ * 結局圖鑑第二層：單一 EP 結局縮圖（移除內層 EP 膠囊，改採方案 A 動態高度自動分頁）
  */
 function renderEndingGalleryByEpisode(summary, frag, selectedEpIndex = 0) {
-  const VOLUME_SIZE = 10;
   const allEpPages = buildEpisodeGalleryPages(summary);
-  if (allEpPages.length === 0) return;
+  if (allEpPages.length === 0) return null;
 
   const safeGlobalIdx = Math.max(0, Math.min(allEpPages.length - 1, selectedEpIndex));
-  const volStart = Math.floor(safeGlobalIdx / VOLUME_SIZE) * VOLUME_SIZE;
-  const epPages = allEpPages.slice(volStart, volStart + VOLUME_SIZE);
-  const initialLocalIdx = safeGlobalIdx - volStart;
+  const ep = allEpPages[safeGlobalIdx];
+  state.galleryEpIndex = ep.globalIdx;
 
   // 第二層頂部導覽：返回集數總覽 ＋ 本集進度標籤
   const subBar = document.createElement("div");
@@ -2057,87 +2266,26 @@ function renderEndingGalleryByEpisode(summary, frag, selectedEpIndex = 0) {
     openCollectionModal("endings", null);
   });
 
-  const progressPill = createTagPill("", "accent");
+  const progressPill = createTagPill(`${ep.id} · ${ep.unlockedCount}/${ep.endings.length}`, "accent");
   subBar.append(backBtn, progressPill);
 
-  // 同卷快速切換 EP 膠囊列（最多 10 顆，避免過多擁擠）
-  const chipsRow = document.createElement("div");
-  chipsRow.className = "gallery-ep-chips";
-  const chipBtns = epPages.map((ep, idx) => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "gallery-ep-chip";
-    const isAll = ep.endings.length > 0 && ep.unlockedCount === ep.endings.length;
-    chip.textContent = isAll ? `${ep.id} ✓` : ep.id;
-    chip.addEventListener("click", () => {
-      playClick();
-      goToEp(idx);
+  const deckWrap = document.createElement("div");
+  deckWrap.className = "auto-deck-wrap";
+
+  const cardEls = ep.endings.map((end) =>
+    createEndingCard(end, Boolean(summary.endingsMap[end.key]))
+  );
+
+  frag.append(subBar, deckWrap);
+
+  return () =>
+    mountAutoPagedDeck(cardEls, deckWrap, {
+      context: "modal",
+      columns: 2,
+      rowGap: 10,
+      gridClass: "ending-grid",
+      itemLabel: "結局",
     });
-    chipsRow.appendChild(chip);
-    return chip;
-  });
-
-  // 橫向 scroll-snap 滑動分頁容器（每個 EP 一頁）
-  const scroller = document.createElement("div");
-  scroller.className = "deck-scroller gallery-scroller";
-
-  epPages.forEach((ep) => {
-    const page = document.createElement("div");
-    page.className = "deck-page gallery-page";
-    const grid = document.createElement("div");
-    grid.className = "ending-grid";
-    for (const end of ep.endings) {
-      grid.appendChild(createEndingCard(end, Boolean(summary.endingsMap[end.key])));
-    }
-    page.appendChild(grid);
-    scroller.appendChild(page);
-  });
-
-  let currentIdx = initialLocalIdx;
-
-  function syncEpUI(idx) {
-    currentIdx = Math.max(0, Math.min(epPages.length - 1, idx));
-    const ep = epPages[currentIdx];
-    state.galleryEpIndex = ep.globalIdx;
-    progressPill.textContent = `${ep.id} · ${ep.unlockedCount}/${ep.endings.length}`;
-    chipBtns.forEach((btn, i) => {
-      btn.classList.toggle("active", i === currentIdx);
-    });
-    const activeChip = chipBtns[currentIdx];
-    if (activeChip && typeof activeChip.scrollIntoView === "function") {
-      activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-  }
-
-  function goToEp(idx, instant = false) {
-    const clamped = Math.max(0, Math.min(epPages.length - 1, idx));
-    const width = scroller.clientWidth || 1;
-    scroller.scrollTo({ left: clamped * width, behavior: instant ? "auto" : "smooth" });
-    syncEpUI(clamped);
-  }
-
-  let rafPending = false;
-  scroller.addEventListener("scroll", () => {
-    if (rafPending) return;
-    rafPending = true;
-    window.requestAnimationFrame(() => {
-      rafPending = false;
-      const width = scroller.clientWidth || 1;
-      const idx = Math.round(scroller.scrollLeft / width);
-      if (idx !== currentIdx) {
-        syncEpUI(idx);
-      }
-    });
-  });
-
-  syncEpUI(initialLocalIdx);
-  frag.append(subBar, chipsRow, scroller);
-
-  if (initialLocalIdx > 0) {
-    window.requestAnimationFrame(() => {
-      goToEp(initialLocalIdx, true);
-    });
-  }
 }
 
 function createTitleItemRow(title) {
@@ -2161,7 +2309,8 @@ function createTitleItemRow(title) {
 
   info.append(name, desc);
 
-  const badge = createTagPill(title.unlocked ? "已解鎖" : "未解鎖", title.unlocked ? "ok" : "");
+  const badgeText = title.unlocked ? "已解鎖" : title.progressText || "未解鎖";
+  const badge = createTagPill(badgeText, title.unlocked ? "ok" : "");
   row.append(icon, info, badge);
   return row;
 }
@@ -2184,7 +2333,7 @@ async function bootstrapApp() {
     if (state.entryMode === "topic" && state.selectedCatId) {
       renderCatTopicDetailView(state.selectedCatId, state.selectedCatTab || "active");
     } else if (state.entryMode === "random") {
-      renderTopicView();
+      renderCatTopicDetailView("cat_04", "active");
     } else {
       renderSerialView();
     }
@@ -2209,6 +2358,19 @@ async function bootstrapApp() {
     if (e.target === dom.modalBackdrop) {
       closeModal();
     }
+  });
+
+  // 視窗縮放／手機旋轉時重新計算自動分頁（180ms 防抖）
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (state.modalAutoDeck && !dom.modalBackdrop.classList.contains("hidden")) {
+        state.modalAutoDeck.relayout();
+      } else if (state.mainAutoDeck && state.mainAutoDeck.hostEl.isConnected) {
+        state.mainAutoDeck.relayout();
+      }
+    }, 180);
   });
 
   // 首次互動解鎖 Web Audio
