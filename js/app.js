@@ -100,6 +100,10 @@ function schedule(fn, ms) {
   return id;
 }
 
+function isComingSoonQuestion(question) {
+  return Boolean(question && question.status === "coming_soon");
+}
+
 function catImagePath(catCode) {
   if (!catCode) return "assets/cats/cat_04_idle.webp";
   if (catCode.startsWith("assets/")) return catCode;
@@ -546,8 +550,11 @@ function renderSerialView() {
     qList.className = "q-mini-list";
 
     activeEpisode.questions.forEach((q) => {
-      const globalIdx = state.allQuestions.findIndex((item) => item.id === q.id);
-      const isLocked = globalIdx > currentIdx;
+      const isComingSoon = isComingSoonQuestion(q);
+      const globalIdx = isComingSoon
+        ? -1
+        : state.allQuestions.findIndex((item) => item.id === q.id);
+      const isLocked = !isComingSoon && globalIdx > currentIdx;
       qList.appendChild(
         createQuestionRowButton(q, state.allQuestions, globalIdx, {
           showEpisode: false,
@@ -1124,17 +1131,19 @@ function createQuestionRowButton(question, queue, index, options = {}) {
   const showSeries = options.showSeries !== false;
   const showLinkedTag = options.showLinkedTag !== false;
   const entryMode = options.entryMode || "serial";
+  const isComingSoon = isComingSoonQuestion(question);
   const isLocked = Boolean(options.locked);
+  const isDisabled = isLocked || isComingSoon;
   const save = loadSaveData();
-  const endings = getQuestionEndings(question);
+  const endings = isComingSoon ? [] : getQuestionEndings(question);
   const unlockedCount = endings.filter((e) => Boolean(save.endings[e.key])).length;
-  const perfect = isQuestionPerfect(question.id);
-  const cleared = isQuestionCleared(question.id);
+  const perfect = !isComingSoon && isQuestionPerfect(question.id);
+  const cleared = !isComingSoon && isQuestionCleared(question.id);
 
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = `q-row-btn ${isLocked ? "locked" : ""}`.trim();
-  btn.disabled = isLocked;
+  btn.className = `q-row-btn ${isComingSoon ? "coming-soon" : isLocked ? "locked" : ""}`.trim();
+  btn.disabled = isDisabled;
 
   const left = document.createElement("div");
   left.className = "q-row-left";
@@ -1148,12 +1157,21 @@ function createQuestionRowButton(question, queue, index, options = {}) {
   if (showEpisode) {
     tags.append(createTagPill(question.episode));
   }
-  if (showSeries) {
+  if (showSeries && question.series) {
     tags.append(createTagPill(`#${question.series}`));
   }
-  tags.append(createTagPill(`結局 ${unlockedCount}/${endings.length}`));
+  if (isComingSoon) {
+    tags.append(createTagPill("✨ 即將登場", "warn"));
+  } else {
+    tags.append(createTagPill(`結局 ${unlockedCount}/${endings.length}`));
+  }
 
-  if (showLinkedTag && question.linked_prev && !isQuestionCleared(question.linked_prev)) {
+  if (
+    !isComingSoon &&
+    showLinkedTag &&
+    question.linked_prev &&
+    !isQuestionCleared(question.linked_prev)
+  ) {
     tags.append(createTagPill(question.linked_prev_label || "建議先玩上集", "warn"));
   }
 
@@ -1161,7 +1179,10 @@ function createQuestionRowButton(question, queue, index, options = {}) {
 
   const status = document.createElement("span");
   status.className = "q-row-status";
-  if (isLocked) {
+  if (isComingSoon) {
+    status.textContent = "✨ 即將登場";
+    status.style.color = "#9c6817";
+  } else if (isLocked) {
     status.textContent = "🔒 待解鎖";
     status.style.color = "#8c7a6b";
   } else if (perfect) {
@@ -1176,7 +1197,7 @@ function createQuestionRowButton(question, queue, index, options = {}) {
   }
 
   btn.append(left, status);
-  if (!isLocked) {
+  if (!isDisabled) {
     btn.addEventListener("click", () => {
       playClick();
       tryStartQuestion(question, queue, index, false, entryMode);
@@ -2391,14 +2412,17 @@ function createEndingCard(end, unlocked) {
 
 function buildEpisodeGalleryPages(summary) {
   return state.episodes.map((ep, globalIdx) => {
-    const endings = (ep.questions || []).flatMap((q) => getQuestionEndings(q));
+    const playableQs = (ep.questions || []).filter((q) => !isComingSoonQuestion(q));
+    const endings = playableQs.flatMap((q) => getQuestionEndings(q));
     const unlockedCount = endings.filter((e) => Boolean(summary.endingsMap[e.key])).length;
+    const isComingSoon = ep.status === "coming_soon" || endings.length === 0;
     return {
       globalIdx,
       id: ep.id,
       title: ep.title,
       endings,
       unlockedCount,
+      isComingSoon,
     };
   });
 }
@@ -2414,10 +2438,11 @@ function renderEndingEpisodeIndex(summary, frag) {
   deckWrap.className = "auto-deck-wrap";
 
   const cardEls = epPages.map((ep) => {
-    const isAll = ep.endings.length > 0 && ep.unlockedCount === ep.endings.length;
+    const isAll = !ep.isComingSoon && ep.endings.length > 0 && ep.unlockedCount === ep.endings.length;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `gallery-ep-card ${isAll ? "all-clear" : ""}`.trim();
+    btn.className = `gallery-ep-card ${ep.isComingSoon ? "coming-soon" : isAll ? "all-clear" : ""}`.trim();
+    btn.disabled = ep.isComingSoon;
     btn.dataset.epId = ep.id;
 
     const topRow = document.createElement("div");
@@ -2428,8 +2453,10 @@ function renderEndingEpisodeIndex(summary, frag) {
     idEl.textContent = ep.id;
 
     const countEl = document.createElement("span");
-    countEl.className = `gallery-ep-card-count ${isAll ? "done" : ""}`.trim();
-    countEl.textContent = isAll
+    countEl.className = `gallery-ep-card-count ${isAll ? "done" : ep.isComingSoon ? "soon" : ""}`.trim();
+    countEl.textContent = ep.isComingSoon
+      ? "即將登場"
+      : isAll
       ? `${ep.unlockedCount}/${ep.endings.length} ✓`
       : `${ep.unlockedCount}/${ep.endings.length}`;
 
@@ -2440,10 +2467,12 @@ function renderEndingEpisodeIndex(summary, frag) {
     titleEl.textContent = ep.title;
 
     btn.append(topRow, titleEl);
-    btn.addEventListener("click", () => {
-      playClick();
-      openCollectionModal("endings", ep.globalIdx);
-    });
+    if (!ep.isComingSoon) {
+      btn.addEventListener("click", () => {
+        playClick();
+        openCollectionModal("endings", ep.globalIdx);
+      });
+    }
     return btn;
   });
 
@@ -2621,7 +2650,9 @@ async function bootstrapApp() {
     });
 
     state.episodes = await Promise.all(epPromises);
-    state.allQuestions = state.episodes.flatMap((ep) => ep.questions);
+    state.allQuestions = state.episodes.flatMap((ep) =>
+      ep.questions.filter((q) => !isComingSoonQuestion(q))
+    );
     state.questionById = new Map(state.allQuestions.map((q) => [q.id, q]));
 
     renderHome();

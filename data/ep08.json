@@ -1,213 +1,275 @@
 {
   "episode": "EP.08",
-  "title": "熱脹冷縮大作戰：不沾鍋、水煮蛋與不蓋被",
+  "title": "微波突沸、切辣椒與夜間匿蹤（下集）",
   "questions": [
     {
-      "id": "ep08_q01",
+      "id": "ep02_q05",
       "series": "家電物理",
       "host_cat": "cat_01",
-      "difficulty": 1,
+      "difficulty": 2,
       "bg": "bg_home",
       "env_fx": "normal",
       "layout": "list_3",
-      "countdown": "wash_timer",
+      "countdown": "microwave",
       "linked_prev": null,
-      "scene_title": "不沾鍋剛起鍋燙呼呼，該怎麼洗才不會掉塗層？",
-      "question": "剛離火超過 180°C 的不沾鍋，哪一種清洗方式最延長壽命？",
+      "scene_title": "想用馬克杯微波一杯熱水泡茶，怎麼做才不會「突沸」燙傷？",
+      "question": "把純水倒進內壁超光滑的陶瓷馬克杯直接微波，哪種做法最安全？",
       "intro_cat": "cat_01_idle",
       "think_cat": "cat_01_think",
       "options": [
         {
-          "id": "cold_water_shock",
-          "label": "趁熱直接沖冷水聽「滋滋」蒸氣聲",
-          "sub": "趁熱洗感覺最容易洗掉",
-          "icon": "💦",
+          "id": "microwave_bare_cup",
+          "label": "什麼都不放，高火加熱後直接丟茶包",
+          "sub": "反正滾了應該會自己冒泡泡吧",
+          "icon": "☕",
           "result_level": "fail",
           "cat_mood": "cat_01_explode",
           "cat_anim": "shiver",
           "cameo_cat": "cat_03_fierce",
           "fx": "sweat",
-          "result_img": "assets/results/ep08_pan_shock_fail.webp",
-          "result_title": "翻車！熱脹冷縮差拉裂塗層",
-          "dialogue": "抓到了！金屬底盤與塗層膨脹係數差很大，一沖冷水兩邊硬扯，塗層直接起泡剝落啦！",
-          "tip": "熱鍋沖冷水塗層必崩解，自然放涼或溫水洗才長壽。急用時請改開「溫熱水」縮小溫差。",
-          "unlock_hint": "試試看趁不沾鍋還燙呼呼時直接沖冷水"
+          "result_img": "assets/results/ep02_water_geyser_fail.webp",
+          "result_title": "大爆炸！超危險突沸噴泉",
+          "dialogue": "抓到了！杯壁太光滑水沒辦法冒泡泡，一丟茶包瞬間爆發噴得滿臉燙傷啦！",
+          "tip": "微波加熱純水若缺乏成核點，容易形成超過 100°C 的「過熱水」，一經搖晃或投入異物便會瞬間突沸噴濺。",
+          "unlock_hint": "試試看什麼都不放高火微波後直接丟茶包"
         },
         {
-          "id": "steel_wool_scrub",
-          "label": "拿鋼刷死命用力刷洗鍋面",
-          "sub": "把焦痕通通刷掉",
-          "icon": "🧽",
+          "id": "looks_calm_take_out",
+          "label": "看水面平靜無波，以為沒熱直接伸手拿",
+          "sub": "都沒滾應該溫溫的而已吧",
+          "icon": "💧",
           "result_level": "fail",
           "cat_mood": "cat_01_freeze",
           "cat_anim": "shiver",
           "fx": "sweat",
-          "result_img": "assets/results/ep08_pan_steel_fail.webp",
-          "result_title": "慘劇！塗層被刮成花臉貓",
-          "dialogue": "鋼刷一刷下去，平滑的不沾塗層全刮傷露底了，下次煎什麼都黏鍋底喔！",
-          "tip": "降溫後應以海綿或軟布加洗碗精輕抹，切勿用鋼刷傷害不沾塗層表面。",
-          "unlock_hint": "試試看拿鋼刷用力刷洗不沾鍋表面"
+          "result_img": "assets/results/ep02_water_superheated_risk.webp",
+          "result_title": "隱形危機！表面平靜其實超過 100°C",
+          "dialogue": "它不是沒滾，是在憋大招！隨便一震動就會立刻翻滾燙傷手喔！",
+          "tip": "過熱水外觀可能完全平靜無波，加熱後切勿馬上晃動或臉部湊近查看。",
+          "unlock_hint": "試試看以為水面平靜沒滾就直接伸手拿"
         },
         {
-          "id": "cool_then_sponge",
-          "label": "靜置放涼 3～5 分鐘（急用改溫熱水）再用海綿洗",
-          "sub": "縮小溫差保護塗層",
-          "icon": "🍳",
+          "id": "put_wooden_chopstick",
+          "label": "放入一根非金屬竹筷／木湯匙再微波",
+          "sub": "製造氣泡出口防止過熱突沸",
+          "icon": "🥢",
           "result_level": "perfect",
           "cat_mood": "cat_01_happy",
           "cat_anim": "celebrate",
           "fx": "confetti",
-          "result_img": "assets/results/ep08_pan_clean_perfect.webp",
-          "result_title": "完美保養！不沾鍋長命百歲",
-          "dialogue": "等溫度降下來再拿海綿輕輕擦，鍋底閃閃發亮可以陪你煮很久喔～",
-          "tip": "口訣：熱鍋沖冷水塗層必崩解，自然放涼或溫水洗才長壽。",
-          "unlock_hint": "先靜置放涼（或改用溫熱水）再用柔軟海綿清洗"
+          "result_img": "assets/results/ep02_water_chopstick_perfect.webp",
+          "result_title": "安全過關！乖乖冒小氣泡最安心",
+          "dialogue": "竹筷上的微小凹凸可以幫水氣順利冒出來，加熱後稍微等一下再拿超安全～",
+          "tip": "微波水杯中放入可微波的非金屬木湯匙或竹筷（切忌金屬湯匙），能提供氣泡成核點預防突沸。",
+          "unlock_hint": "在杯中放入非金屬竹筷或木湯匙再微波"
         }
       ]
     },
     {
-      "id": "ep08_q02",
-      "series": "微波料理",
-      "host_cat": "cat_05",
-      "difficulty": 1,
-      "bg": "bg_home",
-      "env_fx": "normal",
-      "layout": "list_3",
-      "countdown": "action_timer",
-      "countdown_icon": "🥚",
-      "countdown_label": "剝開水煮蛋殼中⋯⋯",
-      "linked_prev": null,
-      "scene_title": "每次剝水煮蛋都坑坑疤疤，怎麼剝最光滑？",
-      "question": "剛煮熟的水煮蛋，哪一招能利用收縮差讓蛋殼一撕就滑？",
-      "intro_cat": "cat_05_idle",
-      "think_cat": "cat_05_think",
-      "options": [
-        {
-          "id": "peel_dry_crater",
-          "label": "直接放室溫自然放涼再硬剝",
-          "sub": "不用多準備一碗水吧",
-          "icon": "🥚",
-          "result_level": "fail",
-          "cat_mood": "cat_05_explode",
-          "cat_anim": "shiver",
-          "cameo_cat": "cat_03_fierce",
-          "fx": "sweat",
-          "result_img": "assets/results/ep08_egg_crater_fail.webp",
-          "result_title": "翻車！水煮蛋變月球表面",
-          "dialogue": "蛋白水分散失死黏著內膜，剝完坑坑疤疤連蛋黃都露出來了啦！",
-          "tip": "自然放涼會讓內膜死死黏住蛋肉，剝開容易變成凹凸不平的月球表面。",
-          "unlock_hint": "試試看把水煮蛋放室溫自然放涼後再硬剝"
-        },
-        {
-          "id": "leave_in_hot_water",
-          "label": "關火後繼續悶在原熱水鍋慢慢冷",
-          "sub": "泡著水應該比較好剝吧",
-          "icon": "♨️",
-          "result_level": "partial",
-          "cat_mood": "cat_05_awkward",
-          "cat_anim": "wobble",
-          "fx": "sweat",
-          "result_img": "assets/results/ep08_egg_hotpot_fail.webp",
-          "result_title": "黏死啦！蛋白整塊被殼扯掉",
-          "dialogue": "溫熱水沒辦法讓蛋白急劇收縮脫膜，結果殼還是死抓著蛋白不放～",
-          "tip": "切忌熄火後繼續悶在原熱水中，必須立刻移入「冰水浴」製造收縮差。",
-          "unlock_hint": "試試看關火後繼續泡在原本的熱水鍋裡慢慢冷卻"
-        },
-        {
-          "id": "ice_bath_peel",
-          "label": "出鍋立刻泡冰水 3～5 分鐘，輕滾從鈍端剝",
-          "sub": "蛋白收縮脫膜超滑順",
-          "icon": "🧊",
-          "result_level": "perfect",
-          "cat_mood": "cat_05_happy",
-          "cat_anim": "celebrate",
-          "fx": "confetti",
-          "result_img": "assets/results/ep08_egg_clean_perfect.webp",
-          "result_title": "滿分水煮蛋！光滑如白瓷",
-          "dialogue": "熱蛋進冰水瞬間收縮離膜，水分順勢潤滑，輕輕一撕整片滑下來喔～",
-          "tip": "口訣：熱蛋立即泡冰水，收縮脫膜一剝就滑。",
-          "unlock_hint": "出鍋後立刻泡進冰水製造收縮差再從鈍端剝殼"
-        }
-      ]
-    },
-    {
-      "id": "ep08_q03",
-      "series": "日常答疑",
-      "host_cat": "cat_04",
+      "id": "ep02_q02",
+      "series": "居家化學",
+      "host_cat": "cat_02",
       "difficulty": 2,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
-      "countdown": "time_pass",
-      "countdown_icon": "🌙",
-      "countdown_label": "深夜睡眠觀察中⋯⋯",
+      "layout": "step_sequence",
+      "countdown": "wash_timer",
       "linked_prev": null,
-      "scene_title": "睡覺吹冷氣不蓋被，真的會容易感冒嗎？",
-      "question": "關於「睡覺不蓋被容易感冒」的原因與對策，哪個說法最正確？",
-      "intro_cat": "cat_04_idle",
-      "think_cat": "cat_04_think",
-      "options": [
+      "scene_title": "切完朝天椒手辣到像著火！正確解辣三步驟？",
+      "question": "徒手切完辣椒，雙掌熱辣刺痛到快冒煙！請依序點選 3 個道具填入 ① → ② → ③ 槽位解辣：",
+      "intro_text": "剛切完一大盤紅通通的朝天椒，貓貓忘記戴手套，現在肉球燙到像剛摸過岩漿！快安排急救順序！",
+      "intro_cat": "cat_02_idle",
+      "think_cat": "cat_02_think",
+      "slots": 3,
+      "pool": [
         {
-          "id": "kick_blanket_ac",
-          "label": "夏天好熱，吹冷氣不蓋被也不定時沒關係",
-          "sub": "年輕人火力旺不怕冷",
-          "icon": "❄️",
-          "result_level": "fail",
-          "cat_mood": "cat_04_freeze",
-          "cat_anim": "shiver",
-          "cameo_cat": "cat_03_fierce",
-          "fx": "sweat",
-          "result_img": "assets/results/ep08_sleep_chilled_fail.webp",
-          "result_title": "中招！黏膜防線失守病毒入侵",
-          "dialogue": "深層睡眠時體溫調控下降，著涼會讓鼻喉微血管收縮，病毒直接趁虛而入啦！",
-          "tip": "受涼會使呼吸道黏膜血流量銳減、纖毛擺動停滯，免疫細胞無法及時巡邏。",
-          "unlock_hint": "試試看夏天吹冷氣完全不蓋被也不設定時"
+          "id": "oil",
+          "emoji": "🫗",
+          "label": "食用油"
         },
         {
-          "id": "cold_is_virus_myth",
-          "label": "因為低溫冷空氣本身就會無中生有變出病毒",
-          "sub": "吹到冷風就會長病毒吧",
-          "icon": "🦠",
-          "result_level": "partial",
-          "cat_mood": "cat_04_awkward",
-          "cat_anim": "wobble",
-          "fx": "sweat",
-          "result_img": "assets/results/ep08_sleep_myth_fail.webp",
-          "result_title": "小迷思！低溫 ≠ 病毒喔",
-          "dialogue": "雪花跟病毒都很無辜啦～致病源是病毒，低溫只是讓你的防線癱瘓而已！",
-          "tip": "口訣：低溫非病毒，體溫流失癱瘓黏膜免疫才是感染破口。",
-          "unlock_hint": "試試看選「冷空氣本身會無中生有變出病毒」的迷思"
+          "id": "soap",
+          "emoji": "🫧",
+          "label": "洗碗精"
         },
         {
-          "id": "cover_core_sleep",
-          "label": "薄被蓋住腹部與胸口＋冷氣舒眠定時＋晨起喝溫水",
-          "sub": "守住核心體溫與黏膜防線",
-          "icon": "🛏️",
+          "id": "warm",
+          "emoji": "♨️",
+          "label": "微溫水"
+        },
+        {
+          "id": "cold",
+          "emoji": "💧",
+          "label": "狂沖冷水"
+        },
+        {
+          "id": "tooth",
+          "emoji": "🦷",
+          "label": "擠牙膏"
+        }
+      ],
+      "rules": [
+        {
+          "match": "exact",
+          "order": [
+            "oil",
+            "soap",
+            "warm"
+          ],
+          "ending": "perfect"
+        },
+        {
+          "match": "contains",
+          "item": "tooth",
+          "ending": "tooth_fail"
+        },
+        {
+          "match": "exact",
+          "order": [
+            "oil",
+            "soap",
+            "cold"
+          ],
+          "ending": "cold_rinse_ok"
+        },
+        {
+          "match": "contains",
+          "item": "cold",
+          "ending": "cold_fail"
+        },
+        {
+          "match": "fallback",
+          "ending": "wrong_order"
+        }
+      ],
+      "endings": {
+        "perfect": {
+          "id": "perfect",
           "result_level": "perfect",
-          "cat_mood": "cat_04_happy",
+          "cat_mood": "cat_02_happy",
           "cat_anim": "celebrate",
           "fx": "confetti",
-          "result_img": "assets/results/ep08_sleep_clean_perfect.webp",
-          "result_title": "一夜好眠！防護力滿點",
-          "dialogue": "把胸腹核心保暖好、清晨冷氣定時關機，起床喝杯溫水就不容易著涼囉～",
-          "tip": "睡前設定冷氣舒眠或定時，避免清晨體溫最低時著涼；晨起可喝溫開水並加薄外套。",
-          "unlock_hint": "用薄被保暖胸腹核心、搭配冷氣舒眠定時與晨起溫水"
+          "result_img": "assets/results/case3_paws_clean.webp",
+          "result_title": "清爽得救！香噴噴白嫩肉球回來了",
+          "dialogue": "先用食用油溶解辣椒素，再用洗碗精乳化包覆，最後微溫水沖淨——灼熱感瞬間退散，肉球恢復粉嫩！",
+          "tip": "辣椒素是「脂溶性」而非水溶性：先抹「食用油」溶出辣椒素，再用「洗碗精」乳化油脂，最後用「微溫水」洗去油脂最徹底。",
+          "unlock_hint": "依序完成「油溶 → 乳化 → 溫水沖淨」"
+        },
+        "cold_rinse_ok": {
+          "id": "cold_rinse_ok",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "sparkle",
+          "result_img": "assets/results/case3_paws_clean.webp",
+          "result_title": "大致解辣！但油脂有點難沖乾淨",
+          "dialogue": "呼～前面「油 → 洗碗精」有做對，辣度已經消掉八成！只是最後沖冷水油脂比較滑膩，多搓了兩次才乾淨。",
+          "tip": "已經用食用油溶出並以洗碗精乳化後，最後改用冷水仍能帶走大部分辣椒素，只是「微溫水」去油效率會更好、更清爽。",
+          "unlock_hint": "前兩步先用「食用油 → 洗碗精」，最後改沖冷水"
+        },
+        "tooth_fail": {
+          "id": "tooth_fail",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "冰火五重天！牙膏刺激直接炸毛",
+          "dialogue": "薄荷涼感混著辣椒素灼燒，加上牙膏裡的研磨微粒摩擦皮膚，貓貓雙掌瞬間獲得「辣味鐵砂掌」體驗！",
+          "tip": "牙膏含研磨劑與界面刺激物，不但無法有效溶解辣椒素，還可能刺激受熱發紅的皮膚，千萬別亂塗牙膏止辣。",
+          "unlock_hint": "在步驟裡放進「擠牙膏」試試偏方"
+        },
+        "cold_fail": {
+          "id": "cold_fail",
+          "result_level": "fail",
+          "cat_mood": "cat_02_explode",
+          "cat_anim": "shiver",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "越沖越辣！辣椒素全面擴散",
+          "dialogue": "沒有先用油溶解乳化就直接狂沖冷水，辣椒素根本沖不掉反而順著水流擴散到整個手背，辣到炸毛啦！",
+          "tip": "辣椒素不溶於水！直接沖冷水只能短暫麻痺痛覺，一停水就會更辣；務必先「油溶 → 洗碗精乳化」再沖水。",
+          "unlock_hint": "還沒用油與洗碗精乳化前就先「狂沖冷水」（不含牙膏）"
+        },
+        "wrong_order": {
+          "id": "wrong_order",
+          "result_level": "partial",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "spice",
+          "result_img": "assets/results/case3_paws_spicy.webp",
+          "result_title": "順序亂掉啦！肉球還是麻麻熱熱的",
+          "dialogue": "道具都挑對了，可是步驟順序顛倒了！洗碗精還沒碰到油就先沖掉，手上還留著餘辣⋯⋯",
+          "tip": "順序是關鍵：① 先「食用油」抓出脂溶性辣椒素 → ② 再「洗碗精」把油包起來 → ③ 最後「微溫水」一次沖掉！",
+          "unlock_hint": "選齊「油、洗碗精、微溫水」三樣，但把順序排顛倒"
+        }
+      }
+    },
+    {
+      "id": "ep02_q01",
+      "series": "居家與外出安全",
+      "host_cat": "cat_06",
+      "difficulty": 2,
+      "bg": "bg_street",
+      "env_fx": "dusk",
+      "layout": "list_3",
+      "countdown": "flashlight_scan",
+      "linked_prev": "ep01_q02",
+      "linked_prev_label": "建議先玩 EP.07 上集：地震停電",
+      "scene_title": "【下集反轉】夜間警報撤離！這回該背哪一咖？",
+      "question": "情境大反轉！空襲警報響起，必須在昏暗街頭低調移動避免暴露行蹤，這時該怎麼準備防災包？",
+      "intro_text": "街燈昏暗、警報聲在遠方迴盪⋯⋯這次不是要讓人找到你，而是要安全低調地移動到避難所！",
+      "intro_cat": "cat_06_idle",
+      "think_cat": "cat_06_think",
+      "options": [
+        {
+          "id": "orange_naked",
+          "label": "直接背上集那咖亮橘反光包",
+          "sub": "上集才學到反光最棒，晚上越亮越安全吧？",
+          "icon": "🚨",
+          "result_level": "fail",
+          "cat_mood": "cat_06_explode",
+          "cameo_cat": "cat_03_fierce",
+          "cameo_label": "巡邏小老虎抓包！",
+          "cat_anim": "cameo",
+          "fx": "alert",
+          "result_img": "assets/results/case2_bag_orange_base.webp",
+          "result_title": "當場抓包！整條街最亮的大燈泡",
+          "dialogue": "反光條在街角閃閃發亮，巡邏小老虎一秒從巷口衝出來把貓貓抓個正著：「抓到了！亮到百米外都看見你！」",
+          "tip": "地震搜救需要「高能見度」，但戰時或夜間低調撤離反而要「降低反光與亮色暴露」，兩者需求恰好相反！",
+          "unlock_hint": "夜間撤離時直接背毫無遮蔽的高反光包"
+        },
+        {
+          "id": "tactical_only",
+          "label": "另外買超帥戰術包（但平時空空的）",
+          "sub": "低調迷彩滿分，只是因為太貴平時根本沒塞物資",
+          "icon": "🪖",
+          "result_level": "partial",
+          "cat_mood": "cat_06_awkward",
+          "cat_anim": "wobble",
+          "fx": "none",
+          "result_img": "assets/results/case2_bag_tactical_empty.webp",
+          "result_title": "成功隱身⋯⋯但包包裡面空空如也！",
+          "dialogue": "完美躲過了巡邏光束！結果坐下來一拉開拉鍊——裡面只剩一包過期濕紙巾跟寂寞的空氣⋯⋯",
+          "tip": "同時維護兩咖防災包容易忘記更新水與乾糧，物資集中在一咖固定檢查才是真正派得上用場的關鍵。",
+          "unlock_hint": "試試看單獨準備另一咖平時沒整理的戰術包"
+        },
+        {
+          "id": "raincover_combo",
+          "label": "亮橘防災包＋套上深色防水背包套",
+          "sub": "平時高能見度救命，需要低調時一秒套罩隱身兼防雨",
+          "icon": "🥷",
+          "result_level": "perfect",
+          "cat_mood": "cat_06_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/case2_bag_raincover.webp",
+          "result_title": "神級雙棲方案！一包搞定地震與匿蹤",
+          "dialogue": "輕輕套上深色防雨罩立刻低調融入夜色，需要求救時扯下罩子秒變亮橘反光包，巡邏完全沒發現！",
+          "tip": "最聰明的做法是「亮橘主包＋收納在側袋的深色防水背包套」：只需維護一份物資，卻能自由切換高能見度與低調防雨模式。",
+          "unlock_hint": "讓原本的亮橘包一秒切換成低調防雨模式"
         }
       ]
     }
-  ],
-  "bonus_review": {
-    "linked_prev": null,
-    "source_domain": "飲食安全",
-    "source_title": "生肉別用水龍頭直沖！水花噴濺反成廚房細菌傳播源",
-    "question": "剛買回家的生雞肉表面帶有血水與黏液，料理下鍋前，哪種處理方式最安全衛生？",
-    "options": [
-      "A. 放在水龍頭下開大水流迅速沖刷乾淨",
-      "B. 浸泡在溫水盆中仔細搓洗表面去除血水",
-      "C. 不用水龍頭沖洗，直接拿乾淨廚房紙巾按壓吸乾表面水分",
-      "D. 沒印象，直接幫我複習"
-    ],
-    "correct_option": "C",
-    "explanation": "直接沖洗生肉會讓沙門氏菌等致病菌隨水花噴濺至半徑數十公分內的流理台與餐具，用紙巾吸乾水分並徹底煮熟才是最安全的做法。"
-  }
+  ]
 }

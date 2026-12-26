@@ -1,6 +1,6 @@
 {
   "episode": "EP.05",
-  "title": "容器大危機：香檳保溫瓶與油膩保鮮盒",
+  "title": "容器大危機與運動後沖澡安全",
   "questions": [
     {
       "id": "ep05_q01",
@@ -124,6 +124,71 @@
           "dialogue": "紙巾纖維變身微型擦拭面，把乳化油滴通通吸走，打開一沖超清爽！",
           "tip": "口訣：水加紙巾滴清潔劑，蓋緊搖晃油污自離。搖晃後取出紙巾再沖淨即可。",
           "unlock_hint": "用溫水、少量洗碗精加紙巾蓋緊搖晃去油"
+        }
+      ]
+    },
+    {
+      "id": "ep01_q04",
+      "series": "居家與外出安全",
+      "host_cat": "cat_04",
+      "difficulty": 1,
+      "bg": "bg_home",
+      "env_fx": "normal",
+      "layout": "list_3",
+      "countdown": "action_timer",
+      "countdown_icon": "🚿",
+      "countdown_label": "沖澡降溫測試中⋯⋯",
+      "linked_prev": null,
+      "scene_title": "運動完滿身大汗又超熱，想馬上沖個涼怎麼洗？",
+      "question": "剛跑完步全身發熱冒汗時，哪一種洗澡方式最安全舒服？",
+      "intro_cat": "cat_04_idle",
+      "think_cat": "cat_04_think",
+      "options": [
+        {
+          "id": "cold_shower_now",
+          "label": "立刻衝進浴室開冰冷水猛沖降溫",
+          "sub": "好熱喔快涼一下",
+          "icon": "🧊",
+          "result_level": "fail",
+          "cat_mood": "cat_04_freeze",
+          "cat_anim": "shiver",
+          "cameo_cat": "cat_03_fierce",
+          "fx": "frost",
+          "result_img": "assets/results/ep01_shower_ice_fail.webp",
+          "result_title": "翻車！血管急縮差點暈倒",
+          "dialogue": "全身血管還在擴張散熱，一沖冰水驟然收縮，心臟跟血壓都嚇到啦！",
+          "tip": "劇烈運動後立刻沖冰水易導致血管急劇收縮，引發頭暈、胸悶或身體不適。",
+          "unlock_hint": "試試看運動完立刻衝去開冰冷水猛沖"
+        },
+        {
+          "id": "scalding_hot_shower",
+          "label": "洗超滾燙的熱水澡逼出更多汗",
+          "sub": "熱熱的沖比較放鬆吧",
+          "icon": "🔥",
+          "result_level": "fail",
+          "cat_mood": "cat_04_explode",
+          "cat_anim": "shiver",
+          "fx": "sweat",
+          "result_img": "assets/results/ep01_shower_hot_fail.webp",
+          "result_title": "太燙啦！越洗越燥熱頭昏昏",
+          "dialogue": "身體還沒退熱又泡滾燙熱水，散熱不及反而心跳加速頭更暈喔！",
+          "tip": "剛運動完洗過熱的熱水會增加循環與心臟負擔，更容易頭暈疲勞。",
+          "unlock_hint": "試試看剛運動完直接洗超滾燙熱水澡"
+        },
+        {
+          "id": "rest_then_lukewarm",
+          "label": "先擦汗休息 15～30 分鐘，再用微溫水沖洗",
+          "sub": "讓心跳跟體溫慢慢平穩下來",
+          "icon": "🚿",
+          "result_level": "perfect",
+          "cat_mood": "cat_04_happy",
+          "cat_anim": "celebrate",
+          "fx": "confetti",
+          "result_img": "assets/results/ep01_shower_lukewarm_perfect.webp",
+          "result_title": "滿分舒爽！恢復體力剛剛好",
+          "dialogue": "先歇口氣擦乾汗、再沖溫溫的水，毛孔舒服又不怕著涼或頭暈～",
+          "tip": "建議運動後先擦汗並休息緩和，再以接近體溫的微溫水沖洗最安全。",
+          "unlock_hint": "先擦汗休息緩和後再用微溫水沖洗"
         }
       ]
     }

@@ -1,138 +1,205 @@
 {
   "episode": "EP.01",
-  "title": "貓貓的第一天：別再這樣生活啦！",
+  "title": "廚房與衣服大危機：直覺又翻車啦！",
   "questions": [
     {
-      "id": "ep01_q01",
-      "series": "微波料理",
+      "id": "ep03_q01",
+      "series": "食物保存",
       "host_cat": "cat_05",
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "grid_3",
-      "countdown": "microwave",
+      "layout": "list_3",
+      "countdown": "time_pass",
       "linked_prev": null,
-      "scene_title": "肚子餓了！微波厚實大便當要放哪？",
-      "question": "晚上餓到發慌，把超厚便當丟進轉盤微波爐，怎麼放受熱最均勻？",
-      "intro_text": "剛從冰箱拿出來的超厚豪華便當，貓貓已經餓到肚子咕嚕叫，該怎麼擺進微波爐呢？",
+      "scene_title": "煮好一大鍋熱呼呼燉肉，什麼時候放冰箱？",
+      "question": "剛起鍋的大鍋燉肉還冒著熱氣，怕弄壞冰箱又怕壞掉，怎麼處理最安全？",
       "intro_cat": "cat_05_idle",
       "think_cat": "cat_05_think",
       "options": [
         {
-          "id": "center",
-          "label": "放正中間",
-          "sub": "置中強迫症",
-          "visual_type": "svg_preset",
-          "visual_value": "mw_center",
+          "id": "overnight",
+          "label": "蓋著蓋子放瓦斯爐涼過夜",
+          "sub": "明天再冰比較省電吧",
+          "icon": "🍲",
           "result_level": "fail",
-          "cat_mood": "cat_05_freeze",
+          "cat_mood": "cat_05_explode",
           "cat_anim": "shiver",
-          "fx": "frost",
-          "result_img": "assets/results/case1_bento_penguin.webp",
-          "result_title": "微波失敗！南極冰心便當",
-          "dialogue": "外圍燙到像火山熔岩，正中間卻冷到戴毛帽的企鵝探頭跟你打招呼⋯⋯",
-          "tip": "微波（約 2.45GHz）穿透力只有 2～4 公分，轉盤正中央反而是能量較弱的駐波節點，厚便當最容易外燙內冰。",
-          "unlock_hint": "試試看把便當直接擺在轉盤正中央"
+          "cameo_cat": "cat_03_fierce",
+          "fx": "stink",
+          "result_img": "assets/results/ep03_pot_bacteria_fail.webp",
+          "result_title": "翻車！細菌豪華溫泉派對",
+          "dialogue": "抓到了！你把整鍋燉肉放在室溫養菌養一整晚，隔天掀蓋直接酸掉！",
+          "tip": "7°C～60°C 是細菌（如仙人掌桿菌、金黃色葡萄球菌）繁殖的危險溫度帶，每 20 分鐘就能倍增一次。",
+          "unlock_hint": "試試看把整鍋燉肉放在瓦斯爐上放到隔天"
         },
         {
-          "id": "edge",
-          "label": "靠轉盤邊緣",
-          "sub": "跟著繞圈圈",
-          "visual_type": "svg_preset",
-          "visual_value": "mw_edge",
+          "id": "room_temp",
+          "label": "等完全冷掉常溫再冰",
+          "sub": "先在桌上放三四小時",
+          "icon": "⏳",
           "result_level": "partial",
           "cat_mood": "cat_05_awkward",
           "cat_anim": "wobble",
-          "fx": "none",
-          "result_img": "assets/results/case1_bento_partial.webp",
-          "result_title": "勉強過關！半溫半熱便當",
-          "dialogue": "比放正中間好多了！不過厚厚的白飯核心還是有一小塊微涼，吃起來有點微妙⋯⋯",
-          "tip": "把便當靠轉盤外緣確實能穿過更多微波熱點，但如果食物本身太厚，還是需要配合調整擺盤厚度。",
-          "unlock_hint": "試試看單純把便當移到轉盤邊緣"
+          "fx": "sweat",
+          "result_img": "assets/results/ep03_pot_wait_partial.webp",
+          "result_title": "微妙過關⋯⋯細菌已經先開席",
+          "dialogue": "雖然最後有冰起來，但放三四小時也停在危險溫度帶好久了，還是抖抖的！",
+          "tip": "現代冰箱壓縮機效率很高，平時維持七至八分滿、冷氣對流順暢，不用等完全冷透才冰。",
+          "unlock_hint": "試試看先在常溫放三四小時等完全冷透再冰"
         },
         {
-          "id": "ring",
-          "label": "中間挖洞靠邊",
-          "sub": "甜甜圈擺盤",
+          "id": "warm_box",
+          "label": "微溫分裝淺層保鮮盒直接冰",
+          "sub": "50～60°C 不燙手就密封",
           "visual_type": "svg_preset",
-          "visual_value": "mw_ring",
+          "visual_value": "shallow_box",
+          "icon": "🍱",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
           "cat_anim": "celebrate",
           "fx": "confetti",
-          "result_img": "assets/results/case1_bento_perfect.webp",
-          "result_title": "完美受熱！熱騰騰星級便當",
-          "dialogue": "每一口都均勻冒著熱氣，鬆軟又香噴噴，貓貓感動到耳朵都在發光！",
-          "tip": "把飯菜撥成「甜甜圈環狀」減少中心厚度，再放到轉盤外側繞圈受熱，就能讓微波從四面八方均勻加熱。",
-          "unlock_hint": "調整食物擺盤形狀並靠轉盤邊緣加熱"
+          "result_img": "assets/results/ep03_pot_shallow_perfect.webp",
+          "result_title": "完美保存！微溫進箱不養菌",
+          "dialogue": "淺盒分裝散熱超快，微溫密封就進冰箱，隔天再吃一樣香噴噴～",
+          "tip": "微溫就進箱，莫等涼透養菌狂！份量大的湯肉改用淺層保鮮盒分裝可加速降溫。",
+          "unlock_hint": "趁不燙手微溫時分裝進淺層保鮮盒直接冷藏"
         }
       ]
     },
     {
-      "id": "ep01_q02",
-      "series": "居家與外出安全",
-      "host_cat": "cat_06",
-      "difficulty": 1,
+      "id": "ep03_q02",
+      "series": "居家化學",
+      "host_cat": "cat_02",
+      "difficulty": 2,
       "bg": "bg_home",
-      "env_fx": "blackout",
-      "layout": "list_3",
-      "countdown": "flashlight_scan",
+      "env_fx": "normal",
+      "layout": "step_sequence",
+      "countdown": "wash_timer",
       "linked_prev": null,
-      "scene_title": "半夜強震大停電！緊急避難包選哪一咖？",
-      "question": "轟隆一聲客廳瞬間斷電！地震受困或停電撤離時，平時該準備哪款避難包最安全？",
-      "intro_text": "劈哩啪啦——整棟樓瞬間陷入停電黑暗！緊急時刻要抓起防災包逃生，哪一款最能幫你獲救？",
-      "intro_cat": "cat_06_idle",
-      "think_cat": "cat_06_think",
-      "options": [
+      "scene_title": "新衣服滴到一滴辣油，怎麼救？",
+      "question": "照順序選出 3 個正確步驟，把油斑救回來！",
+      "intro_cat": "cat_02_idle",
+      "think_cat": "cat_02_think",
+      "slots": 3,
+      "pool": [
         {
-          "id": "orange",
-          "label": "亮橘色反光防災包",
-          "sub": "高能見度橘底＋反光條，手電筒一照立刻現形",
-          "icon": "🎒",
+          "id": "blot",
+          "emoji": "🧻",
+          "label": "乾紙巾輕壓"
+        },
+        {
+          "id": "soap",
+          "emoji": "🫧",
+          "label": "洗碗精乾搓"
+        },
+        {
+          "id": "warm",
+          "emoji": "♨️",
+          "label": "溫水沖洗"
+        },
+        {
+          "id": "wet_wipe",
+          "emoji": "💦",
+          "label": "濕紙巾猛擦"
+        },
+        {
+          "id": "washer",
+          "emoji": "🧺",
+          "label": "直接丟洗衣機"
+        }
+      ],
+      "rules": [
+        {
+          "match": "exact",
+          "order": [
+            "blot",
+            "soap",
+            "warm"
+          ],
+          "ending": "perfect"
+        },
+        {
+          "match": "exact",
+          "order": [
+            "soap",
+            "blot",
+            "warm"
+          ],
+          "ending": "no_blot_partial"
+        },
+        {
+          "match": "contains",
+          "item": "wet_wipe",
+          "ending": "wet_fail"
+        },
+        {
+          "match": "contains",
+          "item": "washer",
+          "ending": "washer_fail"
+        },
+        {
+          "match": "fallback",
+          "ending": "wrong_order"
+        }
+      ],
+      "endings": {
+        "perfect": {
           "result_level": "perfect",
-          "cat_mood": "cat_06_happy",
+          "cat_mood": "cat_02_happy",
           "cat_anim": "celebrate",
           "fx": "confetti",
-          "restore_light": true,
-          "result_img": "assets/results/case2_bag_orange_rescued.webp",
-          "result_title": "成功獲救！黑夜中的救命亮點",
-          "dialogue": "搜救手電筒一掃過去反光條立刻亮起來，瞬間鎖定位置、平安恢復光明！",
-          "tip": "地震停電或瓦礫環境中，高飽和亮橘色搭配反光條能大幅提升能見度，讓家人在暗處一眼摸到、也方便搜救隊發現。",
-          "unlock_hint": "挑在停電暗處最容易被搜救光束發現的包"
+          "result_img": "assets/results/ep03_shirt_clean_perfect.webp",
+          "result_title": "拯救成功！油斑完全消失",
+          "dialogue": "乾吸浮油、乾搓洗碗精靜置 5 分鐘，再用溫水乳化沖淨，新衣服復活啦！",
+          "tip": "洗碗精在無水或少水時濃度高，親油基能快速包覆油脂；最後用 40°C～50°C 溫水沖淨即可。",
+          "unlock_hint": "依序完成「乾紙巾輕壓 → 洗碗精乾搓 → 溫水沖洗」"
         },
-        {
-          "id": "navy",
-          "label": "低調霧面深藍背包",
-          "sub": "耐髒又好看，平常背出門也完全不顯眼",
-          "icon": "🌑",
+        "no_blot_partial": {
           "result_level": "partial",
-          "cat_mood": "cat_06_awkward",
+          "cat_mood": "cat_02_awkward",
           "cat_anim": "wobble",
-          "fx": "none",
-          "restore_light": false,
-          "result_img": "assets/results/case2_bag_navy_missed.webp",
-          "result_title": "驚險擦肩！差點沒被手電筒掃到",
-          "dialogue": "深藍背包跟黑夜融為一體，搜救光束直接從旁邊掃過去⋯⋯靠大喊才勉強被發現！",
-          "tip": "深色背包在停電與煙塵中極難辨識，若原本只有深色包，建議額外綁上反光吊飾或螢光哨子。",
-          "unlock_hint": "試試看在停電環境選低調深色背包"
+          "fx": "sweat",
+          "result_img": "assets/results/ep03_shirt_clean_perfect.webp",
+          "result_title": "算有救到⋯⋯但稍微浪費洗碗精",
+          "dialogue": "有乾搓乳化還是洗得掉啦，不過沒先用乾紙巾吸掉表層浮油，油圈容易微暈開喔。",
+          "tip": "先乾壓吸掉浮油（切記別橫向搓揉），能減少洗碗精用量也避免油脂擴散。",
+          "unlock_hint": "試試看先「洗碗精乾搓 → 乾紙巾輕壓 → 溫水沖洗」"
         },
-        {
-          "id": "plastic",
-          "label": "超大塑膠提袋",
-          "sub": "免花錢隨手拿，把水跟餅乾全塞進去拎著跑",
-          "icon": "🛍️",
+        "wet_fail": {
           "result_level": "fail",
-          "cat_mood": "cat_06_explode",
+          "cat_mood": "cat_02_explode",
           "cat_anim": "shiver",
-          "fx": "burst",
-          "restore_light": false,
-          "result_img": "assets/results/case2_bag_plastic_burst.webp",
-          "result_title": "慘烈爆袋！物資滿地滾光光",
-          "dialogue": "才剛跨出門口提把就「啪」一聲斷裂，手電筒跟餅乾在黑暗中滾進床底⋯⋯",
-          "tip": "緊急避難包需要空出雙手扶牆或開門，務必選用耐用「雙肩後背包」，避免手提塑膠袋斷裂或妨礙逃生。",
-          "unlock_hint": "試試看隨手拿家裡免花錢的提袋逃生"
+          "fx": "sweat",
+          "result_img": "assets/results/ep03_shirt_spread_fail.webp",
+          "result_title": "大翻車！油斑暈成世界地圖",
+          "dialogue": "油跟水互不理對方，你越用濕紙巾大力擦，油就越往纖維深處壓、圈越擴越大！",
+          "tip": "食用油具疏水性，第一時間碰水反而讓油脂緊咬織物纖維向外擴散。",
+          "unlock_hint": "在步驟裡選進「濕紙巾猛擦」試試看"
+        },
+        "washer_fail": {
+          "result_level": "fail",
+          "cat_mood": "cat_02_freeze",
+          "cat_anim": "shiver",
+          "fx": "stink",
+          "result_img": "assets/results/ep03_shirt_baked_fail.webp",
+          "result_title": "GG！永久深色油斑封印完成",
+          "dialogue": "沒預處理就丟洗衣機，烘完高溫直接把油脂氧化固化在衣服上了⋯⋯",
+          "tip": "油斑務必先乾吸＋洗碗精乾搓乳化確認無痕，再依正常程序機洗。",
+          "unlock_hint": "在步驟裡放進「直接丟洗衣機」（不含濕紙巾）"
+        },
+        "wrong_order": {
+          "result_level": "fail",
+          "cat_mood": "cat_02_awkward",
+          "cat_anim": "wobble",
+          "fx": "sweat",
+          "result_img": "assets/results/ep03_shirt_spread_fail.webp",
+          "result_title": "順序亂掉啦！油脂還卡在裡面",
+          "dialogue": "先乾吸、再乾搓、溫水乳化沖淨，順序反了就救不回來囉！",
+          "tip": "記憶口訣：先乾吸、再乾搓，溫水乳化油不留。",
+          "unlock_hint": "選齊「乾紙巾、洗碗精、溫水」三樣，但把「溫水沖洗」排到前面"
         }
-      ]
+      }
     }
   ]
 }

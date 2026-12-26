@@ -6,40 +6,40 @@
     {
       "id": "EP.01",
       "file": "data/ep01.json",
-      "title": "貓貓的第一天：別再這樣生活啦！",
-      "subtitle": "微波便當物理課 × 地震停電防災包（上集）",
+      "title": "廚房與衣服大危機：直覺又翻車啦！",
+      "subtitle": "燉肉熱菜保存術 × 衣服滴辣油急救步驟",
       "badge": "連載第 1 集",
-      "cover_cat": "assets/cats/cat_04_idle.webp"
+      "cover_cat": "assets/cats/cat_05_idle.webp"
     },
     {
       "id": "EP.02",
       "file": "data/ep02.json",
-      "title": "危機升級！黑夜匿蹤與火燒貓掌",
-      "subtitle": "戰時匿蹤反轉（下集）× 切辣椒解辣化學課",
+      "title": "家電與延長線大作戰：別把家裡變火爐！",
+      "subtitle": "吹風機＋電暖器延長線安全 × 快煮壺白色水垢除垢",
       "badge": "連載第 2 集",
-      "cover_cat": "assets/cats/cat_03_fierce.webp"
+      "cover_cat": "assets/cats/cat_01_idle.webp"
     },
     {
       "id": "EP.03",
       "file": "data/ep03.json",
-      "title": "廚房與衣服大危機：直覺又翻車啦！",
-      "subtitle": "燉肉熱菜保存術 × 衣服滴油急救步驟",
+      "title": "生肉水花危機與頑固玻璃罐洩壓術",
+      "subtitle": "生雞肉免直沖處理 × 頑固玻璃罐湯匙洩壓",
       "badge": "連載第 3 集",
       "cover_cat": "assets/cats/cat_05_idle.webp"
     },
     {
       "id": "EP.04",
       "file": "data/ep04.json",
-      "title": "家電與延長線大作戰：別把家裡變火爐！",
-      "subtitle": "延長線與高功率家電安全 × 快煮壺檸檬酸除垢",
+      "title": "發霉吐司與泡水紙張救援戰",
+      "subtitle": "發霉白吐司處理 × 泡水濕書冷凍壓平法",
       "badge": "連載第 4 集",
-      "cover_cat": "assets/cats/cat_01_idle.webp"
+      "cover_cat": "assets/cats/cat_05_idle.webp"
     },
     {
       "id": "EP.05",
       "file": "data/ep05.json",
-      "title": "容器大危機：香檳保溫瓶與油膩保鮮盒",
-      "subtitle": "保溫瓶熱拿鐵氣彈危機 × 塑膠保鮮盒秒去油神技",
+      "title": "容器大危機與運動後沖澡安全",
+      "subtitle": "保溫瓶熱拿鐵 × PP 塑膠保鮮盒去油 × 運動後洗澡水溫",
       "badge": "連載第 5 集",
       "cover_cat": "assets/cats/cat_05_idle.webp"
     },
@@ -54,17 +54,33 @@
     {
       "id": "EP.07",
       "file": "data/ep07.json",
-      "title": "結晶蜂蜜、鈍剪刀與補水大挑戰",
-      "subtitle": "蜂蜜結晶溫水還原 × 鋁箔紙磨剪刀 × 科學補水護血管",
+      "title": "微波便當、剝蒜頭與地震防災（上集）",
+      "subtitle": "微波厚實大便當 × 溫水輕鬆剝蒜頭 × 防災包上集：地震停電",
       "badge": "連載第 7 集",
-      "cover_cat": "assets/cats/cat_06_idle.webp"
+      "cover_cat": "assets/cats/cat_04_idle.webp"
     },
     {
       "id": "EP.08",
       "file": "data/ep08.json",
+      "title": "微波突沸、切辣椒與夜間匿蹤（下集）",
+      "subtitle": "微波熱水防突沸 × 切辣椒解辣三步驟 × 防災包下集：戰時匿蹤",
+      "badge": "連載第 8 集",
+      "cover_cat": "assets/cats/cat_03_fierce.webp"
+    },
+    {
+      "id": "EP.09",
+      "file": "data/ep09.json",
+      "title": "結晶蜂蜜、鈍剪刀與補水大挑戰",
+      "subtitle": "蜂蜜結晶溫水還原 × 鋁箔紙磨剪刀 × 科學補水護血管",
+      "badge": "連載第 9 集",
+      "cover_cat": "assets/cats/cat_06_idle.webp"
+    },
+    {
+      "id": "EP.10",
+      "file": "data/ep10.json",
       "title": "熱脹冷縮大作戰：不沾鍋、水煮蛋與不蓋被",
       "subtitle": "不沾鍋溫差保養 × 水煮蛋冰水脫膜 × 睡覺保暖護黏膜",
-      "badge": "連載第 8 集",
+      "badge": "連載第 10 集",
       "cover_cat": "assets/cats/cat_01_idle.webp"
     }
   ],
@@ -75,7 +91,10 @@
       "short_name": "總主持虎斑",
       "look": "灰奶油虎斑、綠眼",
       "role": "招牌主角／總主持／綜合生活常識",
-      "tags": ["#綜合常識", "#生活實驗室"],
+      "tags": [
+        "#綜合常識",
+        "#生活實驗室"
+      ],
       "avatar": "assets/cats/cat_04_idle.webp",
       "avatar_ready": true,
       "accent": "#E8B982",
@@ -87,7 +106,10 @@
       "short_name": "奶油料理貓",
       "look": "奶油重點色貓、藍眼",
       "role": "微波料理・食物保存",
-      "tags": ["#微波料理", "#食物保存"],
+      "tags": [
+        "#微波料理",
+        "#食物保存"
+      ],
       "avatar": "assets/cats/cat_05_idle.webp",
       "avatar_ready": true,
       "accent": "#F2C69B",
@@ -99,7 +121,10 @@
       "short_name": "橘白防災貓",
       "look": "橘棕白花貓、琥珀棕眼",
       "role": "居家與外出安全・省錢冷知識",
-      "tags": ["#居家與外出安全", "#省錢冷知識"],
+      "tags": [
+        "#居家與外出安全",
+        "#省錢冷知識"
+      ],
       "avatar": "assets/cats/cat_06_idle.webp",
       "avatar_ready": true,
       "accent": "#EFA675",
@@ -111,7 +136,10 @@
       "short_name": "白貓化學家",
       "look": "白貓、藍眼",
       "role": "居家化學・清潔迷思",
-      "tags": ["#居家化學", "#清潔迷思"],
+      "tags": [
+        "#居家化學",
+        "#清潔迷思"
+      ],
       "avatar": "assets/cats/cat_02_idle.webp",
       "avatar_ready": true,
       "accent": "#9EC5DB",
@@ -123,7 +151,10 @@
       "short_name": "黑貓家電師",
       "look": "黑貓、金眼",
       "role": "家電物理・3C 急救",
-      "tags": ["#家電物理", "#3C急救"],
+      "tags": [
+        "#家電物理",
+        "#3C急救"
+      ],
       "avatar": "assets/cats/cat_01_idle.webp",
       "avatar_ready": true,
       "accent": "#8D99AE",
@@ -135,7 +166,10 @@
       "short_name": "兇兇小老虎",
       "look": "橘棕虎紋小老虎、棕眼",
       "role": "官方兇兇擔當／抓包巡邏員／魔王題專區",
-      "tags": ["#魔王題", "#抓包巡邏"],
+      "tags": [
+        "#魔王題",
+        "#抓包巡邏"
+      ],
       "avatar": "assets/cats/cat_03_idle.webp",
       "avatar_ready": true,
       "accent": "#DF825F",
@@ -211,7 +245,10 @@
         "desc": "切完辣椒用冷水或牙膏急救，喜提冒火貓掌",
         "rule": {
           "type": "any_ending",
-          "ending_ids": ["ep02_q02:cold_fail", "ep02_q02:tooth_fail"]
+          "ending_ids": [
+            "ep02_q02:cold_fail",
+            "ep02_q02:tooth_fail"
+          ]
         }
       },
       {
@@ -222,7 +259,10 @@
         "desc": "地震停電（上集）與戰時匿蹤（下集）雙雙完美過關",
         "rule": {
           "type": "all_endings",
-          "ending_ids": ["ep01_q02:orange", "ep02_q01:raincover_combo"]
+          "ending_ids": [
+            "ep01_q02:orange",
+            "ep02_q01:raincover_combo"
+          ]
         }
       },
       {
@@ -233,7 +273,10 @@
         "desc": "燉肉室溫放到隔夜＋生肉放室溫退冰，兩場細菌溫泉派對都辦好辦滿",
         "rule": {
           "type": "all_endings",
-          "ending_ids": ["ep03_q01:overnight", "ep06_q01:counter_all_day"]
+          "ending_ids": [
+            "ep03_q01:overnight",
+            "ep06_q01:counter_all_day"
+          ]
         }
       },
       {
@@ -244,7 +287,10 @@
         "desc": "保溫瓶裝拿鐵放整天釀成香檳炸彈或高壓噴濺開瓶",
         "rule": {
           "type": "any_ending",
-          "ending_ids": ["ep05_q01:all_day", "ep05_q01:force_open"]
+          "ending_ids": [
+            "ep05_q01:all_day",
+            "ep05_q01:force_open"
+          ]
         }
       },
       {
@@ -255,7 +301,10 @@
         "desc": "延長線高功率過載與綑綁積熱雙雙翻車，家電安全警報狂響",
         "rule": {
           "type": "all_endings",
-          "ending_ids": ["ep04_q01:overload", "ep04_q01:bundled"]
+          "ending_ids": [
+            "ep04_q01:overload",
+            "ep04_q01:bundled"
+          ]
         }
       },
       {
@@ -304,7 +353,10 @@
         "desc": "整天幾乎不喝水與一次猛灌超量喝水兩個極端結局全解鎖",
         "rule": {
           "type": "all_endings",
-          "ending_ids": ["ep07_q03:barely_drink", "ep07_q03:chug_all_at_once"]
+          "ending_ids": [
+            "ep07_q03:barely_drink",
+            "ep07_q03:chug_all_at_once"
+          ]
         }
       },
       {
@@ -349,7 +401,10 @@
         "desc": "食物保存與微波料理系列累計觸發 8 個大翻車結局",
         "rule": {
           "type": "series_level_count",
-          "series": ["食物保存", "微波料理"],
+          "series": [
+            "食物保存",
+            "微波料理"
+          ],
           "level": "fail",
           "min_count": 8
         }
@@ -363,11 +418,23 @@
         "rule": {
           "type": "all_groups",
           "groups": [
-            ["ep05_q02:rough_sponge"],
-            ["ep06_q02:metal_ruler_scrape", "ep06_q02:alcohol_spray"],
-            ["ep07_q02:whetstone_ruin"],
-            ["ep08_q01:cold_water_shock", "ep08_q01:steel_wool_scrub"],
-            ["ep04_q01:overload"]
+            [
+              "ep05_q02:rough_sponge"
+            ],
+            [
+              "ep06_q02:metal_ruler_scrape",
+              "ep06_q02:alcohol_spray"
+            ],
+            [
+              "ep07_q02:whetstone_ruin"
+            ],
+            [
+              "ep08_q01:cold_water_shock",
+              "ep08_q01:steel_wool_scrub"
+            ],
+            [
+              "ep04_q01:overload"
+            ]
           ]
         }
       },

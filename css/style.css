@@ -2150,18 +2150,32 @@ button:focus-visible {
   transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
-.gallery-ep-card:hover {
+.gallery-ep-card:hover:not(:disabled) {
   border-color: var(--accent);
   background: #fff9f2;
 }
 
-.gallery-ep-card:active {
+.gallery-ep-card:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 .gallery-ep-card.all-clear {
   border-color: var(--gold);
   background: var(--gold-soft);
+}
+
+.gallery-ep-card.coming-soon,
+.gallery-ep-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: rgba(244, 236, 222, 0.72);
+  box-shadow: none;
+}
+
+.gallery-ep-card-count.soon {
+  color: #9c6817;
 }
 
 .gallery-ep-card-top {
