@@ -78,7 +78,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🥚",
       "countdown_label": "剝開水煮蛋殼中⋯⋯",
@@ -90,8 +90,8 @@
       "options": [
         {
           "id": "peel_dry_crater",
-          "label": "起鍋直接放室溫自然放涼再乾剝",
-          "sub": "不必額外備水等不燙手就輕鬆剝殼",
+          "label": "放室溫自然乾剝",
+          "sub": "等不燙手再剝",
           "icon": "🥚",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -102,12 +102,14 @@
           "result_title": "翻車！水煮蛋變月球表面",
           "dialogue": "蛋白水分散失死黏著內膜，剝完坑坑疤疤連蛋黃都露出來了啦！",
           "tip": "自然放涼會讓內膜死死黏住蛋肉，剝開容易變成凹凸不平的月球表面。",
-          "unlock_hint": "試試看把水煮蛋放室溫自然放涼後再硬剝"
+          "unlock_hint": "試試看把水煮蛋放室溫自然放涼後再硬剝",
+          "visual_type": "svg_preset",
+          "visual_value": "egg_dry"
         },
         {
           "id": "leave_in_hot_water",
-          "label": "關火後留在原熱水鍋裡慢慢泡冷",
-          "sub": "利用餘溫浸泡讓蛋殼與蛋白自動分開",
+          "label": "留原熱水鍋悶冷",
+          "sub": "餘溫浸泡好剝",
           "icon": "♨️",
           "result_level": "partial",
           "cat_mood": "cat_05_awkward",
@@ -117,12 +119,14 @@
           "result_title": "黏死啦！蛋白整塊被殼扯掉",
           "dialogue": "溫熱水沒辦法讓蛋白急劇收縮脫膜，結果殼還是死抓著蛋白不放～",
           "tip": "切忌熄火後繼續悶在原熱水中，必須立刻移入「冰水浴」製造收縮差。",
-          "unlock_hint": "試試看關火後繼續泡在原本的熱水鍋裡慢慢冷卻"
+          "unlock_hint": "試試看關火後繼續泡在原本的熱水鍋裡慢慢冷卻",
+          "visual_type": "svg_preset",
+          "visual_value": "egg_hotpot"
         },
         {
           "id": "ice_bath_peel",
-          "label": "出鍋泡冰水後從鈍端輕剝",
-          "sub": "降溫收縮讓蛋白滑順脫膜",
+          "label": "泡冰水鈍端剝",
+          "sub": "冷縮滑順脫膜",
           "icon": "🧊",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -132,7 +136,9 @@
           "result_title": "滿分水煮蛋！光滑如白瓷",
           "dialogue": "熱蛋進冰水瞬間收縮離膜，水分順勢潤滑，輕輕一撕整片滑下來喔～",
           "tip": "口訣：熱蛋立即泡冰水，收縮脫膜一剝就滑。",
-          "unlock_hint": "出鍋後立刻泡進冰水製造收縮差再從鈍端剝殼"
+          "unlock_hint": "出鍋後立刻泡進冰水製造收縮差再從鈍端剝殼",
+          "visual_type": "svg_preset",
+          "visual_value": "egg_ice"
         }
       ]
     },

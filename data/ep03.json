@@ -9,7 +9,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🍗",
       "countdown_label": "處理生雞肉實測中⋯⋯",
@@ -21,8 +21,8 @@
       "options": [
         {
           "id": "faucet_splash_fail",
-          "label": "放水龍頭下大水柱沖淨",
-          "sub": "把表面血水徹底沖洗乾淨",
+          "label": "大水柱直沖",
+          "sub": "沖掉表面血水",
           "icon": "🚰",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -33,12 +33,14 @@
           "result_title": "翻車！細菌水花噴滿整座廚房",
           "dialogue": "抓到了！帶菌水花最遠可以噴到 60～90 公分，流理台、砧板跟旁邊碗筷全部中標啦！",
           "tip": "自來水柱直沖生肉會產生看不見的水珠噴濺與氣溶膠效應，水洗並無法除菌。",
-          "unlock_hint": "試試看把生雞肉放在水龍頭下開大水柱用力沖洗"
+          "unlock_hint": "試試看把生雞肉放在水龍頭下開大水柱用力沖洗",
+          "visual_type": "svg_preset",
+          "visual_value": "meat_faucet"
         },
         {
           "id": "sponge_cross_fail",
-          "label": "用洗碗海綿順手刷完水槽再洗杯子",
-          "sub": "洗完順便一塊海綿清潔全流理台",
+          "label": "同海綿刷水槽杯",
+          "sub": "一塊海綿洗到底",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -48,12 +50,14 @@
           "result_title": "全室循環！細菌跳上乾淨玻璃杯",
           "dialogue": "小細菌排隊搭著海綿便車直接跳進水杯裡啦！這就是超典型的交叉感染喔！",
           "tip": "若非洗不可（如去骨碎屑），應改用盆蓄水輕漂，並以肥皂水或稀釋漂白水徹底消毒水槽。",
-          "unlock_hint": "試試看用同一塊洗碗海綿刷完水槽再去洗杯子"
+          "unlock_hint": "試試看用同一塊洗碗海綿刷完水槽再去洗杯子",
+          "visual_type": "svg_preset",
+          "visual_value": "meat_sponge"
         },
         {
           "id": "paper_towel_dry",
-          "label": "免沖水以紙巾吸乾並煮至全熟",
-          "sub": "吸乾後丟棄再徹底高溫加熱",
+          "label": "紙巾吸乾全熟",
+          "sub": "免水洗直接煮",
           "icon": "🧻",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -63,7 +67,9 @@
           "result_title": "滿分安心！乾淨無噴濺零死角",
           "dialogue": "紙巾輕壓吸乾血水直接密封丟掉，下鍋煮到全熟，細菌就通通掰掰囉～",
           "tip": "口訣：生肉免直沖、紙巾吸血水、加熱全熟最安全。",
-          "unlock_hint": "免水洗、用紙巾吸乾血水並徹底加熱煮熟"
+          "unlock_hint": "免水洗、用紙巾吸乾血水並徹底加熱煮熟",
+          "visual_type": "svg_preset",
+          "visual_value": "meat_towel"
         }
       ]
     },

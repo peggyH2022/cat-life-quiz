@@ -72,7 +72,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "wash_timer",
       "linked_prev": null,
       "scene_title": "PP 塑膠保鮮盒油到洗不掉，怎麼救？",
@@ -82,8 +82,8 @@
       "options": [
         {
           "id": "rough_sponge",
-          "label": "改用菜瓜布粗糙面用力刷洗",
-          "sub": "強力刷除盒壁上的陳年油膜",
+          "label": "菜瓜布硬刷",
+          "sub": "強力磨掉油膜",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_02_explode",
@@ -93,12 +93,14 @@
           "result_title": "翻車！刮痕滿滿更卡油",
           "dialogue": "菜瓜布把塑膠刮出超多細痕，油跟色素全部躲進去反而永遠洗不掉了！",
           "tip": "PP 塑膠硬度低，用菜瓜布粗糙面猛刷會留下微細刮痕，更容易藏污納垢。",
-          "unlock_hint": "試試看用菜瓜布粗糙面用力猛刷塑膠盒"
+          "unlock_hint": "試試看用菜瓜布粗糙面用力猛刷塑膠盒",
+          "visual_type": "svg_preset",
+          "visual_value": "box_sponge"
         },
         {
           "id": "tons_of_soap",
-          "label": "狂倒大量洗碗精搭滾水猛沖",
-          "sub": "高濃度泡泡加上熱水帶走油污",
+          "label": "狂倒洗碗精",
+          "sub": "大量泡泡熱沖",
           "icon": "🧴",
           "result_level": "partial",
           "cat_mood": "cat_02_awkward",
@@ -108,12 +110,14 @@
           "result_title": "還是油油的⋯⋯白浪費水啦",
           "dialogue": "水花噴得到處都是，但角落的油膜還是死黏著塑膠盒不肯放手！",
           "tip": "PP 塑膠與油脂皆屬非極性材質、親和力極強，光靠海綿與大量洗碗精很難拉掉角落油漬。",
-          "unlock_hint": "試試看狂倒大量洗碗精再一直沖熱水"
+          "unlock_hint": "試試看狂倒大量洗碗精再一直沖熱水",
+          "visual_type": "svg_preset",
+          "visual_value": "box_soap"
         },
         {
           "id": "paper_shake",
-          "label": "加水與幾滴洗碗精放紙巾蓋緊搖",
-          "sub": "搖晃讓紙巾與泡沫吸附死角油污",
+          "label": "紙巾加水蓋搖",
+          "sub": "加點洗碗精搖勻",
           "icon": "🧻",
           "result_level": "perfect",
           "cat_mood": "cat_02_happy",
@@ -123,7 +127,9 @@
           "result_title": "秒乾淨！零死角去油神技",
           "dialogue": "紙巾纖維變身微型擦拭面，把乳化油滴通通吸走，打開一沖超清爽！",
           "tip": "口訣：水加紙巾滴清潔劑，蓋緊搖晃油污自離。搖晃後取出紙巾再沖淨即可。",
-          "unlock_hint": "用溫水、少量洗碗精加紙巾蓋緊搖晃去油"
+          "unlock_hint": "用溫水、少量洗碗精加紙巾蓋緊搖晃去油",
+          "visual_type": "svg_preset",
+          "visual_value": "box_shake"
         }
       ]
     },
@@ -134,7 +140,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🚿",
       "countdown_label": "沖澡降溫測試中⋯⋯",
@@ -146,8 +152,8 @@
       "options": [
         {
           "id": "cold_shower_now",
-          "label": "衝浴室開冰水從頭猛沖",
-          "sub": "快速替全身降溫瞬間清爽",
+          "label": "立刻開冰水猛沖",
+          "sub": "快速全身降溫",
           "icon": "🧊",
           "result_level": "fail",
           "cat_mood": "cat_04_freeze",
@@ -158,12 +164,14 @@
           "result_title": "翻車！血管急縮差點暈倒",
           "dialogue": "全身血管還在擴張散熱，一沖冰水驟然收縮，心臟跟血壓都嚇到啦！",
           "tip": "劇烈運動後立刻沖冰水易導致血管急劇收縮，引發頭暈、胸悶或身體不適。",
-          "unlock_hint": "試試看運動完立刻衝去開冰冷水猛沖"
+          "unlock_hint": "試試看運動完立刻衝去開冰冷水猛沖",
+          "visual_type": "svg_preset",
+          "visual_value": "shower_ice"
         },
         {
           "id": "scalding_hot_shower",
-          "label": "趁熱直接洗滾燙熱水澡逼出大汗",
-          "sub": "加強流汗排毒同時放鬆緊繃肌肉",
+          "label": "洗滾燙熱水逼汗",
+          "sub": "加強排汗放鬆",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_04_explode",
@@ -173,12 +181,14 @@
           "result_title": "太燙啦！越洗越燥熱頭昏昏",
           "dialogue": "身體還沒退熱又泡滾燙熱水，散熱不及反而心跳加速頭更暈喔！",
           "tip": "剛運動完洗過熱的熱水會增加循環與心臟負擔，更容易頭暈疲勞。",
-          "unlock_hint": "試試看剛運動完直接洗超滾燙熱水澡"
+          "unlock_hint": "試試看剛運動完直接洗超滾燙熱水澡",
+          "visual_type": "svg_preset",
+          "visual_value": "shower_hot"
         },
         {
           "id": "rest_then_lukewarm",
-          "label": "先擦汗歇口氣改微溫水沖洗",
-          "sub": "等心跳體溫平穩後溫和沖澡",
+          "label": "歇息再沖溫水",
+          "sub": "擦汗後沖洗",
           "icon": "🚿",
           "result_level": "perfect",
           "cat_mood": "cat_04_happy",
@@ -188,7 +198,9 @@
           "result_title": "滿分舒爽！恢復體力剛剛好",
           "dialogue": "先歇口氣擦乾汗、再沖溫溫的水，毛孔舒服又不怕著涼或頭暈～",
           "tip": "建議運動後先擦汗並休息緩和，再以接近體溫的微溫水沖洗最安全。",
-          "unlock_hint": "先擦汗休息緩和後再用微溫水沖洗"
+          "unlock_hint": "先擦汗休息緩和後再用微溫水沖洗",
+          "visual_type": "svg_preset",
+          "visual_value": "shower_warm"
         }
       ]
     }

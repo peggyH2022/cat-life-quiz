@@ -9,7 +9,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🍯",
       "countdown_label": "處理結晶蜂蜜中⋯⋯",
@@ -21,8 +21,8 @@
       "options": [
         {
           "id": "fridge_or_toss",
-          "label": "懷疑變質直接丟或放進冰箱",
-          "sub": "低溫冷藏避免繼續變質結塊",
+          "label": "丟掉或冰冰箱",
+          "sub": "冷藏防止變質",
           "icon": "❄️",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -33,12 +33,14 @@
           "result_title": "冤枉啊！冰箱反而越冰越硬",
           "dialogue": "抓到了！13～14°C 是蜂蜜最適結晶溫度區，放冰箱只會加速整瓶凝固成白晶塊喔！",
           "tip": "葡萄糖比例高的蜂蜜（如百花蜜）易在低溫析出結晶，這是正常物理現象，平時放室溫陰涼通風處即可。",
-          "unlock_hint": "試試看把蜂蜜丟進冰箱保存或以為變質丟掉"
+          "unlock_hint": "試試看把蜂蜜丟進冰箱保存或以為變質丟掉",
+          "visual_type": "svg_preset",
+          "visual_value": "honey_fridge"
         },
         {
           "id": "boil_or_microwave",
-          "label": "直接高火微波或丟滾水猛煮",
-          "sub": "高溫加熱最快把硬塊融化掉",
+          "label": "微波或滾水煮",
+          "sub": "高溫快速融化",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -48,12 +50,14 @@
           "result_title": "翻車！酵素營養全被煮光啦",
           "dialogue": "滾水太燙了！高溫會把蜂蜜裡珍貴的活性酵素和營養素都破壞掉啦～",
           "tip": "切勿高溫微波或沸水滾煮蜂蜜，避免活性酵素與營養素受損。",
-          "unlock_hint": "試試看直接高溫微波或用沸水滾煮融化蜂蜜"
+          "unlock_hint": "試試看直接高溫微波或用沸水滾煮融化蜂蜜",
+          "visual_type": "svg_preset",
+          "visual_value": "honey_boil"
         },
         {
           "id": "warm_water_bath",
-          "label": "改用溫水隔水慢融或直接當抹醬",
-          "sub": "平時放陰涼室溫即可無需冷藏",
+          "label": "隔溫水慢慢泡融",
+          "sub": "或直接當抹醬",
           "icon": "🍯",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -63,7 +67,9 @@
           "result_title": "完美還原！金黃香甜又營養",
           "dialogue": "溫水隔水泡一泡就會變回晶瑩液態，直接挖來抹吐司也超好吃喔～",
           "tip": "口訣：結晶析出係自然，溫水隔水還原最保全。",
-          "unlock_hint": "用 40～50°C 溫水隔水慢慢融化（或直接當抹醬）"
+          "unlock_hint": "用 40～50°C 溫水隔水慢慢融化（或直接當抹醬）",
+          "visual_type": "svg_preset",
+          "visual_value": "honey_warm"
         }
       ]
     },

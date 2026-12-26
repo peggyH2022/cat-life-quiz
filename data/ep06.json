@@ -9,7 +9,7 @@
       "difficulty": 2,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "time_pass",
       "linked_prev": null,
       "scene_title": "下班想煎牛排，冷凍肉該怎麼退冰最安全？",
@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "counter_all_day",
-          "label": "出門前丟流理台室溫退冰",
-          "sub": "下班回家剛好解凍直接煮",
+          "label": "放流理台退冰",
+          "sub": "出門放到回家",
           "icon": "🥩",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -31,12 +31,14 @@
           "result_title": "翻車！肉品變細菌派對場",
           "dialogue": "抓到了！7℃～60℃ 是危險溫度帶，放一整天金黃色葡萄球菌、沙門氏菌都開趴啦！",
           "tip": "外層肉質升溫至 7℃～60℃ 數小時，細菌幾何級數倍增，即使煮熟，部分耐熱毒素也無法完全破壞。",
-          "unlock_hint": "試試看把冷凍肉丟在流理台室溫放一整天"
+          "unlock_hint": "試試看把冷凍肉丟在流理台室溫放一整天",
+          "visual_type": "svg_preset",
+          "visual_value": "thaw_counter"
         },
         {
           "id": "still_water_soak",
-          "label": "整包泡在靜置的常溫水盆裡慢慢等",
-          "sub": "隔水導熱均勻又不必開水龍頭",
+          "label": "泡靜置常溫水盆",
+          "sub": "隔水慢退免開水",
           "icon": "💧",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -46,12 +48,14 @@
           "result_title": "糟糕！外熱軟爛、內芯還是冰塊",
           "dialogue": "外層已經溫熱軟爛長細菌了，中間卻還硬邦邦結成冰塊，退得超不均勻！",
           "tip": "泡在靜置常溫水中會讓外層長時間停留在危險溫度帶，急用時應密封後置於「流動冷水」隔水解凍。",
-          "unlock_hint": "試試看把肉泡在靜置的常溫水盆裡慢慢退冰"
+          "unlock_hint": "試試看把肉泡在靜置的常溫水盆裡慢慢退冰",
+          "visual_type": "svg_preset",
+          "visual_value": "thaw_basin"
         },
         {
           "id": "fridge_or_running_cold",
-          "label": "移冷藏慢退或流動冷水解凍",
-          "sub": "全程控溫避開細菌繁殖危險帶",
+          "label": "冷藏或活水退",
+          "sub": "低溫退冰保鮮",
           "icon": "❄️",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -61,7 +65,9 @@
           "result_title": "完美保鮮！鮮嫩又安心",
           "dialogue": "低溫慢解最安心！臨時急用也記得密封沖流動冷水或直接按微波解凍喔～",
           "tip": "口訣：低溫慢解防細菌，急用微波冷水淋。",
-          "unlock_hint": "選擇低溫冷藏慢退或流動冷水／微波安全解凍"
+          "unlock_hint": "選擇低溫冷藏慢退或流動冷水／微波安全解凍",
+          "visual_type": "svg_preset",
+          "visual_value": "thaw_fridge"
         }
       ]
     },

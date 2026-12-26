@@ -75,7 +75,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🧄",
       "countdown_label": "剝蒜頭實測中⋯⋯",
@@ -87,8 +87,8 @@
       "options": [
         {
           "id": "peel_with_nails",
-          "label": "直接用大拇指指甲逐顆硬摳蒜皮",
-          "sub": "不用額外道具一顆一顆手工剝",
+          "label": "大拇指指甲硬摳",
+          "sub": "徒手逐顆剝除",
           "icon": "🖐️",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -98,12 +98,14 @@
           "result_title": "超痛！指縫辣到紅腫發燙",
           "dialogue": "蒜皮又黏又辣，指甲縫被摳到發紅還留下洗不掉的蒜味啦！",
           "tip": "直接用指甲硬剝蒜頭，容易讓蒜素刺激指尖與甲縫，造成刺痛或灼熱感。",
-          "unlock_hint": "試試看直接用大拇指指甲硬摳蒜皮"
+          "unlock_hint": "試試看直接用大拇指指甲硬摳蒜皮",
+          "visual_type": "svg_preset",
+          "visual_value": "garlic_nail"
         },
         {
           "id": "boiling_water_soak",
-          "label": "整碗倒進滾燙沸水裡大火煮一下",
-          "sub": "高溫滾水瞬間燙鬆黏緊的薄膜",
+          "label": "丟進滾水大火煮",
+          "sub": "高溫燙鬆外皮",
           "icon": "♨️",
           "result_level": "fail",
           "cat_mood": "cat_05_awkward",
@@ -113,12 +115,14 @@
           "result_title": "軟爛啦！蒜頭變成水煮蒜泥",
           "dialogue": "水太燙直接把蒜頭燙熟軟掉了，香氣跑光光也切不成形喔～",
           "tip": "沸水會燙熟蒜肉使其軟爛失去脆度，泡「溫水」才是正確做法。",
-          "unlock_hint": "試試看把蒜頭整碗丟進滾燙沸水煮"
+          "unlock_hint": "試試看把蒜頭整碗丟進滾燙沸水煮",
+          "visual_type": "svg_preset",
+          "visual_value": "garlic_boil"
         },
         {
           "id": "warm_water_soak",
-          "label": "先泡溫水數分鐘再輕搓脫皮",
-          "sub": "讓外皮吸水軟化自然分離",
+          "label": "溫水浸泡輕搓",
+          "sub": "軟化自動脫皮",
           "icon": "🧄",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -128,7 +132,9 @@
           "result_title": "秒脫皮！雙手清爽又完整",
           "dialogue": "蒜皮喝飽溫水變得軟鬆鬆，輕輕一捏整顆白白胖胖滑出來囉～",
           "tip": "將蒜頭浸泡在溫水中數分鐘，外皮吸水軟化後與蒜肉分離，輕鬆好剝又不辣手。",
-          "unlock_hint": "把蒜頭泡溫水幾分鐘讓外皮軟化再輕搓脫皮"
+          "unlock_hint": "把蒜頭泡溫水幾分鐘讓外皮軟化再輕搓脫皮",
+          "visual_type": "svg_preset",
+          "visual_value": "garlic_warm"
         }
       ]
     },

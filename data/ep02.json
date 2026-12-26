@@ -78,7 +78,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "wash_timer",
       "linked_prev": null,
       "scene_title": "快煮壺底結了一層白色硬垢，怎麼洗？",
@@ -88,8 +88,8 @@
       "options": [
         {
           "id": "steel_wool",
-          "label": "拿鋼絲球用力刷淨壺底",
-          "sub": "物理摩擦直接刮除硬垢",
+          "label": "鋼絲球猛刷",
+          "sub": "用力刮除硬垢",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_02_explode",
@@ -99,12 +99,14 @@
           "result_title": "翻車！不鏽鋼刮花提早生鏽",
           "dialogue": "水垢沒刷乾淨，反而刮傷不鏽鋼鈍化保護膜，以後更容易卡垢又生鏽啦！",
           "tip": "白色硬塊是鈣鎂離子析出的碳酸鈣與氫氧化鎂（水垢），切忌用鋼刷或硬菜瓜布猛刷。",
-          "unlock_hint": "試試看用鋼刷用力猛刷不鏽鋼壺底"
+          "unlock_hint": "試試看用鋼刷用力猛刷不鏽鋼壺底",
+          "visual_type": "svg_preset",
+          "visual_value": "kettle_steel"
         },
         {
           "id": "baking_soda",
-          "label": "倒入大量萬用小蘇打粉加熱煮沸",
-          "sub": "居家天然去污神粉萬垢皆能解",
+          "label": "倒小蘇打粉煮沸",
+          "sub": "天然萬用去污粉",
           "icon": "🧂",
           "result_level": "partial",
           "cat_mood": "cat_02_awkward",
@@ -114,12 +116,14 @@
           "result_title": "白忙一場⋯⋯鹼碰鹼沒反應",
           "dialogue": "小蘇打跟水垢都是鹼性，兩個互不理睬，水垢還穩穩黏在壺底耶！",
           "tip": "水垢屬於鹼性鹽類，要用弱酸性清潔劑中和溶解，小蘇打對它幾乎無效。",
-          "unlock_hint": "試試看倒進鹼性的小蘇打粉一起煮沸"
+          "unlock_hint": "試試看倒進鹼性的小蘇打粉一起煮沸",
+          "visual_type": "svg_preset",
+          "visual_value": "kettle_soda"
         },
         {
           "id": "citric_acid",
-          "label": "加檸檬酸煮沸靜置再輕洗",
-          "sub": "溫和酸鹼中和讓水垢自然剝落",
+          "label": "檸檬酸煮沸浸泡",
+          "sub": "酸鹼中和洗淨",
           "icon": "🍋",
           "result_level": "perfect",
           "cat_mood": "cat_02_happy",
@@ -129,7 +133,9 @@
           "result_title": "亮晶晶！無痛酸鹼中和去垢",
           "dialogue": "注入八分滿水＋1～2 大匙食品級檸檬酸煮沸靜置，海綿一抹就跟新的一樣！",
           "tip": "口訣：水垢是鹼要用酸，檸檬酸煮沸靜置免硬刷。",
-          "unlock_hint": "利用弱酸性清潔劑煮沸靜置來中和溶解水垢"
+          "unlock_hint": "利用弱酸性清潔劑煮沸靜置來中和溶解水垢",
+          "visual_type": "svg_preset",
+          "visual_value": "kettle_citric"
         }
       ]
     }
