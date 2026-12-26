@@ -9,7 +9,7 @@
       "difficulty": 2,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "microwave",
       "linked_prev": null,
       "scene_title": "想用馬克杯微波一杯熱水泡茶，怎麼做才不會「突沸」燙傷？",
@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "microwave_bare_cup",
-          "label": "什麼都不放，高火加熱後直接丟茶包",
-          "sub": "反正滾了應該會自己冒泡泡吧",
+          "label": "直接高火丟茶包",
+          "sub": "滾了立刻沖泡",
           "icon": "☕",
           "result_level": "fail",
           "cat_mood": "cat_01_explode",
@@ -31,12 +31,14 @@
           "result_title": "大爆炸！超危險突沸噴泉",
           "dialogue": "抓到了！杯壁太光滑水沒辦法冒泡泡，一丟茶包瞬間爆發噴得滿臉燙傷啦！",
           "tip": "微波加熱純水若缺乏成核點，容易形成超過 100°C 的「過熱水」，一經搖晃或投入異物便會瞬間突沸噴濺。",
-          "unlock_hint": "試試看什麼都不放高火微波後直接丟茶包"
+          "unlock_hint": "試試看什麼都不放高火微波後直接丟茶包",
+          "visual_type": "svg_preset",
+          "visual_value": "water_teabag"
         },
         {
           "id": "looks_calm_take_out",
-          "label": "看水面平靜無波，以為沒熱直接伸手拿",
-          "sub": "都沒滾應該溫溫的而已吧",
+          "label": "無波直接伸手拿",
+          "sub": "沒冒泡放心端出",
           "icon": "💧",
           "result_level": "fail",
           "cat_mood": "cat_01_freeze",
@@ -46,12 +48,14 @@
           "result_title": "隱形危機！表面平靜其實超過 100°C",
           "dialogue": "它不是沒滾，是在憋大招！隨便一震動就會立刻翻滾燙傷手喔！",
           "tip": "過熱水外觀可能完全平靜無波，加熱後切勿馬上晃動或臉部湊近查看。",
-          "unlock_hint": "試試看以為水面平靜沒滾就直接伸手拿"
+          "unlock_hint": "試試看以為水面平靜沒滾就直接伸手拿",
+          "visual_type": "svg_preset",
+          "visual_value": "water_calm"
         },
         {
           "id": "put_wooden_chopstick",
-          "label": "放入一根非金屬竹筷／木湯匙再微波",
-          "sub": "製造氣泡出口防止過熱突沸",
+          "label": "放木筷再微波",
+          "sub": "留氣泡出口防噴",
           "icon": "🥢",
           "result_level": "perfect",
           "cat_mood": "cat_01_happy",
@@ -61,7 +65,9 @@
           "result_title": "安全過關！乖乖冒小氣泡最安心",
           "dialogue": "竹筷上的微小凹凸可以幫水氣順利冒出來，加熱後稍微等一下再拿超安全～",
           "tip": "微波水杯中放入可微波的非金屬木湯匙或竹筷（切忌金屬湯匙），能提供氣泡成核點預防突沸。",
-          "unlock_hint": "在杯中放入非金屬竹筷或木湯匙再微波"
+          "unlock_hint": "在杯中放入非金屬竹筷或木湯匙再微波",
+          "visual_type": "svg_preset",
+          "visual_value": "water_chopstick"
         }
       ]
     },
@@ -224,8 +230,8 @@
       "options": [
         {
           "id": "orange_naked",
-          "label": "直接背上集那咖亮橘反光包",
-          "sub": "上集才學到反光最棒，晚上越亮越安全吧？",
+          "label": "直接背上集那咖亮橘色高反光包",
+          "sub": "上集驗證反光醒目最能保命，夜間撤離照背就對了",
           "icon": "🚨",
           "result_level": "fail",
           "cat_mood": "cat_06_explode",
@@ -241,8 +247,8 @@
         },
         {
           "id": "tactical_only",
-          "label": "另外買超帥戰術包（但平時空空的）",
-          "sub": "低調迷彩滿分，只是因為太貴平時根本沒塞物資",
+          "label": "另買低調戰術包但平時都沒塞物資",
+          "sub": "迷彩外觀滿分隱身，等真正警報響了再臨時裝水糧",
           "icon": "🪖",
           "result_level": "partial",
           "cat_mood": "cat_06_awkward",
@@ -256,8 +262,8 @@
         },
         {
           "id": "raincover_combo",
-          "label": "亮橘防災包＋套上深色防水背包套",
-          "sub": "平時高能見度救命，需要低調時一秒套罩隱身兼防雨",
+          "label": "亮橘主包＋套深色防水套",
+          "sub": "一份物資隨時切換醒目求救與低調隱身",
           "icon": "🥷",
           "result_level": "perfect",
           "cat_mood": "cat_06_happy",

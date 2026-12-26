@@ -21,8 +21,8 @@
       "options": [
         {
           "id": "faucet_splash_fail",
-          "label": "放在水龍頭下開大水柱用力沖洗",
-          "sub": "把血水沖掉感覺比較乾淨",
+          "label": "放水龍頭下大水柱沖淨",
+          "sub": "把表面血水徹底沖洗乾淨",
           "icon": "🚰",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -37,8 +37,8 @@
         },
         {
           "id": "sponge_cross_fail",
-          "label": "用洗碗海綿順手刷完水槽再去洗杯子",
-          "sub": "一塊海綿洗到底好方便",
+          "label": "用洗碗海綿順手刷完水槽再洗杯子",
+          "sub": "洗完順便一塊海綿清潔全流理台",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -52,8 +52,8 @@
         },
         {
           "id": "paper_towel_dry",
-          "label": "免洗直接煮熟（或用紙巾輕壓吸乾血水再丟掉）",
-          "sub": "中心達 75°C 加熱數分鐘最安心",
+          "label": "免沖水以紙巾吸乾並煮至全熟",
+          "sub": "吸乾後丟棄再徹底高溫加熱",
           "icon": "🧻",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -74,7 +74,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🫙",
       "countdown_label": "嘗試轉開玻璃罐中⋯⋯",
@@ -86,8 +86,8 @@
       "options": [
         {
           "id": "twist_deadlock_fail",
-          "label": "不靠工具，雙手死命硬轉到臉紅氣喘",
-          "sub": "拼命用力總會開吧",
+          "label": "雙手使力硬轉",
+          "sub": "卯足全勁旋開",
           "icon": "💪",
           "result_level": "partial",
           "cat_mood": "cat_01_awkward",
@@ -97,12 +97,14 @@
           "result_title": "紋風不動！手掌好痛還是沒開",
           "dialogue": "這不是你力氣小，是大氣壓力把蓋子死死壓在罐口啦，硬轉反而容易扭傷手腕喔！",
           "tip": "工廠熱充填冷卻後會形成負壓真空狀態，單靠蠻力硬轉很容易手掌破皮或扭傷。",
-          "unlock_hint": "試試看不靠工具雙手死命硬轉"
+          "unlock_hint": "試試看不靠工具雙手死命硬轉",
+          "visual_type": "svg_preset",
+          "visual_value": "jar_twist"
         },
         {
           "id": "lighter_heat_fail",
-          "label": "拿打火機對著瓶蓋邊緣直接燒烤",
-          "sub": "烤熱膨脹應該就鬆了吧",
+          "label": "打火機烤瓶蓋",
+          "sub": "熱脹冷縮助鬆開",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_01_explode",
@@ -113,12 +115,14 @@
           "result_title": "母湯喔！瓶蓋燻黑還怕玻璃裂",
           "dialogue": "打火機局部加熱超危險，玻璃受熱不均很容易裂掉，還把瓶蓋燻得黑漆漆的！",
           "tip": "切勿用打火機直接燒烤瓶蓋，避免玻璃因局部受熱不均勻而有爆裂危險。",
-          "unlock_hint": "試試看拿打火機直接燒烤瓶蓋邊緣"
+          "unlock_hint": "試試看拿打火機直接燒烤瓶蓋邊緣",
+          "visual_type": "svg_preset",
+          "visual_value": "jar_lighter"
         },
         {
           "id": "spoon_vent_pop",
-          "label": "用不鏽鋼鐵湯匙卡進縫隙輕輕一撬洩壓",
-          "sub": "聽見「啵」一聲就輕鬆旋開",
+          "label": "鐵湯匙撬縫",
+          "sub": "輕撬洩壓啵開",
           "icon": "🥄",
           "result_level": "perfect",
           "cat_mood": "cat_01_happy",
@@ -128,7 +132,9 @@
           "result_title": "啵一聲秒開！完全不費力",
           "dialogue": "只要讓一點空氣溜進去平衡內外氣壓，蓋子一轉就開囉～超有成就感！",
           "tip": "口訣：湯匙卡縫輕輕撬、聽見啵聲秒旋開。可使用平頭鐵湯匙或奶油抹刀。",
-          "unlock_hint": "用鐵湯匙卡進瓶蓋縫隙輕輕一撬洩壓"
+          "unlock_hint": "用鐵湯匙卡進瓶蓋縫隙輕輕一撬洩壓",
+          "visual_type": "svg_preset",
+          "visual_value": "jar_spoon"
         }
       ]
     }

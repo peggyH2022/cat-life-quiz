@@ -20,8 +20,8 @@
       "options": [
         {
           "id": "center",
-          "label": "放正中間",
-          "sub": "置中強迫症",
+          "label": "擺正中央位置",
+          "sub": "旋轉最穩妥",
           "visual_type": "svg_preset",
           "visual_value": "mw_center",
           "result_level": "fail",
@@ -36,7 +36,7 @@
         },
         {
           "id": "edge",
-          "label": "靠轉盤邊緣",
+          "label": "改靠轉盤邊緣",
           "sub": "跟著繞圈圈",
           "visual_type": "svg_preset",
           "visual_value": "mw_edge",
@@ -52,7 +52,7 @@
         },
         {
           "id": "ring",
-          "label": "中間挖洞靠邊",
+          "label": "挖洞靠邊",
           "sub": "甜甜圈擺盤",
           "visual_type": "svg_preset",
           "visual_value": "mw_ring",
@@ -87,8 +87,8 @@
       "options": [
         {
           "id": "peel_with_nails",
-          "label": "直接用大拇指指甲硬摳到底",
-          "sub": "一顆一顆慢慢摳就好",
+          "label": "直接用大拇指指甲逐顆硬摳蒜皮",
+          "sub": "不用額外道具一顆一顆手工剝",
           "icon": "🖐️",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -102,8 +102,8 @@
         },
         {
           "id": "boiling_water_soak",
-          "label": "整碗丟進滾燙沸水裡煮一下",
-          "sub": "熱水應該更好脫皮吧",
+          "label": "整碗倒進滾燙沸水裡大火煮一下",
+          "sub": "高溫滾水瞬間燙鬆黏緊的薄膜",
           "icon": "♨️",
           "result_level": "fail",
           "cat_mood": "cat_05_awkward",
@@ -117,8 +117,8 @@
         },
         {
           "id": "warm_water_soak",
-          "label": "泡溫水 5～10 分鐘後輕輕一搓",
-          "sub": "讓外皮吸水膨脹自然分離",
+          "label": "先泡溫水數分鐘再輕搓脫皮",
+          "sub": "讓外皮吸水軟化自然分離",
           "icon": "🧄",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -150,8 +150,8 @@
       "options": [
         {
           "id": "orange",
-          "label": "亮橘色反光防災包",
-          "sub": "高能見度橘底＋反光條，手電筒一照立刻現形",
+          "label": "亮橘反光包",
+          "sub": "橘底配反光條，手電筒一照立刻現形",
           "icon": "🎒",
           "result_level": "perfect",
           "cat_mood": "cat_06_happy",
@@ -166,8 +166,8 @@
         },
         {
           "id": "navy",
-          "label": "低調霧面深藍背包",
-          "sub": "耐髒又好看，平常背出門也完全不顯眼",
+          "label": "低調深藍背包",
+          "sub": "耐髒百搭又實用，平時背出門也毫不顯眼",
           "icon": "🌑",
           "result_level": "partial",
           "cat_mood": "cat_06_awkward",
@@ -183,7 +183,7 @@
         {
           "id": "plastic",
           "label": "超大塑膠提袋",
-          "sub": "免花錢隨手拿，把水跟餅乾全塞進去拎著跑",
+          "sub": "隨手可得免花錢，把水與乾糧全都拎著跑",
           "icon": "🛍️",
           "result_level": "fail",
           "cat_mood": "cat_06_explode",

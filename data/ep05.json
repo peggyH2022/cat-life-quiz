@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "all_day",
-          "label": "蓋緊放在辦公桌喝一整天",
-          "sub": "保溫瓶應該不會壞吧",
+          "label": "蓋緊放桌保溫喝一整天",
+          "sub": "隔熱保溫杯隨時喝熱飲",
           "icon": "☕",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -35,8 +35,8 @@
         },
         {
           "id": "force_open",
-          "label": "瓶蓋微鼓緊繃，直接對臉硬轉開",
-          "sub": "轉大力一點就好了",
+          "label": "發現瓶蓋微鼓緊繃直接使力轉開",
+          "sub": "稍微卡住多出點力氣就能打開",
           "icon": "💥",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -50,8 +50,8 @@
         },
         {
           "id": "drink_soon",
-          "label": "1～2 小時內喝完立刻洗矽膠圈",
-          "sub": "溫水＋中性洗劑洗乾淨",
+          "label": "兩小時內喝完並洗矽膠圈",
+          "sub": "喝完馬上以溫水中性洗劑清洗",
           "icon": "🧼",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -82,8 +82,8 @@
       "options": [
         {
           "id": "rough_sponge",
-          "label": "拿菜瓜布粗糙面死命刷",
-          "sub": "刷到不滑為止",
+          "label": "改用菜瓜布粗糙面用力刷洗",
+          "sub": "強力刷除盒壁上的陳年油膜",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_02_explode",
@@ -97,8 +97,8 @@
         },
         {
           "id": "tons_of_soap",
-          "label": "狂倒大量洗碗精沖熱水",
-          "sub": "泡泡越多越乾淨吧",
+          "label": "狂倒大量洗碗精搭滾水猛沖",
+          "sub": "高濃度泡泡加上熱水帶走油污",
           "icon": "🧴",
           "result_level": "partial",
           "cat_mood": "cat_02_awkward",
@@ -112,8 +112,8 @@
         },
         {
           "id": "paper_shake",
-          "label": "加 1/3 溫水＋1～2 滴洗碗精＋紙巾蓋緊搖",
-          "sub": "上下左右搖晃 15～20 秒",
+          "label": "加水與幾滴洗碗精放紙巾蓋緊搖",
+          "sub": "搖晃讓紙巾與泡沫吸附死角油污",
           "icon": "🧻",
           "result_level": "perfect",
           "cat_mood": "cat_02_happy",
@@ -146,8 +146,8 @@
       "options": [
         {
           "id": "cold_shower_now",
-          "label": "立刻衝進浴室開冰冷水猛沖降溫",
-          "sub": "好熱喔快涼一下",
+          "label": "衝浴室開冰水從頭猛沖",
+          "sub": "快速替全身降溫瞬間清爽",
           "icon": "🧊",
           "result_level": "fail",
           "cat_mood": "cat_04_freeze",
@@ -162,8 +162,8 @@
         },
         {
           "id": "scalding_hot_shower",
-          "label": "洗超滾燙的熱水澡逼出更多汗",
-          "sub": "熱熱的沖比較放鬆吧",
+          "label": "趁熱直接洗滾燙熱水澡逼出大汗",
+          "sub": "加強流汗排毒同時放鬆緊繃肌肉",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_04_explode",
@@ -177,8 +177,8 @@
         },
         {
           "id": "rest_then_lukewarm",
-          "label": "先擦汗休息 15～30 分鐘，再用微溫水沖洗",
-          "sub": "讓心跳跟體溫慢慢平穩下來",
+          "label": "先擦汗歇口氣改微溫水沖洗",
+          "sub": "等心跳體溫平穩後溫和沖澡",
           "icon": "🚿",
           "result_level": "perfect",
           "cat_mood": "cat_04_happy",

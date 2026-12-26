@@ -9,7 +9,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "time_pass",
       "linked_prev": null,
       "scene_title": "煮好一大鍋熱呼呼燉肉，什麼時候放冰箱？",
@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "overnight",
-          "label": "蓋著蓋子放瓦斯爐涼過夜",
-          "sub": "明天再冰比較省電吧",
+          "label": "蓋鍋放到隔夜",
+          "sub": "省電不傷冰箱",
           "icon": "🍲",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -31,12 +31,14 @@
           "result_title": "翻車！細菌豪華溫泉派對",
           "dialogue": "抓到了！你把整鍋燉肉放在室溫養菌養一整晚，隔天掀蓋直接酸掉！",
           "tip": "7°C～60°C 是細菌（如仙人掌桿菌、金黃色葡萄球菌）繁殖的危險溫度帶，每 20 分鐘就能倍增一次。",
-          "unlock_hint": "試試看把整鍋燉肉放在瓦斯爐上放到隔天"
+          "unlock_hint": "試試看把整鍋燉肉放在瓦斯爐上放到隔天",
+          "visual_type": "svg_preset",
+          "visual_value": "pot_overnight"
         },
         {
           "id": "room_temp",
-          "label": "等完全冷掉常溫再冰",
-          "sub": "先在桌上放三四小時",
+          "label": "放桌涼透冰",
+          "sub": "靜置三小時",
           "icon": "⏳",
           "result_level": "partial",
           "cat_mood": "cat_05_awkward",
@@ -46,14 +48,16 @@
           "result_title": "微妙過關⋯⋯細菌已經先開席",
           "dialogue": "雖然最後有冰起來，但放三四小時也停在危險溫度帶好久了，還是抖抖的！",
           "tip": "現代冰箱壓縮機效率很高，平時維持七至八分滿、冷氣對流順暢，不用等完全冷透才冰。",
-          "unlock_hint": "試試看先在常溫放三四小時等完全冷透再冰"
+          "unlock_hint": "試試看先在常溫放三四小時等完全冷透再冰",
+          "visual_type": "svg_preset",
+          "visual_value": "pot_counter"
         },
         {
           "id": "warm_box",
-          "label": "微溫分裝淺層保鮮盒直接冰",
-          "sub": "50～60°C 不燙手就密封",
+          "label": "分裝淺盒微溫冰",
+          "sub": "不燙手就密封",
           "visual_type": "svg_preset",
-          "visual_value": "shallow_box",
+          "visual_value": "pot_shallow",
           "icon": "🍱",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",

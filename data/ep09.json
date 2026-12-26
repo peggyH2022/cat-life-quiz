@@ -21,8 +21,8 @@
       "options": [
         {
           "id": "fridge_or_toss",
-          "label": "以為變質丟掉，或冰進冰箱保存",
-          "sub": "冰起來應該不會再結晶了吧",
+          "label": "懷疑變質直接丟或放進冰箱",
+          "sub": "低溫冷藏避免繼續變質結塊",
           "icon": "❄️",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -37,8 +37,8 @@
         },
         {
           "id": "boil_or_microwave",
-          "label": "直接高溫微波或丟進沸水裡滾煮",
-          "sub": "快點融化比較省事",
+          "label": "直接高火微波或丟滾水猛煮",
+          "sub": "高溫加熱最快把硬塊融化掉",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -52,8 +52,8 @@
         },
         {
           "id": "warm_water_bath",
-          "label": "放 40～50°C 溫水隔水慢慢融化（或直接當抹醬）",
-          "sub": "平時室溫陰涼通風存放即可",
+          "label": "改用溫水隔水慢融或直接當抹醬",
+          "sub": "平時放陰涼室溫即可無需冷藏",
           "icon": "🍯",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -86,8 +86,8 @@
       "options": [
         {
           "id": "whetstone_ruin",
-          "label": "拿一般磨刀石盲目用力硬磨",
-          "sub": "磨菜刀的石頭應該也能磨吧",
+          "label": "拿一般菜刀磨刀石用力來回硬磨",
+          "sub": "把刀刃當菜刀磨一磨立刻恢復鋒利",
           "icon": "🪨",
           "result_level": "fail",
           "cat_mood": "cat_06_explode",
@@ -102,8 +102,8 @@
         },
         {
           "id": "chipped_foil_fail",
-          "label": "刀口已經嚴重缺角變形，還硬剪鋁箔紙",
-          "sub": "應該也能救回來吧",
+          "label": "刀口已嚴重缺角變形仍硬剪鋁箔",
+          "sub": "靠金屬摩擦把缺口與鈍面一併修平",
           "visual_type": "svg_preset",
           "visual_value": "chipped_scissors",
           "icon": "✂️",
@@ -119,8 +119,8 @@
         },
         {
           "id": "foil_10_cuts",
-          "label": "20×20cm 鋁箔紙對折 3～4 次，完整剪 10～15 下",
-          "sub": "剪完用乾抹布擦掉金屬微屑",
+          "label": "把鋁箔紙對折後完整剪十多下",
+          "sub": "剪完以乾抹布擦除微屑即可",
           "icon": "✂️",
           "result_level": "perfect",
           "cat_mood": "cat_06_happy",
@@ -153,8 +153,8 @@
       "options": [
         {
           "id": "barely_drink",
-          "label": "整天很少喝水，睡前早起也不補",
-          "sub": "沒口渴應該還好吧",
+          "label": "平時很少喝水睡前早起不補",
+          "sub": "等身體覺得口渴再喝才省事",
           "icon": "🏜️",
           "result_level": "fail",
           "cat_mood": "cat_04_freeze",
@@ -169,8 +169,8 @@
         },
         {
           "id": "chug_all_at_once",
-          "label": "等到很口渴才一次狂灌一大壺",
-          "sub": "一次補完一整天的份",
+          "label": "等到極度口渴一次狂灌大壺",
+          "sub": "一口氣補齊整天份量最省時",
           "icon": "🪣",
           "result_level": "fail",
           "cat_mood": "cat_04_awkward",
@@ -184,8 +184,8 @@
         },
         {
           "id": "small_sips_daily",
-          "label": "體重(kg)×30～35 c.c.，少量多次＋睡前早起一杯溫水",
-          "sub": "每次 150～200 c.c. 最剛好",
+          "label": "定時少量多次並早晚各補溫水",
+          "sub": "依體重補足全天所需的飲水量",
           "icon": "💧",
           "result_level": "perfect",
           "cat_mood": "cat_04_happy",

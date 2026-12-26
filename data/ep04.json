@@ -9,7 +9,7 @@
       "difficulty": 1,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "action_timer",
       "countdown_icon": "🍞",
       "countdown_label": "檢查吐司狀況中⋯⋯",
@@ -21,8 +21,8 @@
       "options": [
         {
           "id": "cut_off_corner",
-          "label": "把發霉那一角切掉，剩下照常吃",
-          "sub": "沒看到綠綠的應該就沒事吧",
+          "label": "切掉綠霉角",
+          "sub": "沒變色照吃",
           "icon": "🔪",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -33,12 +33,14 @@
           "result_title": "抓包！菌絲早就偷偷住滿整片",
           "dialogue": "吐司超多孔鬆軟，肉眼看到的只是冰山一角，看不見的菌絲早就爬滿整片跟整包啦！",
           "tip": "鬆軟多孔的麵包與吐司一旦局部發霉，菌絲極易向內與鄰近切片擴散，切掉表面也沒有用。",
-          "unlock_hint": "試試看只把吐司發霉那一角切掉照常吃"
+          "unlock_hint": "試試看只把吐司發霉那一角切掉照常吃",
+          "visual_type": "svg_preset",
+          "visual_value": "toast_cut"
         },
         {
           "id": "toast_it_high",
-          "label": "丟進烤箱高溫烤酥脆殺菌",
-          "sub": "烤焦一點應該就把細菌殺光了吧",
+          "label": "進烤箱高溫烘烤",
+          "sub": "高溫酥脆來殺菌",
           "icon": "🔥",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -48,12 +50,14 @@
           "result_title": "翻車！耐熱黴菌毒素烤不死",
           "dialogue": "高溫雖然殺得死部分黴菌，但牠們留下的耐熱毒素可是烤不壞的喔！",
           "tip": "發霉食物經高溫烘烤或烹煮，仍無法完全破壞部分耐熱的黴菌毒素，誤食恐傷身。",
-          "unlock_hint": "試試看把發霉吐司丟進烤箱高溫烤酥脆"
+          "unlock_hint": "試試看把發霉吐司丟進烤箱高溫烤酥脆",
+          "visual_type": "svg_preset",
+          "visual_value": "toast_oven"
         },
         {
           "id": "toss_whole_bag",
-          "label": "不拍不聞，整包密封直接丟垃圾桶",
-          "sub": "避免孢子飛散到廚房空氣裡",
+          "label": "整包密封丟棄",
+          "sub": "不拍聞直接丟",
           "icon": "🗑️",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -63,7 +67,9 @@
           "result_title": "果斷正確！守護全家腸胃安全",
           "dialogue": "雖然有點捨不得，但整包封好丟掉才是最安全的做法，下次記得冷凍保存喔～",
           "tip": "發現吐司發霉應避免翻動以免孢子飛散，建議整包密封丟棄。軟質／多孔／高水分食物（吐司、豆腐、水果、果醬）發霉請整塊丟棄；硬質低水分食物（如硬質起司）可切除發霉處外加周圍至少 2.5 公分後食用。",
-          "unlock_hint": "不拍不聞、直接整包密封丟進垃圾桶"
+          "unlock_hint": "不拍不聞、直接整包密封丟進垃圾桶",
+          "visual_type": "svg_preset",
+          "visual_value": "toast_bag"
         }
       ]
     },
@@ -86,8 +92,8 @@
       "options": [
         {
           "id": "hairdryer_wave_fail",
-          "label": "立刻拿吹風機開大熱風狂吹",
-          "sub": "快點吹乾應該就沒事了吧",
+          "label": "拿吹風機開大熱風逐頁吹乾",
+          "sub": "趁剛沾濕搶時間把水氣烘乾",
           "icon": "💨",
           "result_level": "fail",
           "cat_mood": "cat_06_explode",
@@ -102,8 +108,8 @@
         },
         {
           "id": "air_dry_clump_fail",
-          "label": "直接放桌上任其自然風乾",
-          "sub": "放著乾應該比較溫和吧",
+          "label": "直接攤放桌上任其自然風乾",
+          "sub": "不靠電器高溫讓水慢慢揮發",
           "icon": "📚",
           "result_level": "partial",
           "cat_mood": "cat_06_awkward",
@@ -117,8 +123,8 @@
         },
         {
           "id": "freeze_press_perfect",
-          "label": "按壓吸水後隔紙巾裝夾鏈袋冷凍 2～3 天，取出重物壓平",
-          "sub": "利用冰晶昇華讓纖維平整固化",
+          "label": "按壓吸水後裝袋冷凍再重物壓平",
+          "sub": "低溫冷凍定型取出再壓回平整",
           "icon": "❄️",
           "result_level": "perfect",
           "cat_mood": "cat_06_happy",

@@ -9,7 +9,7 @@
       "difficulty": 2,
       "bg": "bg_home",
       "env_fx": "normal",
-      "layout": "list_3",
+      "layout": "grid_3",
       "countdown": "power_check",
       "linked_prev": null,
       "scene_title": "冬天好冷！吹風機＋電暖器怎麼插最安全？",
@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "overload",
-          "label": "吹風機＋電暖器同插一條延長線",
-          "sub": "反正插孔還有剩啊",
+          "label": "插滿延長線",
+          "sub": "插座集中用",
           "icon": "🔌",
           "result_level": "fail",
           "cat_mood": "cat_01_explode",
@@ -31,12 +31,14 @@
           "result_title": "大翻車！插座過載變火爐",
           "dialogue": "抓到了！1200W＋1000W 遠超一般延長線 1650W 上限，沒跳電內部也快熔掉了！",
           "tip": "電線發熱遵循焦耳定律（熱量＝電流²×電阻×時間），高功率負載會讓發熱量平方倍劇增。",
-          "unlock_hint": "試試看把吹風機跟電暖器一起插在同一條延長線上"
+          "unlock_hint": "試試看把吹風機跟電暖器一起插在同一條延長線上",
+          "visual_type": "svg_preset",
+          "visual_value": "plug_overload"
         },
         {
           "id": "bundled",
-          "label": "只插一台，但把電線綁緊塞地毯下",
-          "sub": "這樣收起來很整齊",
+          "label": "電線綑緊塞毯下",
+          "sub": "收納整齊不絆倒",
           "icon": "🪢",
           "result_level": "fail",
           "cat_mood": "cat_01_awkward",
@@ -46,12 +48,14 @@
           "result_title": "危險！隱形積熱小火爐",
           "dialogue": "電線綁成一綑又塞死角，散熱面積大縮小，熱量悶在裡面一樣會熔化外皮起火！",
           "tip": "延長線電線務必完全解開攤平，絕不綑綁、重壓或藏於地毯下。",
-          "unlock_hint": "試試看為了整齊把延長線電線綁緊藏進地毯下"
+          "unlock_hint": "試試看為了整齊把延長線電線綁緊藏進地毯下",
+          "visual_type": "svg_preset",
+          "visual_value": "plug_bundled"
         },
         {
           "id": "wall_safe",
-          "label": "發熱家電插牆壁插座＋電線解開攤平",
-          "sub": "各走各的路最安心",
+          "label": "直插壁插攤平",
+          "sub": "獨立高壓供電",
           "icon": "🛡️",
           "result_level": "perfect",
           "cat_mood": "cat_01_happy",
@@ -61,7 +65,9 @@
           "result_title": "安全滿分！用電超放心",
           "dialogue": "高功率發熱電器單獨插牆壁，延長線選 BSMI＋2.0mm²＋過載斷電保護才穩！",
           "tip": "口訣：發熱家電插牆壁，電線攤開不綑綁。",
-          "unlock_hint": "把高功率發熱家電插牆壁插座並將電線完全攤平"
+          "unlock_hint": "把高功率發熱家電插牆壁插座並將電線完全攤平",
+          "visual_type": "svg_preset",
+          "visual_value": "plug_wall"
         }
       ]
     },
@@ -82,8 +88,8 @@
       "options": [
         {
           "id": "steel_wool",
-          "label": "拿鋼刷死命猛刷壺底",
-          "sub": "用力刷總會掉吧",
+          "label": "拿鋼絲球用力刷淨壺底",
+          "sub": "物理摩擦直接刮除硬垢",
           "icon": "🧽",
           "result_level": "fail",
           "cat_mood": "cat_02_explode",
@@ -97,8 +103,8 @@
         },
         {
           "id": "baking_soda",
-          "label": "倒小蘇打粉進去煮沸",
-          "sub": "萬用小蘇打應該行吧",
+          "label": "倒入大量萬用小蘇打粉加熱煮沸",
+          "sub": "居家天然去污神粉萬垢皆能解",
           "icon": "🧂",
           "result_level": "partial",
           "cat_mood": "cat_02_awkward",
@@ -112,8 +118,8 @@
         },
         {
           "id": "citric_acid",
-          "label": "加檸檬酸煮沸後靜置 30～60 分鐘",
-          "sub": "最後用海綿輕抹＋清水煮一次",
+          "label": "加檸檬酸煮沸靜置再輕洗",
+          "sub": "溫和酸鹼中和讓水垢自然剝落",
           "icon": "🍋",
           "result_level": "perfect",
           "cat_mood": "cat_02_happy",

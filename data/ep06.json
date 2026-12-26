@@ -19,8 +19,8 @@
       "options": [
         {
           "id": "counter_all_day",
-          "label": "出門前丟在流理台室溫退冰一整天",
-          "sub": "回家剛好直接煮好方便",
+          "label": "出門前丟流理台室溫退冰",
+          "sub": "下班回家剛好解凍直接煮",
           "icon": "🥩",
           "result_level": "fail",
           "cat_mood": "cat_05_explode",
@@ -36,7 +36,7 @@
         {
           "id": "still_water_soak",
           "label": "整包泡在靜置的常溫水盆裡慢慢等",
-          "sub": "泡水應該比吹風快吧",
+          "sub": "隔水導熱均勻又不必開水龍頭",
           "icon": "💧",
           "result_level": "fail",
           "cat_mood": "cat_05_freeze",
@@ -50,8 +50,8 @@
         },
         {
           "id": "fridge_or_running_cold",
-          "label": "前一晚放冷藏 4℃ 以下慢退（急用用流動冷水／微波解凍）",
-          "sub": "避開 7℃～60℃ 危險溫度帶",
+          "label": "移冷藏慢退或流動冷水解凍",
+          "sub": "全程控溫避開細菌繁殖危險帶",
           "icon": "❄️",
           "result_level": "perfect",
           "cat_mood": "cat_05_happy",
@@ -84,8 +84,8 @@
       "options": [
         {
           "id": "metal_ruler_scrape",
-          "label": "拿指甲或鐵尺對著殘膠死命硬刮",
-          "sub": "用力刮下來就對了",
+          "label": "拿鐵尺或刀片貼罐身用力刮",
+          "sub": "銳利邊緣一次把殘膠剷下來",
           "icon": "📏",
           "result_level": "fail",
           "cat_mood": "cat_02_explode",
@@ -100,8 +100,8 @@
         },
         {
           "id": "alcohol_spray",
-          "label": "對著壓克力／塑膠材質狂噴高濃度酒精",
-          "sub": "酒精應該什麼都能溶吧",
+          "label": "對著塑膠罐身狂噴高濃度酒精",
+          "sub": "強效溶劑直接溶解黏膩殘膠",
           "icon": "🧴",
           "result_level": "fail",
           "cat_mood": "cat_02_awkward",
@@ -115,8 +115,8 @@
         },
         {
           "id": "hand_cream_oil",
-          "label": "厚塗護手霜／食用油靜置 3～5 分鐘再畫圈擦掉",
-          "sub": "最後用洗碗精洗淨油漬",
+          "label": "厚塗護手霜或食用油靜置畫圈擦",
+          "sub": "油脂軟化殘膠再以洗碗精洗淨",
           "icon": "🧈",
           "result_level": "perfect",
           "cat_mood": "cat_02_happy",

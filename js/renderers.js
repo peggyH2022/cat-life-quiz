@@ -156,6 +156,212 @@ const SVG_PRESETS = {
       <line x1="23" y1="41" x2="29" y2="35" stroke="#D65A53" stroke-width="4" stroke-linecap="round"/>
     </svg>
   `,
+  pot_overnight: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 74 20 A 9 9 0 1 0 82 32 A 7 7 0 1 1 74 20 Z" fill="#E6B341" stroke="#B67648" stroke-width="1.6"/>
+      <path d="M 24 50 L 76 50 L 72 78 Q 71 82 66 82 L 34 82 Q 29 82 28 78 Z" fill="#8C7A6B" stroke="#47362B" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="16" y="54" width="8" height="6" rx="3" fill="#47362B"/>
+      <rect x="76" y="54" width="8" height="6" rx="3" fill="#47362B"/>
+      <path d="M 22 50 Q 50 36 78 50 Z" fill="#A89888" stroke="#47362B" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="50" cy="41" r="4.5" fill="#7D4C2D"/>
+      <path d="M 35 34 Q 38 26 35 20" fill="none" stroke="#78A86B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 52 30 Q 55 22 52 16" fill="none" stroke="#78A86B" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  `,
+  pot_counter: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="72" cy="26" r="12" fill="#FFF6DF" stroke="#7D4C2D" stroke-width="2.4"/>
+      <line x1="72" y1="26" x2="72" y2="19" stroke="#E57F4B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="72" y1="26" x2="78" y2="29" stroke="#7D4C2D" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 22 52 L 70 52 L 66 79 Q 65 83 60 83 L 32 83 Q 27 83 26 79 Z" fill="#C97D4E" stroke="#47362B" stroke-width="2.6" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="52" rx="24" ry="6" fill="#E3A26B" stroke="#47362B" stroke-width="2.4"/>
+      <path d="M 36 40 Q 39 33 36 27" fill="none" stroke="#C8A882" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 48 38 Q 51 31 48 25" fill="none" stroke="#C8A882" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  `,
+  pot_shallow: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 34 22 Q 37 16 40 22" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 48 20 Q 51 14 54 20" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 20 38 L 80 38 L 76 55 Q 75 58 71 58 L 29 58 Q 25 58 24 55 Z" fill="#EAF5FA" stroke="#4D7A96" stroke-width="2.5"/>
+      <rect x="27" y="44" width="46" height="10" rx="3" fill="#D88A4E"/>
+      <rect x="17" y="31" width="66" height="8" rx="4" fill="#8CC5E3" stroke="#4D7A96" stroke-width="2.4"/>
+      <path d="M 20 65 L 80 65 L 76 82 Q 75 85 71 85 L 29 85 Q 25 85 24 82 Z" fill="#EAF5FA" stroke="#4D7A96" stroke-width="2.5"/>
+      <rect x="27" y="71" width="46" height="10" rx="3" fill="#C9733C"/>
+      <rect x="17" y="58" width="66" height="8" rx="4" fill="#8CC5E3" stroke="#4D7A96" stroke-width="2.4"/>
+    </svg>
+  `,
+  plug_overload: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="14" y="58" width="72" height="22" rx="7" fill="#F2E8D8" stroke="#47362B" stroke-width="2.6"/>
+      <rect x="20" y="38" width="12" height="20" rx="3" fill="#D65A53" stroke="#47362B" stroke-width="2.2"/>
+      <rect x="36" y="38" width="12" height="20" rx="3" fill="#E57F4B" stroke="#47362B" stroke-width="2.2"/>
+      <rect x="52" y="38" width="12" height="20" rx="3" fill="#D65A53" stroke="#47362B" stroke-width="2.2"/>
+      <rect x="68" y="38" width="12" height="20" rx="3" fill="#E57F4B" stroke="#47362B" stroke-width="2.2"/>
+      <path d="M 26 38 C 26 24 18 22 18 16" fill="none" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 42 38 C 42 24 46 22 46 16" fill="none" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 58 38 C 58 24 62 22 66 16" fill="none" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 74 38 C 74 24 82 22 82 16" fill="none" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 32 22 L 36 28 L 30 28" fill="none" stroke="#E57F4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 74 26 L 79 20" stroke="#D65A53" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  `,
+  plug_bundled: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <ellipse cx="50" cy="56" rx="28" ry="18" fill="none" stroke="#47362B" stroke-width="5"/>
+      <ellipse cx="50" cy="56" rx="20" ry="12" fill="none" stroke="#6E5A4C" stroke-width="4.5"/>
+      <rect x="44" y="34" width="12" height="44" rx="4" fill="#D65A53" stroke="#47362B" stroke-width="2.4"/>
+      <path d="M 32 28 Q 36 20 32 15" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 50 26 Q 54 18 50 13" fill="none" stroke="#D65A53" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 68 28 Q 72 20 68 15" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  `,
+  plug_wall: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="26" y="18" width="48" height="54" rx="8" fill="#F6EDE0" stroke="#7D4C2D" stroke-width="2.6"/>
+      <rect x="38" y="28" width="24" height="14" rx="4" fill="#FFFDF8" stroke="#7D4C2D" stroke-width="2"/>
+      <line x1="45" y1="32" x2="45" y2="38" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="55" y1="32" x2="55" y2="38" stroke="#47362B" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="38" y="48" width="24" height="16" rx="5" fill="#4D9E70" stroke="#2F6647" stroke-width="2.4"/>
+      <path d="M 50 64 L 50 86" fill="none" stroke="#47362B" stroke-width="3.6" stroke-linecap="round"/>
+    </svg>
+  `,
+  jar_twist: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="30" y="34" width="40" height="48" rx="10" fill="#FDE6C4" stroke="#7D4C2D" stroke-width="2.6"/>
+      <rect x="35" y="46" width="30" height="28" rx="6" fill="#E57F4B"/>
+      <rect x="27" y="24" width="46" height="12" rx="4" fill="#D65A53" stroke="#47362B" stroke-width="2.4"/>
+      <path d="M 20 20 Q 14 28 20 36" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 80 20 Q 86 28 80 36" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 78 46 Q 84 52 78 56 Q 73 52 78 46 Z" fill="#7AB8DC"/>
+    </svg>
+  `,
+  jar_lighter: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="22" y="36" width="36" height="46" rx="9" fill="#FDE6C4" stroke="#7D4C2D" stroke-width="2.6"/>
+      <rect x="26" y="48" width="28" height="26" rx="5" fill="#E57F4B"/>
+      <rect x="19" y="26" width="42" height="11" rx="4" fill="#5A4B42" stroke="#47362B" stroke-width="2.4"/>
+      <rect x="68" y="46" width="16" height="34" rx="4" fill="#D65A53" stroke="#47362B" stroke-width="2.4"/>
+      <rect x="70" y="39" width="12" height="7" rx="2" fill="#CBD3DA" stroke="#47362B" stroke-width="2"/>
+      <path d="M 76 38 Q 67 28 74 18 Q 84 26 76 38 Z" fill="#F4A236" stroke="#D65A53" stroke-width="1.8"/>
+    </svg>
+  `,
+  jar_spoon: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="24" y="36" width="38" height="46" rx="9" fill="#FDE6C4" stroke="#7D4C2D" stroke-width="2.6"/>
+      <rect x="28" y="48" width="30" height="26" rx="5" fill="#E57F4B"/>
+      <rect x="21" y="25" width="44" height="11" rx="4" fill="#4D9E70" stroke="#2F6647" stroke-width="2.4"/>
+      <path d="M 60 36 L 84 56" stroke="#7D8A96" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="59" cy="35" rx="6" ry="3.5" fill="#CBD3DA" stroke="#5C6975" stroke-width="2"/>
+      <line x1="66" y1="22" x2="72" y2="16" stroke="#E6B341" stroke-width="2.8" stroke-linecap="round"/>
+      <line x1="72" y1="28" x2="80" y2="26" stroke="#E6B341" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+  `,
+  toast_cut: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 24 38 Q 22 22 36 22 L 64 22 Q 78 22 76 38 L 76 78 Q 76 82 70 82 L 30 82 Q 24 82 24 78 Z" fill="#FFF3D6" stroke="#B67648" stroke-width="3"/>
+      <circle cx="66" cy="32" r="6" fill="#6AA86D"/>
+      <circle cx="60" cy="29" r="3" fill="#4F8A52"/>
+      <line x1="48" y1="18" x2="82" y2="48" stroke="#D65A53" stroke-width="2.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+    </svg>
+  `,
+  toast_oven: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <rect x="16" y="28" width="68" height="48" rx="9" fill="#E8D8C3" stroke="#7D4C2D" stroke-width="2.6"/>
+      <rect x="24" y="36" width="52" height="32" rx="6" fill="#FFBE73" stroke="#B67648" stroke-width="2.2"/>
+      <line x1="28" y1="42" x2="72" y2="42" stroke="#D65A53" stroke-width="3" stroke-linecap="round"/>
+      <rect x="38" y="48" width="24" height="16" rx="4" fill="#C97D4E" stroke="#7D4C2D" stroke-width="2"/>
+      <circle cx="56" cy="54" r="3" fill="#5D8C5F"/>
+      <line x1="28" y1="76" x2="28" y2="82" stroke="#7D4C2D" stroke-width="4" stroke-linecap="round"/>
+      <line x1="72" y1="76" x2="72" y2="82" stroke="#7D4C2D" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  `,
+  toast_bag: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 30 34 L 70 34 L 66 80 Q 65 84 60 84 L 40 84 Q 35 84 34 80 Z" fill="#D5E4ED" stroke="#4D7A96" stroke-width="2.6"/>
+      <rect x="24" y="28" width="52" height="7" rx="3" fill="#8CC5E3" stroke="#4D7A96" stroke-width="2.4"/>
+      <path d="M 42 28 L 42 22 Q 42 19 46 19 L 54 19 Q 58 19 58 22 L 58 28" fill="none" stroke="#4D7A96" stroke-width="2.6"/>
+      <line x1="42" y1="44" x2="43" y2="74" stroke="#7EA4BC" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="50" y1="44" x2="50" y2="74" stroke="#7EA4BC" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="58" y1="44" x2="57" y2="74" stroke="#7EA4BC" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+  `,
+  water_teabag: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 28 46 L 68 46 L 64 80 Q 63 84 58 84 L 38 84 Q 33 84 32 80 Z" fill="#FFFDF8" stroke="#7D4C2D" stroke-width="2.6"/>
+      <path d="M 67 52 Q 80 52 80 63 Q 80 74 65 74" fill="none" stroke="#7D4C2D" stroke-width="3"/>
+      <path d="M 38 42 Q 48 16 58 42" fill="none" stroke="#7AB8DC" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="42" cy="22" r="3" fill="#7AB8DC"/>
+      <circle cx="58" cy="24" r="3" fill="#7AB8DC"/>
+      <rect x="44" y="28" width="10" height="11" rx="2" fill="#E6C999" stroke="#7D4C2D" stroke-width="2"/>
+    </svg>
+  `,
+  water_calm: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 28 42 L 68 42 L 64 80 Q 63 84 58 84 L 38 84 Q 33 84 32 80 Z" fill="#FFFDF8" stroke="#7D4C2D" stroke-width="2.6"/>
+      <path d="M 67 50 Q 80 50 80 62 Q 80 73 65 73" fill="none" stroke="#7D4C2D" stroke-width="3"/>
+      <ellipse cx="48" cy="44" rx="19" ry="4.5" fill="#BFE2F5" stroke="#5A86A3" stroke-width="2"/>
+      <path d="M 36 30 Q 48 24 60 30" fill="none" stroke="#D65A53" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
+      <path d="M 39 22 Q 48 17 57 22" fill="none" stroke="#E57F4B" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
+    </svg>
+  `,
+  water_chopstick: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 28 44 L 68 44 L 64 80 Q 63 84 58 84 L 38 84 Q 33 84 32 80 Z" fill="#FFFDF8" stroke="#7D4C2D" stroke-width="2.6"/>
+      <path d="M 67 52 Q 80 52 80 63 Q 80 74 65 74" fill="none" stroke="#7D4C2D" stroke-width="3"/>
+      <ellipse cx="48" cy="46" rx="19" ry="4.5" fill="#BFE2F5" stroke="#5A86A3" stroke-width="2"/>
+      <line x1="68" y1="16" x2="40" y2="74" stroke="#B67648" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="44" cy="36" r="2.8" fill="#7AB8DC"/>
+      <circle cx="52" cy="32" r="2.2" fill="#7AB8DC"/>
+    </svg>
+  `,
+  pan_coldwater: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <path d="M 22 22 L 48 22 L 48 30" fill="none" stroke="#7D8A96" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="48" y1="32" x2="48" y2="62" stroke="#62B2E0" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="48" cy="70" rx="26" ry="10" fill="#47362B" stroke="#2D221B" stroke-width="2.5"/>
+      <line x1="72" y1="70" x2="88" y2="66" stroke="#7D4C2D" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 32 54 Q 34 45 40 48" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 64 54 Q 62 45 56 48" fill="none" stroke="#E57F4B" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  `,
+  pan_steelwool: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="44" cy="54" r="26" fill="#47362B" stroke="#2D221B" stroke-width="2.6"/>
+      <line x1="68" y1="62" x2="86" y2="70" stroke="#7D4C2D" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="30" y1="44" x2="54" y2="64" stroke="#E6C999" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="32" y1="58" x2="56" y2="42" stroke="#E6C999" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="48" cy="48" r="12" fill="#AEB8C2" stroke="#5C6975" stroke-width="2.4" stroke-dasharray="4 2"/>
+    </svg>
+  `,
+  pan_sponge: `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="6" y="6" width="88" height="88" rx="14" fill="#FFFDF8" stroke="#C8A882" stroke-width="3"/>
+      <circle cx="44" cy="54" r="26" fill="#47362B" stroke="#2D221B" stroke-width="2.6"/>
+      <line x1="68" y1="62" x2="86" y2="70" stroke="#7D4C2D" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="34" y="42" width="22" height="16" rx="5" fill="#F4CF5D" stroke="#B67648" stroke-width="2.2"/>
+      <circle cx="32" cy="36" r="4" fill="#EAF5FA" stroke="#7AB8DC" stroke-width="1.8"/>
+      <circle cx="58" cy="36" r="3" fill="#EAF5FA" stroke="#7AB8DC" stroke-width="1.8"/>
+      <circle cx="52" cy="64" r="3.5" fill="#EAF5FA" stroke="#7AB8DC" stroke-width="1.8"/>
+    </svg>
+  `,
 };
 
 /**
