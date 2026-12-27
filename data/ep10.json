@@ -165,7 +165,7 @@
           "sub": "體質怕熱吹冷風才好睡不怕著涼",
           "icon": "❄️",
           "result_level": "fail",
-          "cat_mood": "cat_04_freeze",
+          "cat_mood": "cat_04_sick",
           "cat_anim": "shiver",
           "cameo_cat": "cat_03_fierce",
           "fx": "sweat",

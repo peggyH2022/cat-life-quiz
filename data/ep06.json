@@ -23,7 +23,7 @@
           "sub": "出門放到回家",
           "icon": "🥩",
           "result_level": "fail",
-          "cat_mood": "cat_05_explode",
+          "cat_mood": "cat_05_sick",
           "cat_anim": "shiver",
           "cameo_cat": "cat_03_fierce",
           "fx": "stink",

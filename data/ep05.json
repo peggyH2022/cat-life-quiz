@@ -156,7 +156,7 @@
           "sub": "快速全身降溫",
           "icon": "🧊",
           "result_level": "fail",
-          "cat_mood": "cat_04_freeze",
+          "cat_mood": "cat_04_sick",
           "cat_anim": "shiver",
           "cameo_cat": "cat_03_fierce",
           "fx": "frost",

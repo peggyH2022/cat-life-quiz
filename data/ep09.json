@@ -163,7 +163,7 @@
           "sub": "等身體覺得口渴再喝才省事",
           "icon": "🏜️",
           "result_level": "fail",
-          "cat_mood": "cat_04_freeze",
+          "cat_mood": "cat_04_sick",
           "cat_anim": "shiver",
           "cameo_cat": "cat_03_fierce",
           "fx": "sweat",
