@@ -99,6 +99,22 @@
       "subtitle": "洗衣精按刻度不發臭 × 小蘇打水煮沸去焦垢",
       "badge": "連載第 12 集",
       "cover_cat": "assets/cats/cat_06_idle.webp"
+    },
+    {
+      "id": "EP.13",
+      "file": "data/ep13.json",
+      "title": "漂白水禁混與離心見底術",
+      "subtitle": "漂白水只交冷水一個朋友 × 蓋緊狂甩軟管秒見底",
+      "badge": "連載第 13 集",
+      "cover_cat": "assets/cats/cat_02_idle.webp"
+    },
+    {
+      "id": "EP.14",
+      "file": "data/ep14.json",
+      "title": "生蛋別先洗與防霧鏡魔法",
+      "subtitle": "乾紙巾擦拭直接冷藏 × 洗髮精薄塗鏡面不起霧",
+      "badge": "連載第 14 集",
+      "cover_cat": "assets/cats/cat_05_idle.webp"
     }
   ],
   "cats": [
