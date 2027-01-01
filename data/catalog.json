@@ -83,6 +83,22 @@
       "subtitle": "不沾鍋溫差保養 × 水煮蛋冰水脫膜 × 睡覺保暖護黏膜",
       "badge": "連載第 10 集",
       "cover_cat": "assets/cats/cat_01_idle.webp"
+    },
+    {
+      "id": "EP.11",
+      "file": "data/ep11.json",
+      "title": "浴室排濕與羊毛衣救援",
+      "subtitle": "關門微縫開抽風排濕 × 潤髮乳微溫水還原縮水毛衣",
+      "badge": "連載第 11 集",
+      "cover_cat": "assets/cats/cat_02_idle.webp"
+    },
+    {
+      "id": "EP.12",
+      "file": "data/ep12.json",
+      "title": "洗劑過量與焦鍋救援",
+      "subtitle": "洗衣精按刻度不發臭 × 小蘇打水煮沸去焦垢",
+      "badge": "連載第 12 集",
+      "cover_cat": "assets/cats/cat_06_idle.webp"
     }
   ],
   "cats": [
