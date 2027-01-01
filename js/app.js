@@ -617,7 +617,11 @@ function renderTopicView() {
 
     const ct = document.createElement("span");
     ct.className = "cat-filter-count";
-    if (isHostRandom) {
+    const cgStatus = getCatEndingCgStatus(cat.id);
+    if (cgStatus.unlocked && cat.ending_cg?.img) {
+      ct.classList.add("cg-unlocked");
+      ct.textContent = "🌟 結局 CG 已解鎖";
+    } else if (isHostRandom) {
       const unfinishedHostCount = state.allQuestions.filter(
         (q) => q.host_cat === "cat_04" && !isQuestionPerfect(q.id)
       ).length;
@@ -929,8 +933,195 @@ function createRandomCameoButton() {
   return btn;
 }
 
+function getCatEndingCgStatus(catId) {
+  const catQuestions = state.allQuestions.filter((q) => q.host_cat === catId);
+  const completed = catQuestions.filter((q) => isQuestionAllEndingsUnlocked(q)).length;
+  const total = catQuestions.length;
+  return {
+    unlocked: total > 0 && completed === total,
+    total,
+    completed,
+  };
+}
+
+let activeCgLightbox = null;
+let cgLightboxKeyHandler = null;
+
+function closeCgLightbox() {
+  if (cgLightboxKeyHandler) {
+    window.removeEventListener("keydown", cgLightboxKeyHandler);
+    cgLightboxKeyHandler = null;
+  }
+  if (activeCgLightbox) {
+    activeCgLightbox.remove();
+    activeCgLightbox = null;
+  }
+}
+
+function openCatEndingCgModal(cat) {
+  const cg = cat?.ending_cg;
+  if (!cg || !cg.img) return;
+
+  closeCgLightbox();
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "cg-lightbox-backdrop";
+  backdrop.setAttribute("role", "dialog");
+  backdrop.setAttribute("aria-modal", "true");
+  backdrop.setAttribute("aria-label", cg.title || `${cat.short_name || cat.name} 破關結局 CG`);
+
+  const card = document.createElement("div");
+  card.className = "cg-lightbox-card";
+
+  const header = document.createElement("div");
+  header.className = "cg-lightbox-header";
+
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "cg-lightbox-title-wrap";
+  titleWrap.append(createTagPill("✨ 破關結局 CG", "accent"));
+
+  const h3 = document.createElement("h3");
+  h3.className = "cg-lightbox-title";
+  h3.textContent = cg.title || `${cat.short_name || cat.name} 的破關結局`;
+  titleWrap.appendChild(h3);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "icon-btn";
+  closeBtn.setAttribute("aria-label", "關閉破關結局 CG 瀏覽");
+  closeBtn.textContent = "✕";
+  closeBtn.addEventListener("click", () => {
+    playClick();
+    closeCgLightbox();
+  });
+
+  header.append(titleWrap, closeBtn);
+
+  const frame = document.createElement("div");
+  frame.className = "cg-lightbox-frame";
+  frame.appendChild(
+    createSafeImage(cg.img, cg.title || `${cat.name} 破關結局 CG`, "cg-lightbox-img", {
+      eager: true,
+      placeholderLabel: "結局 CG 待補",
+    })
+  );
+
+  const caption = document.createElement("p");
+  caption.className = "cg-lightbox-caption";
+  caption.textContent = cg.caption || "恭喜達成全結局制霸！";
+
+  card.append(header, frame, caption);
+  backdrop.appendChild(card);
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) {
+      playClick();
+      closeCgLightbox();
+    }
+  });
+
+  cgLightboxKeyHandler = (e) => {
+    if (e.key === "Escape") {
+      closeCgLightbox();
+    }
+  };
+  window.addEventListener("keydown", cgLightboxKeyHandler);
+
+  document.body.appendChild(backdrop);
+  activeCgLightbox = backdrop;
+}
+
+function createCatEndingCgSection(selectedCat, catQuestions, completedList, expanded = false) {
+  const cg = selectedCat?.ending_cg;
+  if (!cg || !cg.img) return null;
+
+  const total = catQuestions.length;
+  const completed = completedList.length;
+  const unlocked = total > 0 && completed === total;
+
+  if (unlocked) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `paper-card cat-ending-cg-card unlocked ${expanded ? "expanded" : ""}`.trim();
+    btn.setAttribute("aria-label", `放大瀏覽破關結局 CG：${cg.title || selectedCat.name}`);
+
+    const thumb = document.createElement("div");
+    thumb.className = "cat-ending-cg-thumb";
+    thumb.appendChild(
+      createSafeImage(cg.img, cg.title || `${selectedCat.name} 破關結局 CG`, "cg-thumb-img", {
+        eager: true,
+        placeholderLabel: "結局 CG 待補",
+      })
+    );
+
+    const body = document.createElement("div");
+    body.className = "cat-ending-cg-body";
+
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "cat-ending-cg-badges";
+    badgeRow.append(createTagPill("✨ 破關結局 CG", "ok"), createTagPill("🔍 點擊放大", "accent"));
+
+    const title = document.createElement("div");
+    title.className = "cat-ending-cg-title";
+    title.textContent = cg.title || `${selectedCat.short_name || selectedCat.name} 破關結局`;
+
+    const desc = document.createElement("p");
+    desc.className = "cat-ending-cg-desc";
+    desc.textContent = cg.caption || "已達成全結局制霸，點擊欣賞 4:3 完整插畫！";
+
+    body.append(badgeRow, title, desc);
+    btn.append(thumb, body);
+
+    btn.addEventListener("click", () => {
+      playClick();
+      openCatEndingCgModal(selectedCat);
+    });
+    return btn;
+  }
+
+  const card = document.createElement("section");
+  card.className = "paper-card cat-ending-cg-card locked";
+  card.setAttribute("aria-label", "破關結局 CG 尚未解鎖");
+
+  const lockIcon = document.createElement("div");
+  lockIcon.className = "cat-ending-cg-lock-box";
+  lockIcon.setAttribute("aria-hidden", "true");
+  lockIcon.textContent = "🔒";
+
+  const body = document.createElement("div");
+  body.className = "cat-ending-cg-body";
+
+  const title = document.createElement("div");
+  title.className = "cat-ending-cg-title";
+  title.textContent = "專屬破關結局 CG（未解鎖）";
+
+  const desc = document.createElement("p");
+  desc.className = "cat-ending-cg-desc";
+  if (total === 0) {
+    desc.textContent = "專屬題目籌備中，待題目登場並集齊全結局後就會解鎖溫馨 4:3 CG 喔！";
+  } else {
+    desc.textContent = `全結局進度 ${completed} / ${total} 題｜集齊本貓全部結局，即可解鎖 4:3 破關 CG！`;
+  }
+
+  body.append(title, desc);
+
+  if (total > 0) {
+    const bar = document.createElement("div");
+    bar.className = "cat-ending-cg-progress";
+    const fill = document.createElement("div");
+    fill.className = "cat-ending-cg-progress-fill";
+    fill.style.width = `${Math.round((completed / total) * 100)}%`;
+    bar.appendChild(fill);
+    body.appendChild(bar);
+  }
+
+  card.append(lockIcon, body);
+  return card;
+}
+
 function renderCatTopicDetailView(catId, tabMode = "active") {
   clearTimers();
+  closeCgLightbox();
   state.view = "topic";
   state.selectedCatId = catId;
   state.selectedCatTab = tabMode;
@@ -984,6 +1175,13 @@ function renderCatTopicDetailView(catId, tabMode = "active") {
     nav.append(createTagPill(`🐱 ${selectedCat.short_name || selectedCat.name}`, "accent"));
   }
   frag.appendChild(nav);
+
+  // 單貓破關結局 CG 欄位（集齊該貓全部題目之全結局即解鎖；0 題時維持溫柔鎖定提示）
+  const isCgExpanded = tabMode === "active" && activeList.length === 0 && catQuestions.length > 0;
+  const cgSection = createCatEndingCgSection(selectedCat, catQuestions, completedList, isCgExpanded);
+  if (cgSection) {
+    frag.appendChild(cgSection);
+  }
 
   state.mainAutoDeck = null;
   let afterMountLayout = null;
@@ -1292,6 +1490,39 @@ function openLinkedWarningModal(question, prevQ, queue, index, entryMode = "seri
   openModal(frag);
 }
 
+/* ---------- 舞台視覺區塊（有 scene_img 時並排顯示貓咪＋情境圖；無則維持單貓咪） ---------- */
+function createStageVisual(catCode, catAlt, sceneImg, sceneAlt) {
+  if (typeof sceneImg === "string" && sceneImg.trim()) {
+    const dual = document.createElement("div");
+    dual.className = "stage-dual-visuals";
+
+    const catFrame = document.createElement("div");
+    catFrame.className = "stage-visual-frame";
+    catFrame.appendChild(
+      createSafeImage(resolveStageCatImage(catCode), catAlt, "cat-still", { eager: true })
+    );
+
+    const sceneFrame = document.createElement("div");
+    sceneFrame.className = "stage-visual-frame";
+    sceneFrame.appendChild(
+      createSafeImage(sceneImg.trim(), sceneAlt || "題目情境圖", "", {
+        eager: true,
+        placeholderLabel: "情境圖待補",
+      })
+    );
+
+    dual.append(catFrame, sceneFrame);
+    return dual;
+  }
+
+  const catBox = document.createElement("div");
+  catBox.className = "stage-cat-box";
+  catBox.appendChild(
+    createSafeImage(resolveStageCatImage(catCode), catAlt, "cat-still", { eager: true })
+  );
+  return catBox;
+}
+
 /* ---------- 第 1 拍：開場 (intro) ---------- */
 function enterIntroPhase() {
   clearTimers();
@@ -1331,11 +1562,7 @@ function enterIntroPhase() {
   title.textContent = q.scene_title;
 
   // 嚴格規範：開場待機貓靜止穩坐，禁止上下浮動
-  const catBox = document.createElement("div");
-  catBox.className = "stage-cat-box";
-  catBox.appendChild(
-    createSafeImage(resolveStageCatImage(q.intro_cat), "貓貓待機坐姿", "cat-still", { eager: true })
-  );
+  const visualBlock = createStageVisual(q.intro_cat, "貓貓待機坐姿", q.scene_img, q.scene_title);
 
   const speech = document.createElement("p");
   speech.className = "stage-speech";
@@ -1350,7 +1577,7 @@ function enterIntroPhase() {
     enterChoicePhase();
   });
 
-  card.append(title, catBox, speech, startBtn);
+  card.append(title, visualBlock, speech, startBtn);
   frag.appendChild(card);
 
   dom.mainView.replaceChildren(frag);
@@ -1373,11 +1600,7 @@ function enterChoicePhase() {
   title.textContent = q.scene_title;
 
   // 嚴格規範：思考貓靜止穩坐，禁止上下浮動
-  const catBox = document.createElement("div");
-  catBox.className = "stage-cat-box";
-  catBox.appendChild(
-    createSafeImage(resolveStageCatImage(q.think_cat), "貓貓托腮思考中", "cat-still", { eager: true })
-  );
+  const visualBlock = createStageVisual(q.think_cat, "貓貓托腮思考中", q.scene_img, q.scene_title);
 
   const speech = document.createElement("p");
   speech.className = "stage-speech";
@@ -1399,7 +1622,7 @@ function enterChoicePhase() {
     renderList3(q, choiceHost, onAnswer);
   }
 
-  card.append(title, catBox, speech, choiceHost);
+  card.append(title, visualBlock, speech, choiceHost);
   frag.appendChild(card);
 
   dom.mainView.replaceChildren(frag);

@@ -1191,6 +1191,30 @@ button:focus-visible {
   margin: 2px auto 6px;
 }
 
+.stage-dual-visuals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: clamp(232px, 34dvh, 288px);
+  margin: 4px auto 8px;
+}
+
+.stage-card.phase-choice .stage-dual-visuals {
+  max-width: clamp(192px, 28dvh, 248px);
+  margin: 2px auto 6px;
+}
+
+.stage-visual-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(222, 200, 170, 0.9);
+  background: rgba(250, 245, 234, 0.9);
+  box-shadow: 0 5px 14px rgba(71, 54, 43, 0.13);
+}
+
 .stage-speech {
   position: relative;
   margin: 0 auto 8px;
@@ -2545,4 +2569,207 @@ button:focus-visible {
   .grid-3-label { font-size: 0.78rem; }
   .stage-cat-box { width: 170px; height: 170px; }
   .cat-filter-avatar { width: 56px; height: 56px; }
+}
+
+/* =========================================================
+   貓貓主題：專屬破關結局 CG（4:3 卡片與 RWD 放大燈箱 Modal）
+   ========================================================= */
+.cat-filter-count.cg-unlocked {
+  color: #8a5c0a;
+  font-weight: 800;
+}
+
+.cat-ending-cg-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.cat-ending-cg-card.unlocked {
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #fffdf8 0%, #fff6e0 100%);
+  box-shadow: 0 3px 0 rgba(168, 120, 28, 0.18);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.cat-ending-cg-card.unlocked:hover {
+  border-color: var(--accent);
+}
+
+.cat-ending-cg-card.unlocked:active {
+  transform: scale(0.985);
+}
+
+.cat-ending-cg-card.unlocked.expanded {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cat-ending-cg-card.locked {
+  border: 1.5px dashed var(--line-strong);
+  background: rgba(255, 253, 248, 0.84);
+}
+
+.cat-ending-cg-thumb {
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: var(--paper-bg);
+}
+
+.cat-ending-cg-card.unlocked.expanded .cat-ending-cg-thumb {
+  width: 100%;
+  border-radius: 14px;
+}
+
+.cg-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cat-ending-cg-lock-box {
+  width: 56px;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1.5px dashed var(--line-strong);
+  background: var(--paper-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.cat-ending-cg-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cat-ending-cg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cat-ending-cg-title {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.cat-ending-cg-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  line-height: 1.38;
+}
+
+.cat-ending-cg-progress {
+  width: 100%;
+  height: 6px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.cat-ending-cg-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 100%);
+  transition: width 0.25s ease;
+}
+
+/* 4:3 結局 CG 放大瀏覽燈箱（手機與桌面 RWD 適配，不變形不裁切） */
+.cg-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 18, 14, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.cg-lightbox-card {
+  width: min(94vw, 760px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+  border: 2.5px solid var(--gold);
+  background: var(--card-bg);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+}
+
+.cg-lightbox-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cg-lightbox-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cg-lightbox-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.cg-lightbox-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 68dvh;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--line-strong);
+  background: #faf4e8;
+}
+
+.cg-lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cg-lightbox-caption {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--line);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ink);
 }

@@ -2,6 +2,7 @@
   "game_title": "貓貓今天又翻車了？",
   "game_subtitle": "生活常識大挑戰",
   "version": "1.0.0",
+  "grand_ending_cg": null,
   "episodes": [
     {
       "id": "EP.01",
@@ -98,7 +99,12 @@
       "avatar": "assets/cats/cat_04_idle.webp",
       "avatar_ready": true,
       "accent": "#E8B982",
-      "coming_soon_note": "總主持目前忙著在每一集親自下海示範翻車，專屬綜合題籌備中！"
+      "coming_soon_note": "總主持目前忙著在每一集親自下海示範翻車，專屬綜合題籌備中！",
+      "ending_cg": {
+        "img": "assets/endings/cat_04_ending_cg.webp",
+        "title": "總主持虎斑的得意小憩",
+        "caption": "所有綜合生活常識全結局制霸！總主持抱著靠枕托腮小憩，配上一杯溫熱好茶。"
+      }
     },
     {
       "id": "cat_05",
@@ -113,7 +119,12 @@
       "avatar": "assets/cats/cat_05_idle.webp",
       "avatar_ready": true,
       "accent": "#F2C69B",
-      "coming_soon_note": "更多廚房與微波秘技正在烤箱預熱中，敬請期待！"
+      "coming_soon_note": "更多廚房與微波秘技正在烤箱預熱中，敬請期待！",
+      "ending_cg": {
+        "img": "assets/endings/cat_05_ending_cg.webp",
+        "title": "奶油料理貓的安詳午睡",
+        "caption": "廚房與食物保存全結局收集完成！奶油貓安心趴在軟抱枕上熟睡，窗台還冒著熱茶香。"
+      }
     },
     {
       "id": "cat_06",
@@ -128,7 +139,12 @@
       "avatar": "assets/cats/cat_06_idle.webp",
       "avatar_ready": true,
       "accent": "#EFA675",
-      "coming_soon_note": "外出安全與省錢妙招持續收集中！"
+      "coming_soon_note": "外出安全與省錢妙招持續收集中！",
+      "ending_cg": {
+        "img": "assets/endings/cat_06_ending_cg.webp",
+        "title": "橘白防災貓的安心暖毯時光",
+        "caption": "居家防災與省錢妙招全結局制霸！防災隊長趴在針織毛毯上墊著下巴笑瞇瞇入夢。"
+      }
     },
     {
       "id": "cat_02",
@@ -143,7 +159,12 @@
       "avatar": "assets/cats/cat_02_idle.webp",
       "avatar_ready": true,
       "accent": "#9EC5DB",
-      "coming_soon_note": "更多居家去漬與化學小知識調配中！"
+      "coming_soon_note": "更多居家去漬與化學小知識調配中！",
+      "ending_cg": {
+        "img": "assets/endings/cat_02_ending_cg.webp",
+        "title": "白貓化學家的徹底放空睡癱",
+        "caption": "居家清潔與化學迷思全結局收集完成！潔癖博士放心地在編織地毯上徹底睡癱。"
+      }
     },
     {
       "id": "cat_01",
@@ -158,7 +179,12 @@
       "avatar": "assets/cats/cat_01_idle.webp",
       "avatar_ready": true,
       "accent": "#8D99AE",
-      "coming_soon_note": "家電物理與 3C 急救專題即將登場！黑貓正在插頭旁嚴陣以待。"
+      "coming_soon_note": "家電物理與 3C 急救專題即將登場！黑貓正在插頭旁嚴陣以待。",
+      "ending_cg": {
+        "img": "assets/endings/cat_01_ending_cg.webp",
+        "title": "黑貓家電師的窗台陽光小憩",
+        "caption": "家電物理安全全結局制霸！黑貓巡檢完所有插座後，在窗台軟墊上笑瞇瞇閉眼打盹。"
+      }
     },
     {
       "id": "cat_03",
@@ -173,7 +199,12 @@
       "avatar": "assets/cats/cat_03_idle.webp",
       "avatar_ready": true,
       "accent": "#DF825F",
-      "coming_soon_note": "專屬魔王題即將登場！（目前先在 EP.02 防災包下集擔任夜間巡邏客串喔！）"
+      "coming_soon_note": "專屬魔王題即將登場！（目前先在 EP.02 防災包下集擔任夜間巡邏客串喔！）",
+      "ending_cg": {
+        "img": "assets/endings/cat_03_ending_cg.webp",
+        "title": "兇兇小老虎的露肚肚爽笑",
+        "caption": "魔王級考驗全結局制霸！平常最愛抓包的小老虎終於安心仰躺大軟墊、露出軟萌肉球。"
+      }
     }
   ],
   "titles": {

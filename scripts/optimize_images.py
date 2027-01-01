@@ -32,6 +32,8 @@ CATEGORY_CONFIG = {
     "bg": {"size": (720, 1280), "quality": 78},
     "cats": {"size": (512, 512), "quality": 80},
     "results": {"size": (512, 512), "quality": 80},
+    "scenes": {"size": (512, 512), "quality": 80},
+    "endings": {"size": (960, 720), "quality": 82},
 }
 DEFAULT_CONFIG = {"size": (512, 512), "quality": 80}
 
